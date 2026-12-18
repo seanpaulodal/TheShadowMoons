@@ -57,6 +57,18 @@
         12,
         14
       ]
+    },
+    {
+      "id": "rebirth_keeper",
+      "name": "Rebirth Keeper",
+      "categories": [
+        "material"
+      ],
+      "position": [
+        -18,
+        22
+      ],
+      "service": "rebirth"
     }
   ]
 }

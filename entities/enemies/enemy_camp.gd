@@ -24,7 +24,7 @@ func setup(def: Dictionary, rules: Dictionary, root: Node) -> void:
 	radius = float(def.get("radius", 8.0))
 	var at: Array = def.get("position", [0, 0])
 	position = Vector3(float(at[0]), 0.0, float(at[1]))
-	respawn_seconds = float(rules.get("respawn_seconds", 30.0))
+	respawn_seconds = float(def.get("respawn_seconds", rules.get("respawn_seconds", 30.0)))      # a camp may set its own
 	wake_distance = float(rules.get("wake_distance", 70.0))
 	world_root = root
 

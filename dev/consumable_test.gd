@@ -245,9 +245,9 @@ func _test_elixir_rules() -> void:
 
 func _test_shop_logic() -> void:
 	print("[pots] --- shop ---")
-	_eq("five shops", Shop.shop_ids().size(), 5)
+	_eq("six shops (five stores and the Rebirth Keeper)", Shop.shop_ids().size(), 6)
 	var weapons := Shop.stock("weaponsmith")
-	_eq("the weaponsmith sells all 457 weapons", weapons.size(), 457)
+	_eq("the weaponsmith sells all 458 weapons", weapons.size(), 458)
 	var all_weapons := true
 	for item_id in weapons:
 		if ItemDB.category(item_id) != "weapon":
@@ -258,8 +258,8 @@ func _test_shop_logic() -> void:
 		if Shop.buy_price(weapons[i]) < Shop.buy_price(weapons[i - 1]):
 			cheapest_first = false
 	_eq("...cheapest first", cheapest_first, true)
-	_eq("the armorer sells all 51 armor pieces", Shop.stock("armorer").size(), 51)
-	_eq("the jeweler sells all 38 accessories", Shop.stock("jeweler").size(), 38)
+	_eq("the armorer sells all 52 armor pieces", Shop.stock("armorer").size(), 52)
+	_eq("the jeweler sells all 40 accessories", Shop.stock("jeweler").size(), 40)
 	_eq("the mount vendor sells the 3 mounts", Shop.stock("mount_vendor").size(), 3)
 	var consumables := 0
 	for item_id in DataRegistry.get_ids("items"):
@@ -411,7 +411,7 @@ func _test_auto_pots_in_play() -> void:
 	Session.add_item("potion_hp_minor", 3)
 	var maximum := _player.combatant.max_health()
 
-	_player.combatant.take_damage(maximum - 40)          # 40 left of 134 = about 30%
+	_player.combatant.take_damage(maximum - 40)          # 40 left of 160 = 25%
 	await _frames(40)
 	_eq("with Auto Pots off nothing is drunk", Inventory.count(Session.character["inventory"], "potion_hp_minor"), 3)
 
@@ -476,7 +476,7 @@ func _test_elixir_in_play() -> void:
 	var hp := _player.combatant.hp
 	await _frames(130)         # a little over 2 seconds
 	var gained := _player.combatant.hp - hp
-	_eq("the elixir heals 1% of max health each tick (1 of 134), twice in 2+ seconds", gained, 2)
+	_eq("the elixir heals 1% of max health each tick (1 of 160), twice in 2+ seconds", gained, 2)
 	_player.combatant.mp = 1
 	await _frames(70)
 	_report("...and gives mana too", _player.combatant.mp > 1)

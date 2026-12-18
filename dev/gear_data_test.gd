@@ -75,13 +75,13 @@ func _modifier(item_id: String, stat: String) -> float:
 func _test_data_and_formats() -> void:
 	print("[gear] --- the data ---")
 	var ids := DataRegistry.get_ids("items")
-	_eq("601 items", ids.size(), 601)
+	_eq("653 items (601 original, gear and weapons + 52 new)", ids.size(), 653)
 	var counts := {}
 	for item_id in ids:
 		counts[ItemDB.category(item_id)] = int(counts.get(ItemDB.category(item_id), 0)) + 1
-	_eq("457 weapons", counts["weapon"], 457)
-	_eq("51 armor pieces", counts["armor"], 51)
-	_eq("38 accessories", counts["accessory"], 38)
+	_eq("458 weapons (457 + 1 Mythic)", counts["weapon"], 458)
+	_eq("52 armor pieces (51 + 1 Mythic)", counts["armor"], 52)
+	_eq("40 accessories (38 + 2 Ascended)", counts["accessory"], 40)
 	_eq("50 consumables (the potions are back)", counts["consumable"], 50)
 	_eq("3 mounts and 2 scrolls", [counts["mount"], counts["scroll"]], [3, 2])
 	_eq("the original items are all still there", ItemDB.exists("healing_potion") and ItemDB.exists("potion_hp_minor") and ItemDB.exists("iron_sword"), true)
@@ -165,7 +165,7 @@ func _test_classes_and_levels() -> void:
 		for class_id in ItemDB.class_req(item_id):
 			classes[class_id] = int(classes.get(class_id, 0)) + 1
 	_eq("all 9 classes are used", classes.keys().size(), 9)
-	_eq("each class has 50 weapons, 5 set pieces + ring/necklace... (57 items)", classes["warrior"], 57)
+	_eq("a warrior has 57 original items + the Mythic greatblade (58)", classes["warrior"], 58)
 
 	_eq("weapon tier 1 needs level 1", ItemDB.level_req(_with_prefix("warrior_001_")), 1)
 	_eq("weapon tier 2 (number 6) needs level 30", ItemDB.level_req(_with_prefix("warrior_006_")), 30)
@@ -196,7 +196,7 @@ func _test_weapon_types() -> void:
 	var groups := {}
 	var types_per_class := {}
 	for item_id in DataRegistry.get_ids("items"):
-		if ItemDB.category(item_id) == "weapon" and ItemDB.class_req(item_id).size() == 1:
+		if ItemDB.category(item_id) == "weapon" and ItemDB.class_req(item_id).size() == 1 and not str(item_id).begins_with("mythic_"):
 			var key := "%s|%s" % [ItemDB.class_req(item_id)[0], ItemDB.weapon_type(item_id)]
 			groups[key] = int(groups.get(key, 0)) + 1
 			var class_id: String = ItemDB.class_req(item_id)[0]
@@ -224,9 +224,9 @@ func _test_attribute_bonuses() -> void:
 	print("[gear] --- bonuses: STR, VIT, DEF and friends ---")
 	var vit := ItemDB.attribute_bonus("fire_warrior_helm_set")
 	_eq("VIT +3 is read as Vitality, 3 points", [vit["attribute"], vit["label"], vit["points"]], ["vit", "Vitality", 3.0])
-	_near("...worth 24 max health (8 per point)", _modifier("fire_warrior_helm_set", "max_health"), 24.0)
+	_near("...worth 60 max health (20 per point: HP = VIT x 20)", _modifier("fire_warrior_helm_set", "max_health"), 60.0)
 	_near("...2.4 defense (0.8 per point)", _modifier("fire_warrior_helm_set", "def_power"), 2.4)
-	_near("...and 6 stamina (2 per point)", _modifier("fire_warrior_helm_set", "max_stamina"), 6.0)
+	_near("...and no stamina (VIT does not give stamina in the approved formula)", _modifier("fire_warrior_helm_set", "max_stamina"), 0.0)
 	_near("STR +2: 4 attack", _modifier("fire_warrior_gloves_set", "atk_power"), 4.0)
 	_near("DEF +6 is 6 defense, straight", _modifier("fire_warrior_pants_set", "def_power"), 6.0)
 	_eq("DEF is not an attribute", ItemDB.attribute_bonus("fire_warrior_pants_set"), {})
@@ -303,8 +303,8 @@ func _test_elemental_weapons() -> void:
 
 func _test_shop_filter() -> void:
 	print("[gear] --- shops and My class ---")
-	_eq("the weaponsmith sells 457 weapons in all", Shop.stock("weaponsmith").size(), 457)
-	_eq("a warrior sees 57 of them (50 warrior + 7 for everyone)", Shop.stock_for_class("weaponsmith", "warrior").size(), 57)
+	_eq("the weaponsmith sells 458 weapons in all", Shop.stock("weaponsmith").size(), 458)
+	_eq("a warrior sees 58 of them (50 warrior + 7 for everyone + the Mythic greatblade)", Shop.stock_for_class("weaponsmith", "warrior").size(), 58)
 	_eq("a necromancer sees 57 too", Shop.stock_for_class("weaponsmith", "necromancer").size(), 57)
 	_eq("an unknown class sees only the 7 for everyone", Shop.stock_for_class("weaponsmith", "nobody").size(), 7)
 	_eq("a warrior sees 11 of the 51 armor pieces (6 for everyone, 5 for warriors)", Shop.stock_for_class("armorer", "warrior").size(), 11)
@@ -317,7 +317,7 @@ func _test_shop_filter() -> void:
 	_eq("the general store is the same for every class (potions)", Shop.stock_for_class("general_store", "gunner").size(), Shop.stock("general_store").size())
 	_eq("the stock list is worked out once and kept", Shop.stock("weaponsmith") == Shop.stock("weaponsmith"), true)
 	Shop.clear_cache()
-	_eq("...and can be rebuilt after the data is loaded again", Shop.stock("weaponsmith").size(), 457)
+	_eq("...and can be rebuilt after the data is loaded again", Shop.stock("weaponsmith").size(), 458)
 	var cheapest: String = Shop.stock("weaponsmith")[0]
 	_report("the weaponsmith's cheapest weapon is cheap", Shop.buy_price(cheapest) <= 150, str(Shop.buy_price(cheapest)))
 	var legendary := _with_prefix("warrior_050_")
@@ -353,6 +353,6 @@ func _test_equipping() -> void:
 		var result := Session.equip_item(str(entry["uid"]))
 		_eq("wearing %s works" % str(entry["item_id"]), result["ok"], true)
 	var after: Dictionary = Session.total_stats(false)["stats"]
-	_near("VIT +3 added 24 max health", float(after["max_health"]) - float(before["max_health"]), 24.0, 0.6)
+	_near("VIT +3 added 60 max health (x 20)", float(after["max_health"]) - float(before["max_health"]), 60.0, 0.6)
 	_near("VIT +3 and DEF +6 added 8.4 defense", float(after["def_power"]) - float(before["def_power"]), 8.4, 0.6)
 	_eq("both pieces are worn", [Session.character["equipment"].has("helmet"), Session.character["equipment"].has("pants")], [true, true])

@@ -6,8 +6,67 @@ extends RefCounted
 ## Unknown element names count as neutral, so nothing breaks while the chart grows.
 
 
+static var _merged: Dictionary = {}
+
+
+## Forget the merged chart (the data was loaded again).
+static func clear_cache() -> void:
+	_merged.clear()
+
+
+## The chart: the original TSM_Element_Rules.json plus the additions in
+## data/elements/TSM_Element_Additions.json. The additions only ADD (new elements,
+## new aliases, extra weaknesses); the original entries are never replaced.
 static func _rules() -> Dictionary:
-	return DataRegistry.get_config("element_rules")
+	if not _merged.is_empty():
+		return _merged
+	var base: Dictionary = DataRegistry.get_config("element_rules")
+	if base.is_empty():
+		return base
+	var merged: Dictionary = base.duplicate(true)
+	var additions: Dictionary = DataRegistry.get_config("element_additions")
+	for element_id in additions.get("elements", {}):
+		if not merged["elements"].has(element_id):
+			merged["elements"][element_id] = additions["elements"][element_id].duplicate(true)
+	for alias in additions.get("aliases", {}):
+		if not merged["aliases"].has(alias) and not merged["elements"].has(alias):
+			merged["aliases"][alias] = additions["aliases"][alias]
+	for element_id in additions.get("relations_add", {}):
+		if not merged["elements"].has(element_id):
+			continue
+		for list_name in additions["relations_add"][element_id]:
+			var current: Array = merged["elements"][element_id].get(list_name, [])
+			for other in additions["relations_add"][element_id][list_name]:
+				if not current.has(other):
+					current.append(other)
+			merged["elements"][element_id][list_name] = current
+	_merged = merged
+	return _merged
+
+
+## True for an element in the chart (physical, fire, ... arcana, runic).
+static func is_element(element_id: String) -> bool:
+	return _rules().get("elements", {}).has(element_id)
+
+
+## Problems with the chart and its additions: {"errors": [...], "warnings": [...]}.
+static func validate() -> Dictionary:
+	var errors: Array = []
+	var base: Dictionary = DataRegistry.get_config("element_rules")
+	var additions: Dictionary = DataRegistry.get_config("element_additions")
+	var chart: Dictionary = _rules().get("elements", {})
+	for element_id in additions.get("elements", {}):
+		if base.get("elements", {}).has(element_id):
+			errors.append("addition '%s' already exists in the original chart" % element_id)
+	for element_id in chart:
+		for list_name in ["weak_to", "resists", "immune_to"]:
+			for other in chart[element_id].get(list_name, []):
+				if not chart.has(other):
+					errors.append("%s.%s lists unknown element '%s'" % [element_id, list_name, str(other)])
+	for alias in _rules().get("aliases", {}):
+		if not chart.has(str(_rules()["aliases"][alias])):
+			errors.append("alias '%s' points at unknown element '%s'" % [alias, str(_rules()["aliases"][alias])])
+	return {"errors": errors, "warnings": []}
 
 
 ## Turns any element text into known element ids.

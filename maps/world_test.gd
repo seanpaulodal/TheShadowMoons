@@ -10,6 +10,7 @@ var player: PlayerController
 var controls: TouchControls
 var combat_hud: CombatHud
 var camps: Array = []
+var boss_spawners: Array = []
 var shop_npcs: Array = []
 var waypoints: Array = []
 var fountains: Array = []
@@ -37,6 +38,7 @@ func _ready() -> void:
 	add_dummy(Vector3(0, 0, -6))
 	add_dummy(Vector3(-6, 0, -10))
 	_spawn_camps()
+	_spawn_bosses()
 	_build_hud()
 
 
@@ -81,6 +83,20 @@ func _spawn_camps() -> void:
 		add_child(camp)
 		camps.append(camp)
 		camp.tick(0.0)     # enemies near the start appear at once
+
+
+## Adds a boss spawner for a boss spawn definition (BossRules); used for the data's bosses and by tests.
+func add_boss_spawner(def: Dictionary) -> BossSpawner:
+	var spawner := BossSpawner.new()
+	spawner.setup(def, self)
+	add_child(spawner)
+	boss_spawners.append(spawner)
+	return spawner
+
+
+func _spawn_bosses() -> void:
+	for def in BossRules.defs_for_map("map_1"):
+		add_boss_spawner(def)
 
 
 ## Puts a training dummy in the world (also used by tests).

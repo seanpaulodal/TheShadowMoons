@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ceellhnyl2nsl"]
+
+[ext_resource type="Texture2D" uid="uid://dmv34vcfh1hr2" path="res://Objects/dark_rock_2k/textures/dark_rock_diff_2k.png" id="1_dpcrw"]
+[ext_resource type="Texture2D" uid="uid://bfrd8jx5qnjwi" path="res://Objects/dark_rock_2k/textures/dark_rock_nor_gl_2k.png" id="2_38s8s"]
+[ext_resource type="Texture2D" uid="uid://cqmuchj0crydt" path="res://Objects/dark_rock_2k/textures/dark_rock_rough_2k.png" id="3_adyux"]
+[ext_resource type="PackedScene" uid="uid://djp55hadmsj3q" path="res://Scenes/enemy_spawner.tscn" id="4_bm5qg"]
+[ext_resource type="Script" uid="uid://0fmafx157xkk" path="res://Scripts/enemy_spawner.gd" id="5_p2fek"]
+[ext_resource type="PackedScene" uid="uid://711hpeph12v1" path="res://Enemies/Brute/brute.tscn" id="6_dpcrw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jq55y"]
+albedo_texture = ExtResource("1_dpcrw")
+albedo_texture_force_srgb = true
+roughness_texture = ExtResource("3_adyux")
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("2_38s8s")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_x2ayu"]
+material = SubResource("StandardMaterial3D_jq55y")
+size = Vector2(35, 35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gyc6d"]
+size = Vector3(24.186646, 1, 24.241943)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_4gyqm"]
+vertices = PackedVector3Array(-55.75, 2.75, -55.75, -55.75, 2.75, 55.75, 55.75, 2.75, 55.75, 55.75, 2.75, -55.75, -52, 0.5, -52, -52, 0.5, 52, 52, 0.5, 52, 52, 0.5, -52)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5)]
+
+[node name="BruteScene" type="MeshInstance3D" unique_id=1610979146]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3.7785518, 0, 0, 0)
+layers = 3
+mesh = SubResource("PlaneMesh_x2ayu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=336399818]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2056109518]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.61001587, -0.75, -0.5685421)
+shape = SubResource("BoxShape3D_gyc6d")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1652063127]
+transform = Transform3D(0.94095874, 0, 0, 0, 1, 0, 0, 0, 1.1794494, -0.22627258, -1.0245061, 0)
+top_level = true
+navigation_mesh = SubResource("NavigationMesh_4gyqm")
+
+[node name="Brute" parent="NavigationRegion3D" unique_id=536399379 instance=ExtResource("4_bm5qg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3502197, 0, -0.81887627)
+script = ExtResource("5_p2fek")
+enemy_scene = ExtResource("6_dpcrw")
+spawn_count = 50
+spawn_radius = 30.0
+respawn_time = 4.0
+
+[node name="FleshAbominationObjects" type="CanvasLayer" parent="." unique_id=2092120172]

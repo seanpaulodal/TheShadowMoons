@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://711hpeph12v1"]
+
+[ext_resource type="Script" uid="uid://cm74de6tjj6hu" path="res://Scripts/enemy.gd" id="1_5acva"]
+[ext_resource type="Texture2D" uid="uid://dx3ujg0ein5t3" path="res://EnemyPortrait/Brute.png" id="2_f4ct1"]
+[ext_resource type="PackedScene" uid="uid://d1q4tn1o0vd0j" path="res://Enemies/Brute/Mutant Swiping.fbx" id="3_f4ct1"]
+[ext_resource type="AnimationLibrary" uid="uid://bvo1ucm2c3atp" path="res://Animations/Dying.fbx" id="4_fbbaw"]
+[ext_resource type="AnimationLibrary" uid="uid://qg4m22eoi7i8" path="res://Animations/Mutant Swiping.fbx" id="5_oug5v"]
+[ext_resource type="AnimationLibrary" uid="uid://caflubaueasv3" path="res://Animations/Walking-normal.fbx" id="6_lb6mb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3dxm6"]
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gyc6d"]
+height = 4.0547853
+
+[sub_resource type="Gradient" id="Gradient_uwmqe"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2gl7k"]
+gradient = SubResource("Gradient_uwmqe")
+
+[sub_resource type="Gradient" id="Gradient_dg50b"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eveg2"]
+gradient = SubResource("Gradient_dg50b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_4gyqm"]
+material = SubResource("StandardMaterial3D_4gyqm")
+inner_radius = 0.9
+rings = 32
+ring_segments = 16
+
+[node name="Brute" type="CharacterBody3D" unique_id=1425995599 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
+input_capture_on_drag = true
+script = ExtResource("1_5acva")
+enemy_id = "brute"
+enemy_portrait = ExtResource("2_f4ct1")
+anim_player = NodePath("Mutant Swiping/AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1748074038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98173785, 0)
+shape = SubResource("CapsuleShape3D_3dxm6")
+
+[node name="Mutant Swiping" parent="." unique_id=1818967697 instance=ExtResource("3_f4ct1")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.09271073, 0, 0)
+
+[node name="Skeleton3D" parent="Mutant Swiping" index="0" unique_id=1561318271]
+bones/0/position = Vector3(0.0002903748, 0.9988644, 0.0043759495)
+bones/0/rotation = Quaternion(0.016911605, 0.016785156, -0.00028391086, 0.99971604)
+bones/1/rotation = Quaternion(-0.0048238155, -0.011014058, -0.0016872801, 0.9999263)
+bones/2/rotation = Quaternion(0.0215658, -0.022398664, 0.007718519, 0.9994868)
+bones/3/rotation = Quaternion(0.021317363, -0.022147281, 0.008725085, 0.9994894)
+bones/4/rotation = Quaternion(0.05446408, 0.018664759, -0.0010562005, 0.9983407)
+bones/5/rotation = Quaternion(-0.02848315, 0.039053734, -0.01745874, 0.99867857)
+bones/7/rotation = Quaternion(0.64362764, 0.34206754, -0.57906526, 0.36526245)
+bones/8/rotation = Quaternion(0.38344336, 0.19062392, 0.08192015, 0.8999571)
+bones/9/rotation = Quaternion(0.011380842, -0.0024249791, 0.095704556, 0.99534184)
+bones/10/rotation = Quaternion(0.09714035, 0.078689486, -0.08859991, 0.9881912)
+bones/11/rotation = Quaternion(0.62252146, -0.35351342, 0.60652614, 0.34586334)
+bones/12/rotation = Quaternion(0.31549898, -0.15252072, -0.15889573, 0.92301136)
+bones/13/rotation = Quaternion(0.022970812, 0.0025450909, -0.19975087, 0.97957414)
+bones/14/rotation = Quaternion(0.059544235, -0.039190385, 0.045696247, 0.9964089)
+bones/15/rotation = Quaternion(0.17143857, 0.007326981, -0.08630491, 0.9813799)
+bones/16/rotation = Quaternion(0.20521493, -0.0002511441, 0.026734415, 0.9783517)
+bones/17/rotation = Quaternion(0.09113552, -0.00028262348, 0.0035268816, 0.99583226)
+bones/19/rotation = Quaternion(0.24334453, 0.001429619, -0.016493358, 0.9697986)
+bones/20/rotation = Quaternion(0.24629201, -0.0001580778, 0.031966325, 0.96866834)
+bones/21/rotation = Quaternion(0.13773777, -0.0005108831, 0.011517768, 0.9904016)
+bones/23/rotation = Quaternion(0.18701886, -0.1950935, -0.16702633, 0.9481902)
+bones/24/rotation = Quaternion(-0.04391907, 0.004328154, 0.09130868, 0.9948443)
+bones/25/rotation = Quaternion(-0.16387334, 0.06519159, -0.07479944, 0.9814788)
+bones/27/rotation = Quaternion(0.085958235, 0.24561062, 0.96528465, -0.02263349)
+bones/28/rotation = Quaternion(-0.49722108, 0.03456593, -0.025646087, 0.8665557)
+bones/29/rotation = Quaternion(0.49466616, -0.02023848, 0.04010406, 0.86792135)
+bones/30/rotation = Quaternion(0.3790469, -0.048215855, 0.014939565, 0.9239997)
+bones/32/rotation = Quaternion(-0.059756134, 0.10578271, 0.9924062, -0.019213682)
+bones/33/rotation = Quaternion(-0.18798281, -0.028150659, -0.024406962, 0.98146546)
+bones/34/rotation = Quaternion(0.5554971, 0.022109674, -0.050769355, 0.8296727)
+bones/35/rotation = Quaternion(0.370218, 0.039115272, -0.013047805, 0.92802936)
+
+[node name="AnimationPlayer" parent="Mutant Swiping" index="1" unique_id=356612929]
+libraries/Dying = ExtResource("4_fbbaw")
+"libraries/Mutant Swiping" = ExtResource("5_oug5v")
+libraries/Walking-normal = ExtResource("6_lb6mb")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1353481687]
+target_desired_distance = 2.0
+avoidance_enabled = true
+radius = 1.0
+neighbor_distance = 5.0
+max_neighbors = 5
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=469712547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.166701, 0)
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1560977073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0776892, 0)
+top_level = true
+shape = SubResource("CapsuleShape3D_gyc6d")
+
+[node name="HealthBarSprite" type="Sprite3D" parent="." unique_id=1653639089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005187988, 4.245844, 0)
+billboard = 2
+
+[node name="SubViewport" type="SubViewport" parent="HealthBarSprite" unique_id=417960100]
+transparent_bg = true
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HealthBarSprite/SubViewport" unique_id=1615014872]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="EnemyLevelLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1771297601]
+visible = false
+layout_mode = 2
+text = "Level : 1"
+
+[node name="EnemyNameLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1383728486]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nemesis"
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=104155679]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_2gl7k")
+texture_progress = SubResource("GradientTexture2D_eveg2")
+
+[node name="EnemyHealthLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1891508111]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=937621799]
+transform = Transform3D(0.97199994, 0, 0, 0, 1, 0, 0, 0, 0.891, 0, 0, 0)
+mesh = SubResource("TorusMesh_4gyqm")
+
+[node name="HideHealthBarTimer" type="Timer" parent="." unique_id=1700964519]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="HideHealthBarTimer" to="." method="_on_hide_health_bar_timer_timeout"]
+
+[editable path="Mutant Swiping"]

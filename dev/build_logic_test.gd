@@ -77,7 +77,7 @@ func _test_base() -> void:
 	var result := _stats()
 	_eq("stats are calculated", result["ok"], true)
 	_eq("warrior base atk_power", result["stats"]["atk_power"], 21)
-	_eq("warrior base max_health", result["stats"]["max_health"], 134)
+	_eq("warrior base max_health (VIT 8 x 20)", result["stats"]["max_health"], 160)
 	var no_bonus := true
 	for stat in result["equipment_bonus"]:
 		if absf(float(result["equipment_bonus"][stat])) > 0.001:
@@ -135,12 +135,12 @@ func _test_mixing_build_and_gear() -> void:
 	_eq("everything is in its own slot", worn,
 			["accessory", "armor", "boots", "gloves", "helmet", "ring_1", "ring_2", "weapon"])
 	_eq("defense 99 + ring 25 + necklace 25", _stats()["stats"]["def_power"], 149)
-	_eq("max_health 134 + ring of vigor 50", _stats()["stats"]["max_health"], 184)
+	_eq("max_health 160 + ring of vigor 50", _stats()["stats"]["max_health"], 210)
 
 	var spent := Session.allocate_attribute("vit", 5)
 	_eq("spend 5 points on VIT", spent["ok"], true)
 	_eq("defense gets +4 from VIT on top of the gear", _stats()["stats"]["def_power"], 153)
-	_eq("max_health gets +40 from VIT on top of the gear", _stats()["stats"]["max_health"], 224)
+	_eq("max_health gets +100 from 5 VIT (x 20) on top of the gear", _stats()["stats"]["max_health"], 310)
 	_eq("gear bonus is unchanged by spending points (87 + 25 + 25)", _stats()["equipment_bonus"]["def_power"], 137.0)
 
 	var bag_before: int = Session.character["inventory"].size()
@@ -179,7 +179,7 @@ func _test_level_up() -> void:
 	_eq("100 EXP at level 1 gives one level", result["levels_gained"], 1)
 	_eq("level is 2", Session.character["level"], 2)
 	_eq("5 new stat points", Session.character["stat_points"], points_before + 5)
-	_eq("max_health grows with the level (+11 for a warrior)", _stats()["stats"]["max_health"], before + 11)
+	_eq("max_health does not grow with the level by itself (HP = VIT x 20)", _stats()["stats"]["max_health"], before)
 
 
 func _test_failed_save() -> void:
@@ -221,7 +221,7 @@ func _test_player_follows_build() -> void:
 
 func _test_enemy_data_untouched() -> void:
 	print("[build] --- enemy data ---")
-	_eq("all 104 enemies are still there", DataRegistry.get_ids("enemies").size(), 104)
+	_eq("all 104 original enemies and the 33 new ones are there", DataRegistry.get_ids("enemies").size(), 137)
 	var dummy := DataRegistry.get_enemy("training_dummy")
 	_eq("training dummy level", dummy["enemy_level"], 999999)
 	_eq("training dummy health", dummy["max_health"], 999999)
@@ -229,4 +229,4 @@ func _test_enemy_data_untouched() -> void:
 	_eq("blackthorn level", beast["enemy_level"], 275)
 	_eq("blackthorn health", beast["max_health"], 380000)
 	_eq("blackthorn attack", beast["atk_power"], 2850)
-	_eq("blackthorn defense", beast["def_power"], 1650)
+	_eq("blackthorn defense (balanced to fit the damage formula; the original 1650 is kept as _original_def_power)", beast["def_power"], 147)

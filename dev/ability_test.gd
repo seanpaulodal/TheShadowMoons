@@ -503,6 +503,7 @@ func _test_healer_extreme() -> void:
 	_cast("EXT_ULT_001")
 	_near("The Absolute Anomaly: +40% attack", float(_player.combatant.stats["atk_power"]) / attack_before, 1.40, 0.03)
 	_near("...takes 15% less damage", _player.combatant.status.damage_taken_multiplier(), 0.85)
+	_player.combatant.mp = 60                     # the cast used the whole bar (the bar is 100 for this class now)
 	var mp_before := _player.combatant.mp
 	_player._combat_clock = 0.0
 	await _frames(120)
@@ -569,7 +570,7 @@ func _test_brawler_necromancer() -> void:
 	_player.combatant.mp = 60
 	_cast("NEC_SPC_001")
 	var dealt := int(_hits[0]["damage"])
-	_report("Soul Devourer heals 30% of the damage it deals", _player.combatant.hp >= 10 + int(dealt * 0.3) - 1, "%d vs %d" % [_player.combatant.hp, dealt])
+	_report("Soul Devourer heals 30% of the damage it deals (up to maximum health)", _player.combatant.hp >= mini(_player.combatant.max_health(), 10 + int(dealt * 0.3)) - 1, "%d vs %d" % [_player.combatant.hp, dealt])
 	_report("...and gives 25 Soul Essence (60 - 45 + 2 + 25)", _player.combatant.mp >= 38, str(_player.combatant.mp))
 	_full()
 	_player.skills.cooldowns = PotionCooldowns.new()
@@ -592,7 +593,7 @@ func _test_buttons() -> void:
 	var special: Dictionary = _hud._ability_buttons["special"]
 	var ultimate: Dictionary = _hud._ability_buttons["ultimate"]
 	_eq("a special attack button and an ultimate button", [special["button"] != null, ultimate["button"] != null], [true, true])
-	_eq("the special's name (Executioner's Judgment)", (special["icon"] as Label).text, "Executioner's Judgment")
+	_eq("the special's initials (Executioner's Judgment)", (special["icon"] as Label).text, "EJ")
 	_eq("...and its cost", (special["cost"] as Label).text, "45")
 	_eq("the ultimate shows the level it needs", (ultimate["lock"] as Label).text, "Lv 200")
 	_eq("...and is dimmed", (ultimate["button"] as Button).modulate.a < 1.0, true)
@@ -628,5 +629,5 @@ func _test_buttons() -> void:
 
 	await _setup_world("mage", 250)
 	await _frames(15)
-	_eq("a mage's buttons: Eternal Cataclysm and Arcane Overload", [(_hud._ability_buttons["ultimate"]["icon"] as Label).text, (_hud._ability_buttons["special"]["icon"] as Label).text], ["Eternal Cataclysm", "Arcane Overload"])
+	_eq("a mage's buttons: Eternal Cataclysm and Arcane Overload", [(_hud._ability_buttons["ultimate"]["icon"] as Label).text, (_hud._ability_buttons["special"]["icon"] as Label).text], ["EC", "AO"])
 	_eq("...Arcane Overload costs 85", (_hud._ability_buttons["special"]["cost"] as Label).text, "85")

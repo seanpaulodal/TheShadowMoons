@@ -1,0 +1,54 @@
+{
+  "_note": "New item categories. The six original types (Consumable, Armor, Accessory, Scroll, Weapon, Mount) and their tabs are unchanged.",
+  "categories": [
+    {
+      "id": "materials",
+      "tab": "Materials",
+      "item_type": "Material",
+      "purpose": "Rebirth materials, gathering materials and crafting materials. Collected and spent by other systems.",
+      "status": "Rebirth materials: working. Gathering and crafting materials: data only (those systems are not built yet)."
+    },
+    {
+      "id": "enhancement",
+      "tab": "Enhancement",
+      "item_type": "Enhancement",
+      "purpose": "Stones, charms and scrolls for the +30 equipment enhancement.",
+      "status": "Data only: the enhancement system is not built yet."
+    },
+    {
+      "id": "tokens",
+      "tab": "Tokens",
+      "item_type": "Token",
+      "purpose": "Progression currencies (boss, dungeon and event tokens).",
+      "status": "Data only: nothing spends tokens yet."
+    },
+    {
+      "id": "revival",
+      "tab": "Revival",
+      "item_type": "Revival",
+      "purpose": "Revival scrolls.",
+      "status": "Data only: revival belongs to the dungeon system."
+    },
+    {
+      "id": "quest",
+      "tab": "Quest",
+      "item_type": "QuestItem",
+      "purpose": "Items that belong to quests.",
+      "status": "Data only: the quest system is not built yet."
+    },
+    {
+      "id": "titles",
+      "tab": "Titles",
+      "item_type": "Title",
+      "purpose": "Items that unlock a title when used.",
+      "status": "Working: using one unlocks the title."
+    },
+    {
+      "id": "cosmetics",
+      "tab": "Cosmetics",
+      "item_type": "Cosmetic",
+      "purpose": "Items that unlock a cosmetic when used.",
+      "status": "Working: using one unlocks the cosmetic (no visual effect yet)."
+    }
+  ]
+}

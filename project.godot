@@ -10,40 +10,25 @@ config_version=5
 
 [application]
 
-config/name="The Shadow Moons"
-run/main_scene="uid://cywmi7ueuxhlc"
-config/features=PackedStringArray("4.7", "Mobile")
-boot_splash/bg_color=Color(0, 0, 0, 1)
-boot_splash/show_image=false
-boot_splash/image="uid://tycfgvi6v22"
-config/icon="res://icon.svg"
-boot_splash/minimum_display_time=1000
+config/name="TSM Test"
+run/main_scene="res://ui/loading/boot.tscn"
+config/features=PackedStringArray("4.7")
 
 [autoload]
 
-EventBus="*uid://muwnlg26sbys"
-DataRegistry="*uid://m0krv434qrxk"
-FirebaseService="*uid://6gg70so8rwi3"
-FirestoreService="*uid://cvo8r0cyt4xbc"
-Session="*uid://p1bsmrprdtim"
+EventBus="*res://autoload/event_bus.gd"
+DataRegistry="*res://autoload/data_registry.gd"
+FirebaseService="*res://autoload/firebase_service.gd"
+FirestoreService="*res://autoload/firestore_service.gd"
+Session="*res://autoload/session.gd"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
-[input_devices]
-
-pointing/emulate_touch_from_mouse=true
-
-[physics]
-
-3d/physics_engine="Jolt Physics"
-
 [rendering]
 
-rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
-textures/vram_compression/import_etc2_astc=true

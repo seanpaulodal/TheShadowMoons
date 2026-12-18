@@ -302,7 +302,7 @@ func _test_hud() -> void:
 	_eq("gold has commas", _hud._gold_label.text, "Gold  1,234")
 	_eq("the EXP text follows", _hud._exp_text.text, "Level 1 (EXP 50.0000%)")
 	_near_bar("the EXP bar is half full", _hud._exp_bar.value, 0.5)
-	_report("the HP text is filled in", "134 / 134" in _hud._hp_text.text, _hud._hp_text.text)
+	_report("the HP text is filled in", "160 / 160" in _hud._hp_text.text, _hud._hp_text.text)
 
 	_player.combatant.status.apply("Slow")
 	await _frames(15)

@@ -1,0 +1,8 @@
+{
+  "_note": "Item rarity ladder. The first six are the default rarities (Mythic already existed in the code and colours; no item used it yet). ASCENDED is new, above Mythic. 'elite' is an ENEMY label (it appears in the enemy sheet) and is not an item rarity. drop_from_level is a guide for loot designers: the lowest enemy level that should drop that rarity.",
+  "order": ["common", "uncommon", "rare", "epic", "legendary", "mythic", "ascended"],
+  "labels": { "common": "Common", "uncommon": "Uncommon", "rare": "Rare", "epic": "Epic", "legendary": "Legendary", "mythic": "Mythic", "ascended": "Ascended" },
+  "colors": { "common": "c8c8c8", "uncommon": "6fd36f", "rare": "5aa9ff", "epic": "b36bff", "legendary": "ff8a2a", "mythic": "ff4d4d", "ascended": "4de1ff" },
+  "enemy_only": ["elite"],
+  "drop_from_level": { "common": 1, "uncommon": 10, "rare": 30, "epic": 80, "legendary": 150, "mythic": 300, "ascended": 800 }
+}

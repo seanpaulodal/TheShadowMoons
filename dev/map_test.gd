@@ -127,8 +127,8 @@ func _test_map_data() -> void:
 
 func _test_day_night_rules() -> void:
 	print("[map] --- day and night ---")
-	var noon = DayNightRules.state_for_hour(12.0)
-	var midnight = DayNightRules.state_for_hour(0.0)
+	var noon := DayNightRules.state_for_hour(12.0)
+	var midnight := DayNightRules.state_for_hour(0.0)
 	_near("noon: full sun", noon["sun_energy"], 1.15)
 	_near("noon: not night", noon["night"], 0.0)
 	_near("noon: the sun is high (75 degrees)", noon["sun_elevation"], 75.0, 0.1)
@@ -141,28 +141,28 @@ func _test_day_night_rules() -> void:
 	_near("dawn is in between (6:30: sun 0.55)", DayNightRules.state_for_hour(6.5)["sun_energy"], 0.55)
 	_near("dusk is in between (18:00: sun 0.6)", DayNightRules.state_for_hour(18.0)["sun_energy"], 0.6)
 
-	var rising = true
-	var previous = -1.0
+	var rising := true
+	var previous := -1.0
 	for step in range(50, 121):                        # 5:00 to 12:00
-		var energy = float(DayNightRules.state_for_hour(float(step) / 10.0)["sun_energy"])
+		var energy := float(DayNightRules.state_for_hour(float(step) / 10.0)["sun_energy"])
 		if energy < previous - 0.0001:
 			rising = false
 		previous = energy
 	_eq("from 5:00 to noon the sun only gets stronger", rising, true)
-	var jump = absf(float(DayNightRules.state_for_hour(11.99)["sun_energy"]) - float(DayNightRules.state_for_hour(12.01)["sun_energy"]))
+	var jump := absf(float(DayNightRules.state_for_hour(11.99)["sun_energy"]) - float(DayNightRules.state_for_hour(12.01)["sun_energy"]))
 	_report("there are no sudden jumps in the light", jump < 0.01, str(jump))
 	_near("hours wrap around: 25:00 is 1:00", DayNightRules.state_for_hour(25.0)["night"], DayNightRules.state_for_hour(1.0)["night"])
 
-	_eq("hour text", DayNightRules.format_hour(14.6), "2:36 PM")
-	_eq("midnight text", DayNightRules.format_hour(0.0), "12:00 AM")
-	_eq("the last minute of the day", DayNightRules.format_hour(23.999), "11:59 PM")
+	_eq("hour text", DayNightRules.format_hour(14.6), "14:36")
+	_eq("midnight text", DayNightRules.format_hour(0.0), "00:00")
+	_eq("the last minute of the day", DayNightRules.format_hour(23.999), "23:59")
 	_eq("period: 3:00 is night", DayNightRules.period_name(3.0), "Night")
 	_eq("period: 6:00 is dawn", DayNightRules.period_name(6.0), "Dawn")
 	_eq("period: 12:00 is day", DayNightRules.period_name(12.0), "Day")
 	_eq("period: 18:00 is dusk", DayNightRules.period_name(18.0), "Dusk")
 	_eq("period: 21:00 is night", DayNightRules.period_name(21.0), "Night")
 	_eq("a fixed hour comes from the data", DayNightRules.hour_from_rules({"mode": "fixed", "fixed_hour": 9.5}), 9.5)
-	var real = DayNightRules.hour_from_rules({"mode": "real_clock", "time_scale": 1.0})
+	var real := DayNightRules.hour_from_rules({"mode": "real_clock", "time_scale": 1.0})
 	_report("the real clock gives an hour between 0 and 24", real >= 0.0 and real < 24.0, str(real))
 
 
@@ -174,7 +174,7 @@ func _test_waypoint_rules() -> void:
 	_eq("activating: too far", WaypointRules.activation_error(false, 9.0, 0, 3.2), "TOO_FAR")
 	_eq("activating: enemies near", WaypointRules.activation_error(false, 2.0, 2, 3.2), "ENEMIES_NEAR")
 	_eq("activating: already active", WaypointRules.activation_error(true, 2.0, 0, 3.2), "ALREADY_ACTIVE")
-	var character = {"current_map": "map_1", "waypoints": ["oakhaven_village", "goblin_hollow"]}
+	var character := {"current_map": "map_1", "waypoints": ["oakhaven_village", "goblin_hollow"]}
 	_eq("teleporting: all fine", WaypointRules.teleport_error(character, "goblin_hollow", false, 10.0, 5.0), "")
 	_eq("teleporting: a waypoint you have not activated", WaypointRules.teleport_error(character, "ruined_temple", false, 10.0, 5.0), "LOCKED")
 	_eq("teleporting: right after a fight", WaypointRules.teleport_error(character, "goblin_hollow", false, 2.0, 5.0), "IN_COMBAT")
@@ -183,7 +183,7 @@ func _test_waypoint_rules() -> void:
 	_eq("two of six are active", WaypointRules.unlocked_count(character, "map_1"), 2)
 	_eq("a distance in metres", WaypointRules.distance_text(34.6), "35 m")
 	_eq("a long distance in kilometres", WaypointRules.distance_text(1250.0), "1.2 km")
-	var every_code_has_text = true
+	var every_code_has_text := true
 	for code in ["TOO_FAR", "ENEMIES_NEAR", "ALREADY_ACTIVE", "LOCKED", "IN_COMBAT", "DEAD", "UNKNOWN"]:
 		if WaypointRules.message(code) == "That did not work.":
 			every_code_has_text = false
@@ -194,7 +194,7 @@ func _test_session_waypoints() -> void:
 	print("[map] --- saved waypoints ---")
 	_new_character()
 	_eq("a new character starts with the home waypoint", Session.character["waypoints"], ["oakhaven_village"])
-	var result = Session.unlock_waypoint("goblin_hollow")
+	var result := Session.unlock_waypoint("goblin_hollow")
 	_eq("activating another works", [result["ok"], result["already"]], [true, false])
 	_eq("...it is on the character", Session.character["waypoints"], ["oakhaven_village", "goblin_hollow"])
 	_eq("...and waiting to be saved", Session.has_unsaved_changes(), true)
@@ -217,15 +217,15 @@ func _test_scenery() -> void:
 	_eq("20 mountains in the distance", decor.mountain_count, 20)
 	_report("the whole scenery is only a few nodes (cheap on a phone)", decor.get_child_count() < 40, str(decor.get_child_count()))
 
-	var multi_meshes = 0
+	var multi_meshes := 0
 	for child in decor.get_children():
 		if child is MultiMeshInstance3D:
 			multi_meshes += 1
 	_eq("trees (3 parts), rocks and mountains are 5 grouped draws", multi_meshes, 5)
-	var body = decor.get_node("DecorBody") as StaticBody3D
+	var body := decor.get_node("DecorBody") as StaticBody3D
 	_eq("every solid thing shares one physics body", body.get_child_count(), decor.tree_positions.size() + decor.rock_positions.size() + 9)
 
-	var keep_clear_ok = true
+	var keep_clear_ok := true
 	var reserved: Array = [[Vector2.ZERO, 10.0]]
 	for shop in DataRegistry.get_config("shop_rules")["shops"]:
 		reserved.append([MapData.position_of(shop), 5.0])
@@ -241,19 +241,19 @@ func _test_scenery() -> void:
 				keep_clear_ok = false
 	_eq("nothing grows at the start, in the market, the camps, or at waypoints and fountains", keep_clear_ok, true)
 
-	var spaced = true
+	var spaced := true
 	for i in decor.tree_positions.size():
 		for j in range(i + 1, decor.tree_positions.size()):
 			if (decor.tree_positions[i] as Vector2).distance_to(decor.tree_positions[j]) < 5.0:
 				spaced = false
 	_eq("trees never touch each other", spaced, true)
-	var inside = true
+	var inside := true
 	for spot in decor.tree_positions:
 		if absf(spot.x) > 94.0 or absf(spot.y) > 94.0:
 			inside = false
 	_eq("all trees are inside the walls", inside, true)
 
-	var again = MapDecor.new()
+	var again := MapDecor.new()
 	add_child(again)
 	again.build("map_1", reserved)
 	_eq("the same map always gets the same trees", again.tree_positions, decor.tree_positions)
@@ -269,7 +269,7 @@ func _test_waypoints_and_activation() -> void:
 	Session.character_changed.emit()
 	await _frames(3)
 	_eq("six waypoint obelisks stand in the world", _world.waypoints.size(), 6)
-	var by_id = {}
+	var by_id := {}
 	for waypoint in _world.waypoints:
 		by_id[waypoint.waypoint_id] = waypoint
 	_eq("the home waypoint is blue", (by_id["oakhaven_village"] as Waypoint).is_blue(), true)
@@ -282,7 +282,7 @@ func _test_waypoints_and_activation() -> void:
 	await _stand_at(Vector3(16, 0.2, 0.5))
 	_eq("next to a red waypoint the button offers to activate it", _hud._interact_button.text, "Activate: Goblin Hollow")
 
-	var guard = Enemy.new()
+	var guard := Enemy.new()
 	guard.setup("green_goblin", Vector3(16, 0, 8), _world)
 	guard.test_rolls = {"hit": 99.0, "parry": 99.9, "crit": 99.9, "block": 99.9, "weapon": 0.5}
 	_world.add_child(guard)
@@ -318,14 +318,14 @@ func _test_map_window_and_teleport() -> void:
 	_player._combat_clock = 99.0
 	_hud.open_map()
 	await _frames(2)
-	var window = _hud.map_window
+	var window := _hud.map_window
 	_eq("the Map window opens", window.visible, true)
 	_eq("it counts the active waypoints (home, hollow, marsh)", "3 / 6" in window._summary.text, true)
 	_report("...and names the map", "Oakhaven Wilds" in window._summary.text)
 	_eq("it lists all six", window._list.get_child_count(), 6)
-	var enabled = 0
+	var enabled := 0
 	for row in window._list.get_children():
-		var button = row.get_child(0).get_child(row.get_child(0).get_child_count() - 1) as Button
+		var button := row.get_child(0).get_child(row.get_child(0).get_child_count() - 1) as Button
 		if not button.disabled:
 			enabled += 1
 	_eq("only the three active ones can be teleported to", enabled, 3)
@@ -334,18 +334,18 @@ func _test_map_window_and_teleport() -> void:
 
 	var arrivals: Array = []
 	_hud.teleported.connect(func(waypoint_id: String) -> void: arrivals.append(waypoint_id))
-	var go = _hud.teleport_to("spider_marsh")
+	var go := _hud.teleport_to("spider_marsh")
 	_eq("teleporting to an active waypoint is accepted", go["ok"], true)
 	await _frames(4)
 	_eq("the screen is fading", _hud._fade.visible, true)
 	_report("...with the place named", "Spider Marsh" in _hud._fade_label.text, _hud._fade_label.text)
 	_eq("the controls are off while it happens", _world.controls.enabled, false)
-	_eq("a second teleport is refused meanwhile", _hud.teleport_to("goblin_hollow").get("error", ""), "BUSY")
+	_eq("a second teleport is refused meanwhile", _hud.teleport_to("goblin_hollow")["error"], "BUSY")
 	await _frames(40)
 	_eq("it finishes", arrivals, ["spider_marsh"])
 	_eq("the fade is gone", _hud._fade.visible, false)
 	_eq("the controls are back", _world.controls.enabled, true)
-	var marsh = MapData.position_of(MapData.waypoint("map_1", "spider_marsh"))
+	var marsh := MapData.position_of(MapData.waypoint("map_1", "spider_marsh"))
 	_report("the player is now at the Spider Marsh obelisk", Vector2(_player.global_position.x, _player.global_position.z).distance_to(marsh) < 5.0, str(_player.global_position))
 	_eq("the windows were closed", window.visible, false)
 
@@ -382,10 +382,10 @@ func _test_fountains() -> void:
 	await _stand_at(Vector3(0, 0.2, 20.0))
 	_player._combat_clock = 0.0
 	_player.combatant.take_damage(100)
-	var hp = _player.combatant.hp
+	var hp := _player.combatant.hp
 	await _frames(60)
 	_player._combat_clock = 0.0
-	var gained = _player.combatant.hp - hp
+	var gained := _player.combatant.hp - hp
 	_report("a second at the fountain heals about 10", gained >= 9 and gained <= 11, "+%d" % gained)
 	_eq("the fountain is glowing brighter while it heals", village._sparkles.speed_scale, 2.0)
 	await _frames(40)
@@ -412,7 +412,7 @@ func _test_fountains() -> void:
 
 	var rate: Dictionary = MapData.get_map("map_1")
 	rate["heal_per_second"] = 20
-	var quick = HealingFountain.new()
+	var quick := HealingFountain.new()
 	quick.position = Vector3(60, 0, 60)
 	_world.add_child(quick)
 	await _frames(2)
@@ -435,8 +435,8 @@ func _test_sky_and_moons() -> void:
 	sky.apply_now()
 	_near("at noon the sun is strong", sun.light_energy, 1.15)
 	_eq("...and the moons are hidden", [sky.moon_visible(0), sky.moon_visible(1), sky.moon_visible(2)], [false, false, false])
-	var day_ambient = environment.ambient_light_energy
-	var day_sky = environment.background_color
+	var day_ambient := environment.ambient_light_energy
+	var day_sky := environment.background_color
 
 	sky.hour_override = 0.0
 	sky.apply_now()
@@ -459,13 +459,13 @@ func _test_sky_and_moons() -> void:
 	sky.hour_override = 0.0
 	sky.apply_now()
 	await _frames(3)
-	var camera = get_viewport().get_camera_3d()
+	var camera := get_viewport().get_camera_3d()
 	var first: Vector3 = sky._moons[0]["direction"]
 	var offset: Vector3 = (sky._moons[0]["mesh"] as MeshInstance3D).global_position - camera.global_position
 	_report("a moon sits at its fixed direction from the camera", offset.normalized().distance_to(first) < 0.01 and absf(offset.length() - DayNight.MOON_DISTANCE) < 1.0)
-	var azimuth = deg_to_rad(205.0)
-	var elevation = deg_to_rad(42.0)
-	var expected = Vector3(sin(azimuth) * cos(elevation), sin(elevation), -cos(azimuth) * cos(elevation))
+	var azimuth := deg_to_rad(205.0)
+	var elevation := deg_to_rad(42.0)
+	var expected := Vector3(sin(azimuth) * cos(elevation), sin(elevation), -cos(azimuth) * cos(elevation))
 	_report("...from the data's azimuth and elevation (moon 1)", first.distance_to(expected) < 0.001)
 	await _stand_at(Vector3(30, 0.2, -30))
 	await _frames(3)
@@ -475,9 +475,9 @@ func _test_sky_and_moons() -> void:
 	# The HUD clock.
 	sky.hour_override = 14.6
 	await _frames(80)
-	_eq("the HUD clock shows the time of day", _hud._time_label.text, "Day  2:36 PM")
+	_eq("the HUD clock shows the time of day", _hud._time_label.text, "Day  14:36")
 	sky.hour_override = -1.0
-	var real_hour = sky.current_hour()
+	var real_hour := sky.current_hour()
 	_report("with no override the real clock is used", real_hour >= 0.0 and real_hour < 24.0)
 	sky.hour_override = 12.0
 	sky.apply_now()
@@ -488,7 +488,7 @@ func _test_sky_and_moons() -> void:
 func _test_minimap() -> void:
 	print("[map] --- minimap ---")
 	await _stand_at(Vector3(0, 0.2, 0))
-	var minimap = _hud.minimap
+	var minimap := _hud.minimap
 	_eq("a minimap is on the screen", minimap != null, true)
 	_eq("it starts small and round", minimap.expanded, false)
 	_near("its size is the compact size", minimap.size.x, Minimap.COMPACT_SIZE, 2.0)
@@ -497,26 +497,26 @@ func _test_minimap() -> void:
 	# Put a few things in the world to mark.
 	var goblins: Array = []
 	for i in 3:
-		var enemy = Enemy.new()
+		var enemy := Enemy.new()
 		enemy.setup("green_goblin", Vector3(30 + i * 3, 0, 30), _world)
 		_world.add_child(enemy)
 		goblins.append(enemy)
 	LootDrop.spawn(_world, Vector3(-20, 0, 20), "iron_ring")
 	await _frames(15)
-	var markers = minimap.collect_markers()
-	var counts = {}
+	var markers := minimap.collect_markers()
+	var counts := {}
 	for marker in markers:
 		counts[marker["kind"]] = int(counts.get(marker["kind"], 0)) + 1
 	_eq("it marks the 3 enemies", counts.get("enemy", 0), 3)
 	_eq("...the dropped item", counts.get("loot", 0), 1)
-	_eq("...the 5 shopkeepers", counts.get("npc", 0), 5)
+	_eq("...the 6 shopkeepers (the Rebirth Keeper too)", counts.get("npc", 0), 6)
 	_eq("...the 3 active waypoints in blue", counts.get("waypoint_on", 0), 3)
 	_eq("...the 3 inactive ones in red", counts.get("waypoint_off", 0), 3)
 	_eq("...the 2 fountains", counts.get("fountain", 0), 2)
 	_eq("enemy markers know the enemy's level", markers.filter(func(m: Dictionary) -> bool: return m["kind"] == "enemy")[0]["level"], 3)
 	goblins[0].combatant.take_damage(100000)
 	await _frames(15)
-	var after_death = 0
+	var after_death := 0
 	for marker in minimap.collect_markers():
 		if marker["kind"] == "enemy":
 			after_death += 1
@@ -528,7 +528,7 @@ func _test_minimap() -> void:
 	_eq("something 50 m away is not", Minimap.in_circle(Vector2(50, 0), Minimap.COMPACT_RANGE - 1.5), false)
 	_eq("a diagonal 40 m away (28 + 28) is out of range", Minimap.in_circle(Vector2(31, 31), Minimap.COMPACT_RANGE - 1.5), false)
 
-	var tap = InputEventMouseButton.new()
+	var tap := InputEventMouseButton.new()
 	tap.button_index = MOUSE_BUTTON_LEFT
 	tap.pressed = true
 	minimap._gui_input(tap)
@@ -537,7 +537,7 @@ func _test_minimap() -> void:
 	_eq("...it counts as an open window", _hud.is_window_open(), true)
 	_eq("...the controls are off", _world.controls.enabled, false)
 	_eq("...with a seven-line legend", Minimap.LEGEND.size(), 7)
-	var every_colour = true
+	var every_colour := true
 	for entry in Minimap.LEGEND:
 		if not Minimap.COLORS.has(entry[1]):
 			every_colour = false

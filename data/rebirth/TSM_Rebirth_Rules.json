@@ -1,0 +1,514 @@
+{
+  "_note": "The Rebirth System (approved design). Everything here is configurable. points_per_rebirth is exactly 5 and max_points 50 (= 10 x 5). Trials: defeat the listed enemies (existing enemy ids) with no time limit; hp_scale lowers their health for the early ranks (a first guess: tune it). Materials: Rebirth Sigils (sold by the Rebirth Keeper) and the Relic you win in that rank's trial. 'access' rewards are recorded on the character now and will gate dungeons and bosses when those exist.",
+  "max_rank": 10,
+  "required_level": 300,
+  "points_per_rebirth": 5,
+  "max_points": 50,
+  "sigil_price": 15000,
+  "redistribution_gold_per_rank": 2000,
+  "ranks": [
+    {
+      "rank": 0,
+      "title": "Mortal"
+    },
+    {
+      "rank": 1,
+      "title": "Awakened"
+    },
+    {
+      "rank": 2,
+      "title": "Ascendant"
+    },
+    {
+      "rank": 3,
+      "title": "Elite"
+    },
+    {
+      "rank": 4,
+      "title": "Exalted"
+    },
+    {
+      "rank": 5,
+      "title": "Champion"
+    },
+    {
+      "rank": 6,
+      "title": "Veteran"
+    },
+    {
+      "rank": 7,
+      "title": "Legendary"
+    },
+    {
+      "rank": 8,
+      "title": "Mythic"
+    },
+    {
+      "rank": 9,
+      "title": "Celestial"
+    },
+    {
+      "rank": 10,
+      "title": "Eternal"
+    }
+  ],
+  "requirements": [
+    {
+      "rank": 1,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_01",
+        "name": "Basic Rebirth Trial",
+        "description": "Defeat 1 foe of the Shadow Moons to prove you are ready for Rebirth 1. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "obsidian_spellguard",
+            "count": 1
+          }
+        ],
+        "hp_scale": 0.1,
+        "relic": "relic_r01_awakened"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 2
+        },
+        {
+          "item_id": "relic_r01_awakened",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "titles": [
+          "title_awakened"
+        ],
+        "text": "Awakened title"
+      }
+    },
+    {
+      "rank": 2,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_02",
+        "name": "Enhanced Rebirth Trial",
+        "description": "Defeat 1 foe of the Shadow Moons to prove you are ready for Rebirth 2. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "stormforged_colossus",
+            "count": 1
+          }
+        ],
+        "hp_scale": 0.12,
+        "relic": "relic_r02_ascendant"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 4
+        },
+        {
+          "item_id": "relic_r02_ascendant",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "auras": [
+          "aura_rebirth"
+        ],
+        "text": "Rebirth aura (cosmetic)"
+      }
+    },
+    {
+      "rank": 3,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_03",
+        "name": "Advanced Rebirth Trial",
+        "description": "Defeat 1 foe of the Shadow Moons to prove you are ready for Rebirth 3. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "astral_soulweaver",
+            "count": 1
+          }
+        ],
+        "hp_scale": 0.15,
+        "relic": "relic_r03_elite"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 6
+        },
+        {
+          "item_id": "relic_r03_elite",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "access": [
+          "access_advanced_dungeons"
+        ],
+        "text": "Advanced dungeon access (recorded now, enforced when dungeons exist)"
+      }
+    },
+    {
+      "rank": 4,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_04",
+        "name": "Elite Rebirth Trial",
+        "description": "Defeat 2 foes of the Shadow Moons to prove you are ready for Rebirth 4. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "sunken_abyss_serpent",
+            "count": 2
+          }
+        ],
+        "hp_scale": 0.18,
+        "relic": "relic_r04_exalted"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 8
+        },
+        {
+          "item_id": "relic_r04_exalted",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "cosmetics": [
+          "cosmetic_rebirth_cloak"
+        ],
+        "text": "Exclusive cosmetic: Rebirth Cloak"
+      }
+    },
+    {
+      "rank": 5,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_05",
+        "name": "Champion Rebirth Trial",
+        "description": "Defeat 2 foes of the Shadow Moons to prove you are ready for Rebirth 5. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "ancient_moonstone_guardian",
+            "count": 2
+          }
+        ],
+        "hp_scale": 0.2,
+        "relic": "relic_r05_champion"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 10
+        },
+        {
+          "item_id": "relic_r05_champion",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "access": [
+          "access_elite_bosses"
+        ],
+        "text": "Elite boss access (recorded now, enforced when bosses exist)"
+      }
+    },
+    {
+      "rank": 6,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_06",
+        "name": "Veteran Rebirth Trial",
+        "description": "Defeat 2 foes of the Shadow Moons to prove you are ready for Rebirth 6. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "hollow_crown_paladin",
+            "count": 2
+          }
+        ],
+        "hp_scale": 0.25,
+        "relic": "relic_r06_veteran"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 12
+        },
+        {
+          "item_id": "relic_r06_veteran",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "items": [
+          {
+            "item_id": "token_boss_elite",
+            "qty": 5
+          },
+          {
+            "item_id": "enh_protection_charm",
+            "qty": 1
+          }
+        ],
+        "text": "Progression rewards: 5 Elite Boss Tokens and a Protection Charm"
+      }
+    },
+    {
+      "rank": 7,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_07",
+        "name": "Legendary Rebirth Trial",
+        "description": "Defeat 3 foes of the Shadow Moons to prove you are ready for Rebirth 7. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "ashfall_revenant",
+            "count": 3
+          }
+        ],
+        "hp_scale": 0.3,
+        "relic": "relic_r07_legendary"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 14
+        },
+        {
+          "item_id": "relic_r07_legendary",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "access": [
+          "access_legendary_dungeons"
+        ],
+        "text": "Legendary dungeon access (recorded now, enforced when dungeons exist)"
+      }
+    },
+    {
+      "rank": 8,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_08",
+        "name": "Mythic Rebirth Trial",
+        "description": "Defeat 3 foes of the Shadow Moons to prove you are ready for Rebirth 8. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "abyssmaw_devourer",
+            "count": 3
+          }
+        ],
+        "hp_scale": 0.35,
+        "relic": "relic_r08_mythic"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 16
+        },
+        {
+          "item_id": "relic_r08_mythic",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "access": [
+          "access_mythic_bosses"
+        ],
+        "text": "Mythic boss access (recorded now, enforced when bosses exist)"
+      }
+    },
+    {
+      "rank": 9,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_09",
+        "name": "Celestial Rebirth Trial",
+        "description": "Defeat 3 foes of the Shadow Moons to prove you are ready for Rebirth 9. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "sunscarred_phoenix",
+            "count": 3
+          }
+        ],
+        "hp_scale": 0.4,
+        "relic": "relic_r09_celestial"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 18
+        },
+        {
+          "item_id": "relic_r09_celestial",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "titles": [
+          "title_celestial"
+        ],
+        "cosmetics": [
+          "cosmetic_celestial_wings"
+        ],
+        "text": "Celestial title and Celestial Wings cosmetic"
+      }
+    },
+    {
+      "rank": 10,
+      "required_level": 300,
+      "trial": {
+        "id": "rebirth_trial_10",
+        "name": "Eternal Rebirth Trial",
+        "description": "Defeat 4 foes of the Shadow Moons to prove you are ready for Rebirth 10. Falling in the trial ends the attempt; you can try again.",
+        "enemies": [
+          {
+            "enemy_id": "nightfall_leviathan",
+            "count": 4
+          }
+        ],
+        "hp_scale": 0.5,
+        "relic": "relic_r10_eternal"
+      },
+      "materials": [
+        {
+          "item_id": "rebirth_sigil",
+          "qty": 20
+        },
+        {
+          "item_id": "relic_r10_eternal",
+          "qty": 1
+        }
+      ],
+      "rewards": {
+        "titles": [
+          "title_eternal"
+        ],
+        "auras": [
+          "aura_eternal"
+        ],
+        "cosmetics": [
+          "cosmetic_eternal_crown"
+        ],
+        "text": "Eternal title, Eternal Aura and Eternal Crown cosmetic"
+      }
+    }
+  ],
+  "attributes": [
+    "str",
+    "vit",
+    "int",
+    "dex",
+    "wis",
+    "lck",
+    "agi",
+    "cha"
+  ],
+  "recommended_builds": {
+    "warrior": {
+      "primary": [
+        "str",
+        "vit"
+      ],
+      "secondary": [
+        "agi",
+        "dex"
+      ],
+      "role": "Physical damage, frontline durability, defense and weapon mastery."
+    },
+    "mage": {
+      "primary": [
+        "int",
+        "wis"
+      ],
+      "secondary": [
+        "vit",
+        "dex"
+      ],
+      "role": "Magical damage, spell power, elemental attacks and mana efficiency."
+    },
+    "archer": {
+      "primary": [
+        "dex",
+        "agi"
+      ],
+      "secondary": [
+        "str",
+        "lck"
+      ],
+      "role": "Ranged physical damage, accuracy, precision and critical attacks."
+    },
+    "rogue": {
+      "primary": [
+        "dex",
+        "agi"
+      ],
+      "secondary": [
+        "lck",
+        "str"
+      ],
+      "role": "Assassination, burst damage, critical hits, evasion and mobility."
+    },
+    "gunner": {
+      "primary": [
+        "dex",
+        "str"
+      ],
+      "secondary": [
+        "agi",
+        "lck"
+      ],
+      "role": "Ranged physical damage, firearm mastery, precision and sustained attacks."
+    },
+    "healer": {
+      "primary": [
+        "wis",
+        "int"
+      ],
+      "secondary": [
+        "vit",
+        "dex"
+      ],
+      "role": "Healing, support, mana management and survivability."
+    },
+    "extreme": {
+      "primary": [
+        "str",
+        "agi"
+      ],
+      "secondary": [
+        "vit",
+        "dex"
+      ],
+      "role": "High offensive power, aggressive combat and combat endurance."
+    },
+    "brawler": {
+      "primary": [
+        "str",
+        "vit"
+      ],
+      "secondary": [
+        "agi",
+        "dex"
+      ],
+      "role": "Close-range physical combat, sustained fighting and resilience."
+    },
+    "necromancer": {
+      "primary": [
+        "int",
+        "wis"
+      ],
+      "secondary": [
+        "vit",
+        "lck"
+      ],
+      "role": "Dark magic, summoning, debuffs and minion management."
+    }
+  }
+}

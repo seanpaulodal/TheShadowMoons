@@ -116,7 +116,7 @@ func _test_world_setup() -> void:
 	_eq("the dummy never dies", _dummy.combatant.immortal, true)
 	_eq("the dummy gives no attack", _dummy.combatant.stats["atk_power"], 0.0)
 	_eq("the player is a fighter on the player team", _player.combatant.team, "player")
-	_eq("the player's health comes from the stats", _player.combatant.max_health(), 134)
+	_eq("the player's health comes from the stats (VIT 8 x 20)", _player.combatant.max_health(), 160)
 	_eq("the HUD exists", _world.combat_hud != null, true)
 	_near("warrior attack range is 3", _player.attack_range(), 3.0)
 

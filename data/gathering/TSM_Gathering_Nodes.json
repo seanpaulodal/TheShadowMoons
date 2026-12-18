@@ -1,0 +1,66 @@
+{
+  "_note": "Gathering nodes DATA STRUCTURE (placeholders). They are not placed in the world: the gathering system is not built yet.",
+  "implemented": false,
+  "nodes": [
+    {
+      "id": "node_moonpetal_patch",
+      "name": "Moonpetal Patch",
+      "yields": {
+        "item_id": "gather_moonpetal",
+        "min": 1,
+        "max": 3
+      },
+      "respawn_seconds": 120
+    },
+    {
+      "id": "node_ashroot_bed",
+      "name": "Ashroot Bed",
+      "yields": {
+        "item_id": "gather_ashroot",
+        "min": 1,
+        "max": 3
+      },
+      "respawn_seconds": 120
+    },
+    {
+      "id": "node_ironvein",
+      "name": "Ironvein Deposit",
+      "yields": {
+        "item_id": "gather_ironvein_ore",
+        "min": 1,
+        "max": 2
+      },
+      "respawn_seconds": 240
+    },
+    {
+      "id": "node_shadowglass_crack",
+      "name": "Shadowglass Crack",
+      "yields": {
+        "item_id": "gather_shadowglass",
+        "min": 1,
+        "max": 2
+      },
+      "respawn_seconds": 300
+    },
+    {
+      "id": "node_wisp_gathering",
+      "name": "Wisp Gathering",
+      "yields": {
+        "item_id": "gather_wisp_dust",
+        "min": 1,
+        "max": 3
+      },
+      "respawn_seconds": 300
+    },
+    {
+      "id": "node_pearl_bed",
+      "name": "Drowned Pearl Bed",
+      "yields": {
+        "item_id": "gather_drowned_pearl",
+        "min": 1,
+        "max": 1
+      },
+      "respawn_seconds": 600
+    }
+  ]
+}

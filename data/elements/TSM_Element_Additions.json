@@ -1,0 +1,18 @@
+{
+  "_note": "ADDITIONS to the element chart (TSM_Element_Rules.json is not edited). The 7 new elements (Moon is an alias of Lunar) use the same rules as the original ten: an attack of element X does extra damage (x1.5) to a target whose entry lists X in weak_to, and reduced damage (x0.5) if it lists X in resists. relations_add only ADDS entries to existing elements (nothing is removed or changed). The multipliers themselves (1.5 / 0.5 / 0) are unchanged. Interactions below are a first pass for you to tune.",
+  "elements": {
+    "arcana":  { "weak_to": ["runic", "spirit"],   "resists": ["arcana", "astral"],        "immune_to": [] },
+    "astral":  { "weak_to": ["eclipse", "arcana"], "resists": ["astral", "lunar", "holy"], "immune_to": [] },
+    "blood":   { "weak_to": ["holy", "ice"],       "resists": ["blood", "dark", "poison"], "immune_to": [] },
+    "eclipse": { "weak_to": ["astral", "holy"],    "resists": ["eclipse", "dark", "lunar"],"immune_to": [] },
+    "lunar":   { "weak_to": ["eclipse", "fire"],   "resists": ["lunar", "ice", "dark"],    "immune_to": [] },
+    "runic":   { "weak_to": ["shock", "arcana"],   "resists": ["runic", "earth", "physical"], "immune_to": [] },
+    "spirit":  { "weak_to": ["dark", "blood"],     "resists": ["spirit", "holy", "physical"], "immune_to": [] }
+  },
+  "aliases": { "moon": "lunar", "moonlit": "lunar", "arcane": "arcana", "astro": "astral", "rune": "runic", "ghost": "spirit", "soul": "spirit" },
+  "relations_add": {
+    "dark":   { "weak_to": ["lunar", "astral"] },
+    "poison": { "weak_to": ["arcana"] },
+    "earth":  { "weak_to": ["runic"] }
+  }
+}

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cgqov5kmkycvl"]
+
+[ext_resource type="Script" uid="uid://cm74de6tjj6hu" path="res://Scripts/enemy.gd" id="1_3qvwu"]
+[ext_resource type="Texture2D" uid="uid://bqdv7ktfl80wk" path="res://EnemyPortrait/Flesh Abomination.png" id="2_3qvwu"]
+[ext_resource type="PackedScene" uid="uid://8i424qokw3bj" path="res://Enemies/FleshAbomination/parasite.tscn" id="3_3qvwu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3dxm6"]
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gyc6d"]
+height = 4.0547853
+
+[sub_resource type="Gradient" id="Gradient_uwmqe"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2gl7k"]
+gradient = SubResource("Gradient_uwmqe")
+
+[sub_resource type="Gradient" id="Gradient_dg50b"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eveg2"]
+gradient = SubResource("Gradient_dg50b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_4gyqm"]
+material = SubResource("StandardMaterial3D_4gyqm")
+inner_radius = 0.9
+rings = 32
+ring_segments = 16
+
+[node name="FleshAbomination" type="CharacterBody3D" unique_id=1425995599 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
+input_capture_on_drag = true
+script = ExtResource("1_3qvwu")
+enemy_id = "flesh_abomination"
+enemy_portrait = ExtResource("2_3qvwu")
+anim_player = NodePath("FleshAbomination/AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1748074038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98173785, 0)
+shape = SubResource("CapsuleShape3D_3dxm6")
+
+[node name="FleshAbomination" parent="." unique_id=1978730829 instance=ExtResource("3_3qvwu")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Skeleton3D" parent="FleshAbomination" index="0" unique_id=555368740]
+bones/0/position = Vector3(3.9822828e-07, 1.1308396, -0.016701426)
+bones/0/rotation = Quaternion(0, 0, 8.726646e-07, 1)
+bones/13/rotation = Quaternion(-5.9604627e-08, -5.9561902e-08, 5.9604645e-08, 1)
+bones/14/rotation = Quaternion(-0.0009260144, 4.4156775e-05, -8.5432206e-05, 0.9999996)
+bones/15/rotation = Quaternion(0.21937399, 0.07182279, 0.25500926, 0.9389819)
+bones/19/rotation = Quaternion(0.0009260404, 3.9936218e-08, 8.535216e-05, 0.9999996)
+bones/23/rotation = Quaternion(0.00092624675, -7.89551e-08, 8.577981e-05, 0.9999996)
+bones/27/rotation = Quaternion(0.00092598086, -6.389997e-08, 8.587284e-05, 0.9999996)
+bones/31/rotation = Quaternion(0.00092598086, 2.528262e-08, 8.5383705e-05, 0.9999996)
+bones/35/rotation = Quaternion(0.52750254, -0.47089392, 0.61615896, 0.34691238)
+bones/37/rotation = Quaternion(-5.960463e-08, 5.960464e-08, -5.9604645e-08, 1)
+bones/38/rotation = Quaternion(-0.0009370714, -4.0596344e-05, 8.543506e-05, 0.9999996)
+bones/39/rotation = Quaternion(0.22015338, -0.0689907, -0.25434616, 0.93919164)
+bones/40/rotation = Quaternion(3.2712686e-07, -4.4921816e-08, 2.9727966e-07, 1)
+bones/41/rotation = Quaternion(2.2564912e-07, 2.3312694e-08, -1.1211227e-07, 1)
+bones/43/rotation = Quaternion(0.0009370678, 5.6591754e-09, -8.55327e-05, 0.9999996)
+bones/47/rotation = Quaternion(0.00093718705, 3.53906e-08, -8.547307e-05, 0.9999996)
+bones/51/rotation = Quaternion(0.00093709765, 2.0469148e-08, -8.544328e-05, 0.9999996)
+bones/52/rotation = Quaternion(1.09983375e-07, 1.0730999e-14, -8.940697e-08, 1)
+bones/53/rotation = Quaternion(7.131914e-08, -1.489853e-08, 2.0271036e-08, 1)
+bones/55/rotation = Quaternion(0.00093697844, -6.892758e-08, -8.544336e-05, 0.9999996)
+bones/59/rotation = Quaternion(8.103675e-09, 0.02006075, 0.99979883, 6.5200425e-07)
+bones/60/rotation = Quaternion(-0.068238154, 2.940925e-10, 1.7420226e-10, 0.99766916)
+bones/61/rotation = Quaternion(0.43147793, -0.10105164, 0.122090966, 0.888093)
+bones/64/rotation = Quaternion(8.632284e-07, 0.02006231, 0.9997987, 1.524711e-06)
+bones/65/rotation = Quaternion(-0.0682421, 1.2982362e-07, 1.7308254e-06, 0.9976688)
+bones/66/rotation = Quaternion(0.43147677, 0.10105245, -0.12208888, 0.88809377)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1353481687]
+target_desired_distance = 2.0
+avoidance_enabled = true
+radius = 1.0
+neighbor_distance = 5.0
+max_neighbors = 5
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=469712547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.166701, 0)
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1560977073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0776892, 0)
+top_level = true
+shape = SubResource("CapsuleShape3D_gyc6d")
+
+[node name="HealthBarSprite" type="Sprite3D" parent="." unique_id=1653639089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005187988, 4.245844, 0)
+billboard = 2
+
+[node name="SubViewport" type="SubViewport" parent="HealthBarSprite" unique_id=417960100]
+transparent_bg = true
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HealthBarSprite/SubViewport" unique_id=1615014872]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="EnemyLevelLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1771297601]
+visible = false
+layout_mode = 2
+text = "Level : 1"
+
+[node name="EnemyNameLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1383728486]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nemesis"
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=104155679]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_2gl7k")
+texture_progress = SubResource("GradientTexture2D_eveg2")
+
+[node name="EnemyHealthLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1891508111]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=937621799]
+transform = Transform3D(0.80999994, 0, 0, 0, 1, 0, 0, 0, 0.80999994, 0, 0, 0)
+mesh = SubResource("TorusMesh_4gyqm")
+
+[node name="HideHealthBarTimer" type="Timer" parent="." unique_id=1700964519]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="HideHealthBarTimer" to="." method="_on_hide_health_bar_timer_timeout"]
+
+[editable path="FleshAbomination"]

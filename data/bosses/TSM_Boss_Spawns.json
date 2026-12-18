@@ -1,0 +1,24 @@
+{
+  "_note": "Where bosses appear in the world. EMPTY ON PURPOSE: none of your data says where a boss lives (the enemy sheet has no map or location column, Map 1 is levels 1-50 and the lowest boss is level 450, and no other map exists), and bosses are not to be placed by guesswork. Send the location for each boss (map, x and z) and it goes here. Each entry below shows the format; the data check validates every entry.",
+  "_example": {
+    "id": "example_boss_spawn",
+    "enemy_id": "an enemy id whose type is Mini-Boss or World Boss",
+    "map_id": "map_1",
+    "position": [0, 0],
+    "enabled": true,
+    "activation": { "type": "proximity", "radius": 30.0, "min_level": 0, "required_item": "" },
+    "respawn": { "mode": "timer", "seconds": 600 },
+    "abilities": [
+      { "type": "slam", "interval": 10.0, "radius": 6.0, "telegraph": 1.2, "damage_percent": 150 },
+      { "type": "enrage", "hp_below_percent": 20, "attack_percent": 30 }
+    ]
+  },
+  "rules": {
+    "default_respawn_seconds": 600,
+    "world_boss_respawn_seconds": 1800,
+    "default_activation_radius": 30.0,
+    "min_distance_from_safe_places": 24.0,
+    "ability_types": ["slam", "enrage"]
+  },
+  "bosses": []
+}

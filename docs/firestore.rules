@@ -110,6 +110,38 @@ service cloud.firestore {
             && (!('trials' in k) || (k.trials is map && k.trials.size() <= 4));
         }
 
+        // Rebirth Points spent on the 8 attributes. Together they can never be more
+        // than 5 per Rebirth rank (the total is rank x 5, at most 50).
+        function validRebirthAttributes(a, rank) {
+          return a.keys().hasOnly(['str', 'vit', 'int', 'dex', 'wis', 'lck', 'agi', 'cha'])
+            && a.keys().hasAll(['str', 'vit', 'int', 'dex', 'wis', 'lck', 'agi', 'cha'])
+            && a['str'] is int && a['str'] >= 0
+            && a['vit'] is int && a['vit'] >= 0
+            && a['int'] is int && a['int'] >= 0
+            && a['dex'] is int && a['dex'] >= 0
+            && a['wis'] is int && a['wis'] >= 0
+            && a['lck'] is int && a['lck'] >= 0
+            && a['agi'] is int && a['agi'] >= 0
+            && a['cha'] is int && a['cha'] >= 0
+            && a['str'] + a['vit'] + a['int'] + a['dex'] + a['wis'] + a['lck'] + a['agi'] + a['cha'] <= rank * 5;
+        }
+
+        function validRebirthTrial(t) {
+          return t.keys().hasOnly(['rank', 'completed'])
+            && t['rank'] is int && t['rank'] >= 1 && t['rank'] <= 11
+            && t['completed'] is bool;
+        }
+
+        // Titles, cosmetics, auras and access flags the character owns.
+        function validUnlocks(u) {
+          return u.keys().hasOnly(['titles', 'cosmetics', 'auras', 'access', 'active_title'])
+            && (!('titles' in u) || (u['titles'] is list && u['titles'].size() <= 60))
+            && (!('cosmetics' in u) || (u['cosmetics'] is list && u['cosmetics'].size() <= 60))
+            && (!('auras' in u) || (u['auras'] is list && u['auras'].size() <= 60))
+            && (!('access' in u) || (u['access'] is list && u['access'].size() <= 60))
+            && (!('active_title' in u) || (u['active_title'] is string && u['active_title'].size() <= 40));
+        }
+
         // Saved health, mana and stamina.
         function validVitals(v) {
           return v.keys().hasOnly(['hp', 'mp', 'sp'])
@@ -140,9 +172,14 @@ service cloud.firestore {
           return after.diff(before).affectedKeys().hasOnly([
               'level', 'exp', 'rebirth', 'stat_points', 'gold', 'current_map',
               'inventory', 'equipment', 'appearance', 'attributes', 'settings',
-              'vitals', 'elixir', 'waypoints', 'skills', 'updated_at'])
+              'vitals', 'elixir', 'waypoints', 'skills', 'rebirth_attributes',
+              'rebirth_trial', 'rebirth_claimed', 'rebirth_history', 'unlocks', 'updated_at'])
             && after.level is int && after.level >= 1 && after.level <= 300
             && after.rebirth is int && after.rebirth >= before.rebirth && after.rebirth <= 10
+            // A Rebirth is the only way the rank goes up: one step at a time, and only
+            // from the maximum level back to level 1.
+            && (after.rebirth == before.rebirth
+                || (after.rebirth == before.rebirth + 1 && before.level == 300 && after.level == 1))
             && after.exp is number && after.exp >= 0
             && after.stat_points is int && after.stat_points >= 0
             && after.stat_points <= 5 * (after.level - 1 + 299 * after.rebirth)
@@ -160,7 +197,12 @@ service cloud.firestore {
             && (!('elixir' in after) || validElixir(after['elixir']))
             && (!('waypoints' in after)
                 || (after['waypoints'] is list && after['waypoints'].size() <= 100))
-            && (!('skills' in after) || validSkills(after['skills']));
+            && (!('skills' in after) || validSkills(after['skills']))
+            && (!('rebirth_attributes' in after) || validRebirthAttributes(after['rebirth_attributes'], after.rebirth))
+            && (!('rebirth_trial' in after) || validRebirthTrial(after['rebirth_trial']))
+            && (!('rebirth_claimed' in after) || (after['rebirth_claimed'] is list && after['rebirth_claimed'].size() <= 10))
+            && (!('rebirth_history' in after) || (after['rebirth_history'] is list && after['rebirth_history'].size() <= 10))
+            && (!('unlocks' in after) || validUnlocks(after['unlocks']));
         }
 
         allow read: if isOwner(uid);
