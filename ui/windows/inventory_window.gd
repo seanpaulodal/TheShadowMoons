@@ -4,7 +4,7 @@ extends GameWindow
 ## panel with Equip / Use / Drop. It only shows and asks: every change goes
 ## through Session and the player.
 
-const SLOT_SIZE := 104.0
+const SLOT_SIZE := 100.0
 const COLUMNS := 6
 
 var _player: PlayerController
@@ -26,6 +26,8 @@ var _equip_button: Button
 var _use_button: Button
 var _quick_button: Button
 var _drop_button: Button
+var _enhance_button: Button
+signal enhance_requested(uid: String)
 
 
 func setup(player: PlayerController) -> void:
@@ -35,25 +37,6 @@ func setup(player: PlayerController) -> void:
 	Session.character_changed.connect(func() -> void:
 		if visible:
 			refresh())
-
-
-static func _item_word_name(item_id: String) -> String:
-	if item_id.strip_edges() == "":
-		return "+"
-	var raw := ItemDB.display_name(item_id).strip_edges()
-	if raw == "":
-		raw = item_id.replace("_", " ").replace("-", " ").strip_edges()
-	var words := PackedStringArray()
-	for part in raw.split(" ", false):
-		var token := part.strip_edges()
-		if token == "":
-			continue
-		if token.to_upper() == token and token.length() <= 3:
-			words.append(token)
-		else:
-			words.append(token.substr(0, 1).to_upper() + token.substr(1))
-	var joined := " ".join(words).strip_edges()
-	return joined if joined != "" else item_id
 
 
 # ---------- layout ----------
@@ -69,16 +52,21 @@ func _build_layout() -> void:
 	left.add_theme_constant_override("separation", 8)
 	columns.add_child(left)
 
+	# 13 tabs do not fit side by side on a phone: the row scrolls sideways.
+	var tab_scroll := ScrollContainer.new()
+	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tab_scroll.custom_minimum_size = Vector2(0, 66)
+	left.add_child(tab_scroll)
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 6)
-	left.add_child(tabs)
+	tab_scroll.add_child(tabs)
 	var group := ButtonGroup.new()
 	for category in InventoryView.CATEGORY_IDS:
 		var tab := Button.new()
 		tab.text = str(InventoryView.CATEGORY_NAMES[category])
 		tab.toggle_mode = true
 		tab.button_group = group
-		tab.custom_minimum_size = Vector2(0, 56)
+		tab.custom_minimum_size = Vector2(120, 56)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.add_theme_font_size_override("font_size", 19)
 		tab.pressed.connect(_on_category.bind(str(category)))
@@ -148,7 +136,9 @@ func _build_layout() -> void:
 	_use_button = _action_button("Use", _on_use)
 	_quick_button = _action_button("Quick slot", _on_quick_slot)
 	_drop_button = _action_button("Drop", _on_drop)
+	_enhance_button = _action_button("Enhance", _on_enhance)
 	actions.add_child(_equip_button)
+	actions.add_child(_enhance_button)
 	actions.add_child(_use_button)
 	actions.add_child(_quick_button)
 	actions.add_child(_drop_button)
@@ -210,23 +200,30 @@ func _make_slot(entry: Dictionary) -> Button:
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(icon)
 	else:
-		var name_label := Label.new()
-		name_label.text = _item_word_name(item_id)
-		name_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
-		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		name_label.add_theme_font_size_override("font_size", 13)
-		name_label.add_theme_color_override("font_color", color)
-		name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		button.add_child(name_label)
+		var initials := Label.new()
+		initials.text = GameWindow.initials(item_id)
+		initials.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		initials.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		initials.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		initials.add_theme_font_size_override("font_size", 30)
+		initials.add_theme_color_override("font_color", color)
+		initials.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(initials)
+
+	if Enhancement.level_of(entry) > 0:
+		var level_badge := Label.new()
+		level_badge.text = "+%d" % Enhancement.level_of(entry)
+		level_badge.position = Vector2(8, 2)
+		level_badge.add_theme_font_size_override("font_size", 22)
+		level_badge.add_theme_color_override("font_color", Enhancement.tier_color(Enhancement.level_of(entry)))
+		level_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(level_badge)
 
 	if int(entry.get("qty", 1)) > 1:
 		var badge := Label.new()
 		badge.text = "x%d" % int(entry["qty"])
-		badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 6)
-		badge.add_theme_font_size_override("font_size", 15)
+		badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 8)
+		badge.add_theme_font_size_override("font_size", 20)
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(badge)
 	return button
@@ -236,6 +233,7 @@ func _refresh_details() -> void:
 	clear_children(_details)
 	var has_selection := _selected_item != ""
 	_equip_button.visible = false
+	_enhance_button.visible = false
 	_use_button.visible = false
 	_quick_button.visible = false
 	_drop_button.visible = has_selection
@@ -250,7 +248,16 @@ func _refresh_details() -> void:
 	_details.add_child(holder)
 	fill_item_lines(holder, _selected_item)
 	_equip_button.visible = ItemDB.equip_slot(_selected_item) != ""
-	_use_button.visible = not ItemDB.consumable_effect(_selected_item).is_empty()
+	_enhance_button.visible = _selected_uid != "" and Enhancement.is_enhanceable(_selected_item)
+	var chosen := Enhancement.find(Session.character, _selected_uid)
+	if not chosen.is_empty() and Enhancement.level_of(chosen["entry"]) > 0:
+		var level := Enhancement.level_of(chosen["entry"])
+		var enhanced := Label.new()
+		enhanced.text = "Enhanced +%d (%s): +%d%% to everything it gives" % [level, str(Enhancement.tier(level).get("name", "")), roundi(Enhancement.bonus_percent(level))]
+		enhanced.add_theme_color_override("font_color", Enhancement.tier_color(level))
+		enhanced.add_theme_font_size_override("font_size", 20)
+		holder.add_child(enhanced)
+	_use_button.visible = not ItemDB.consumable_effect(_selected_item).is_empty() or not Unlocks.for_item(_selected_item).is_empty()
 	var resource := str(ItemDB.consumable_effect(_selected_item).get("resource", ""))
 	_quick_button.visible = ["health", "mana", "stamina"].has(resource)
 
@@ -305,6 +312,11 @@ func _on_sort() -> void:
 	_sort_index = (_sort_index + 1) % InventoryView.SORT_MODES.size()
 
 
+func _on_enhance() -> void:
+	if _selected_uid != "":
+		enhance_requested.emit(_selected_uid)
+
+
 func _on_equip() -> void:
 	if _selected_uid == "":
 		return
@@ -315,6 +327,11 @@ func _on_equip() -> void:
 
 func _on_use() -> void:
 	if _selected_item == "":
+		return
+	if not Unlocks.for_item(_selected_item).is_empty():
+		var unlocked := Session.use_unlock_item(_selected_item)
+		_message.text = "Unlocked: %s." % str(unlocked["name"]) if unlocked["ok"] else str(unlocked.get("message", "Could not use that."))
+		_message.add_theme_color_override("font_color", TSMTheme.OK if unlocked["ok"] else TSMTheme.ERROR)
 		return
 	var result := _player.use_consumable(_selected_item)
 	if result["ok"]:
@@ -330,7 +347,7 @@ func _on_quick_slot() -> void:
 	if _selected_item == "":
 		return
 	var resource := str(ItemDB.consumable_effect(_selected_item).get("resource", ""))
-	var result = Session.set_quick_slot(resource, _selected_item)
+	var result := Session.set_quick_slot(resource, _selected_item)
 	if result["ok"]:
 		_message.text = "Set as your %s quick slot." % resource
 		_message.add_theme_color_override("font_color", TSMTheme.OK)

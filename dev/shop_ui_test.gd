@@ -103,12 +103,12 @@ func _rows(window: ShopWindow) -> Array:
 
 func _test_shopkeepers_and_talk_button() -> void:
 	print("[shop] --- shopkeepers and the Talk button ---")
-	_eq("five shopkeepers stand in the world", _world.shop_npcs.size(), 5)
+	_eq("seven shopkeepers stand in the world (five stores, the Rebirth Keeper and the Blacksmith)", _world.shop_npcs.size(), 7)
 	var names: Array = []
 	for npc in _world.shop_npcs:
 		names.append(npc.display_name)
 	names.sort()
-	_eq("they are the five shops", names, ["Armorer", "General Store", "Jeweler", "Mount Vendor", "Weaponsmith"])
+	_eq("they are the five shops, the Rebirth Keeper and the Blacksmith", names, ["Armorer", "Blacksmith", "General Store", "Jeweler", "Mount Vendor", "Rebirth Keeper", "Weaponsmith"])
 
 	var clear_of_obstacles := true
 	for child in _world.get_children():
@@ -239,12 +239,12 @@ func _test_big_shop_lists() -> void:
 	_hud.open_shop("weaponsmith")
 	await _frames(2)
 	_eq("My class is on when a shop opens", window._only_mine, true)
-	_eq("a warrior sees 57 weapons (50 for warriors, 7 for everyone)", _rows(window).size(), 57)
-	_eq("...which fit on one page (no Show more)", window._list.get_child_count(), 57)
+	_eq("a warrior sees 58 weapons (50 for warriors, 7 for everyone, 1 Mythic)", _rows(window).size(), 58)
+	_eq("...which fit on one page (no Show more)", window._list.get_child_count(), 58)
 	window._on_only_mine(false)
 	_eq("with My class off the list is one page of 60 plus Show more", window._list.get_child_count(), 61)
 	var more := window._list.get_child(60) as Button
-	_eq("the Show more button says how many are left", more.text, "Show more  (397 more)")
+	_eq("the Show more button says how many are left", more.text, "Show more  (398 more)")
 	more.pressed.emit()
 	_eq("Show more adds another 60", window._list.get_child_count(), 121)
 	window._on_search("dagger")

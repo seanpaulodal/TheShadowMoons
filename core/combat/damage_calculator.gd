@@ -120,7 +120,7 @@ static func resolve_skill(attacker: Dictionary, defender: Dictionary, skill: Dic
 	var defense := maxf(0.0, float(d_stats.get(defense_stat, 0.0)))
 	var reduction := minf(defense / (defense + float(rules["defense_constant"])), float(rules["max_reduction"]))
 
-	var element_name := kind if (kind == "holy" or kind == "dark") else ""
+	var element_name := kind if (kind != "physical" and ElementalSystem.is_element(kind)) else ""
 	var element_mult := ElementalSystem.multiplier(element_name, defender.get("profile", {})) if element_name != "" else 1.0
 	var after_defense := base * (1.0 - reduction) * element_mult
 

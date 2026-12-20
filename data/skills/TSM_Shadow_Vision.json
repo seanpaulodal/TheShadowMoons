@@ -1,0 +1,24 @@
+{
+  "_note": "The redesigned Shadow Vision (the old one was outdated, so nothing is copied from it). All numbers are first-pass values to tune. It costs class bar, lasts a while, then cools down; it can never be refreshed while it is on. What it SHOWS depends on your level (reborn characters count as level 300), so it never reveals everything at once. It changes no damage and no stats.",
+  "unlock_level": 50,
+  "cost": 25,
+  "duration_seconds": 20.0,
+  "cooldown_seconds": 45.0,
+  "detection_range": 25.0,
+  "max_revealed": 12,
+  "refresh_seconds": 0.4,
+  "tiers": [
+    { "level": 50,  "shows": ["name", "level", "class", "hp"] },
+    { "level": 100, "shows": ["element"] },
+    { "level": 150, "shows": ["weakness"] },
+    { "level": 200, "shows": ["resistance", "status"] },
+    { "level": 250, "shows": ["strategy"] },
+    { "level": 300, "shows": ["defense"] }
+  ],
+  "status_vulnerability_by_element": {
+    "fire": ["Freeze", "Slow"], "ice": ["Burn", "Shock"], "water": ["Shock", "Burn"], "shock": ["Root", "Slow"],
+    "earth": ["Slow", "Poison"], "nature": ["Burn", "Poison"], "poison": ["Burn"], "holy": ["Curse"], "dark": ["Burn", "Blind"],
+    "blood": ["Freeze", "Poison"], "spirit": ["Curse", "Root"], "lunar": ["Blind", "Burn"], "eclipse": ["Slow"], "astral": ["Root"],
+    "arcana": ["Silence"], "runic": ["Silence", "Shock"], "physical": ["Poison", "Burn"]
+  }
+}

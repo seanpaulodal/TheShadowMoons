@@ -1,0 +1,13 @@
+{
+  "_note": "Enemy and boss difficulty classes by LEVEL (these describe enemies, not player levels). rebirth_hint is the suggested Rebirth for the content (a recommendation, never a lock).",
+  "classes": [
+    { "id": "beginner",     "name": "Beginner",          "min_level": 1,    "max_level": 100,  "color": "7bd88f", "rebirth_hint": "R0-R2" },
+    { "id": "intermediate", "name": "Intermediate",      "min_level": 101,  "max_level": 200,  "color": "5aa9ff", "rebirth_hint": "R0-R2" },
+    { "id": "advanced",     "name": "Advanced",          "min_level": 201,  "max_level": 300,  "color": "b36bff", "rebirth_hint": "R3-R5" },
+    { "id": "elite",        "name": "Elite",             "min_level": 301,  "max_level": 500,  "color": "ff8a2a", "rebirth_hint": "R3-R5" },
+    { "id": "veteran",      "name": "Veteran",           "min_level": 501,  "max_level": 800,  "color": "ff5c5c", "rebirth_hint": "R6-R8" },
+    { "id": "legendary",    "name": "Legendary",         "min_level": 801,  "max_level": 1000, "color": "ffd23f", "rebirth_hint": "R6-R8" },
+    { "id": "mythical",     "name": "Mythical",          "min_level": 1001, "max_level": 1500, "color": "ff6bd6", "rebirth_hint": "R9-R10" },
+    { "id": "ancient",      "name": "Ancient / Endgame", "min_level": 1501, "max_level": 2000, "color": "4de1ff", "rebirth_hint": "R9-R10" }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "item_id": "mythic_warrior_greatblade_moonfall",
+  "level_req": 250
+ },
+ {
+  "item_id": "mythic_mage_helm_moonweave",
+  "level_req": 250
+ },
+ {
+  "item_id": "ascended_eternal_ring",
+  "level_req": 300
+ },
+ {
+  "item_id": "ascended_celestial_necklace",
+  "level_req": 300
+ }
+]

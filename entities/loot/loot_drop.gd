@@ -108,7 +108,7 @@ func _try_pick_up() -> void:
 	if from_player > radius:
 		return
 
-	var result: Dictionary = Session.collect_item(item_id, qty)
+	var result := Session.collect_item(item_id, qty)
 	if result["ok"]:
 		FloatingText.spawn(get_parent(), player.global_position + Vector3(0, 2.2, 0),
 				"+ %s" % ItemDB.display_name(item_id), TSMTheme.rarity_color(ItemDB.rarity(item_id)), 0.9)

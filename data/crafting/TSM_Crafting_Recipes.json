@@ -1,0 +1,118 @@
+{
+  "_note": "Crafting recipes DATA STRUCTURE (placeholders). The crafting system is not built yet.",
+  "implemented": false,
+  "recipes": [
+    {
+      "id": "recipe_tempered_blade",
+      "name": "Tempered Blade Parts",
+      "inputs": [
+        {
+          "item_id": "craft_tempered_ingot",
+          "qty": 3
+        },
+        {
+          "item_id": "gather_ironvein_ore",
+          "qty": 5
+        }
+      ],
+      "output": {
+        "item_id": "craft_runed_binding",
+        "qty": 1
+      }
+    },
+    {
+      "id": "recipe_shadecloth_wrap",
+      "name": "Shadecloth Wrap",
+      "inputs": [
+        {
+          "item_id": "gather_ashroot",
+          "qty": 4
+        },
+        {
+          "item_id": "craft_woven_shadecloth",
+          "qty": 2
+        }
+      ],
+      "output": {
+        "item_id": "craft_moonsilver_wire",
+        "qty": 1
+      }
+    },
+    {
+      "id": "recipe_runed_binding",
+      "name": "Runed Binding",
+      "inputs": [
+        {
+          "item_id": "gather_moonpetal",
+          "qty": 6
+        },
+        {
+          "item_id": "gather_wisp_dust",
+          "qty": 2
+        }
+      ],
+      "output": {
+        "item_id": "craft_runed_binding",
+        "qty": 1
+      }
+    },
+    {
+      "id": "recipe_moonsilver_wire",
+      "name": "Moonsilver Wire",
+      "inputs": [
+        {
+          "item_id": "gather_shadowglass",
+          "qty": 3
+        },
+        {
+          "item_id": "craft_tempered_ingot",
+          "qty": 1
+        }
+      ],
+      "output": {
+        "item_id": "craft_moonsilver_wire",
+        "qty": 2
+      }
+    },
+    {
+      "id": "recipe_infused_crystal",
+      "name": "Infused Crystal",
+      "inputs": [
+        {
+          "item_id": "gather_wisp_dust",
+          "qty": 5
+        },
+        {
+          "item_id": "gather_drowned_pearl",
+          "qty": 1
+        }
+      ],
+      "output": {
+        "item_id": "craft_infused_crystal",
+        "qty": 1
+      }
+    },
+    {
+      "id": "recipe_ancient_alloy",
+      "name": "Ancient Alloy",
+      "inputs": [
+        {
+          "item_id": "craft_infused_crystal",
+          "qty": 2
+        },
+        {
+          "item_id": "craft_moonsilver_wire",
+          "qty": 4
+        },
+        {
+          "item_id": "craft_runed_binding",
+          "qty": 2
+        }
+      ],
+      "output": {
+        "item_id": "craft_ancient_alloy",
+        "qty": 1
+      }
+    }
+  ]
+}

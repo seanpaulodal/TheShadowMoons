@@ -23,7 +23,7 @@ static func compute(character: Dictionary, mounted: bool = false,
 		extra_modifiers: Array = []) -> Dictionary:
 	var class_id := str(character.get("class_id", ""))
 	var level := int(character.get("level", 1))
-	var allocated: Dictionary = character.get("attributes", {})
+	var allocated: Dictionary = RebirthBook.effective_attributes(character)    # level points + Rebirth Points, added once
 
 	var modifiers := Equipment.modifiers(character.get("equipment", {}), mounted)
 	modifiers.append_array(extra_modifiers)

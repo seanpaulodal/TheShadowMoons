@@ -835,3 +835,47 @@ func remove_item(item_id: String, qty: int) -> Dictionary:
 		_unsaved_changes = true
 		_notify_changed()
 	return res
+
+
+# ---------- party ----------
+
+## Sets or clears the party the character belongs to.
+## party: {"id", "leader", "members"}.  Pass {} to leave a party.
+func set_party(party: Dictionary) -> void:
+	if not has_character():
+		return
+	character["party"] = party
+	_unsaved_changes = true
+	_notify_changed()
+
+
+# ---------- quests ----------
+
+## Stores the active / completed quest state for the character.
+func set_quests(active: Dictionary, completed: Array) -> void:
+	if not has_character():
+		return
+	character["active_quests"] = active
+	character["completed_quests"] = completed
+	_unsaved_changes = true
+	_notify_changed()
+
+
+# ---------- rebirth ----------
+
+## Saves a change to the Rebirth Point allocation.
+func set_rebirth_allocation(allocated: Dictionary) -> void:
+	if not has_character():
+		return
+	character["rebirth_points_allocated"] = allocated
+	_unsaved_changes = true
+	_notify_changed()
+
+
+## Commits a completed Rebirth: rank up, level reset, new points — all at once.
+func apply_rebirth(character_updated: Dictionary) -> void:
+	if not has_character():
+		return
+	character.merge(character_updated, true)
+	_unsaved_changes = true
+	_notify_changed()

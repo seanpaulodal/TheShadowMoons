@@ -10,11 +10,13 @@ const MAX_ENEMY_LEVEL := 2000
 const DATASETS := {
 	"items": {
 		"path": "res://data/TSM_Master_Data.json",
+		"extra_paths": ["res://data/items/TSM_Extra_Items.json"],
 		"id_field": "item_id",
 		"required": ["item_id", "item_name", "item_type", "item_rarity"],
 	},
 	"enemies": {
 		"path": "res://data/TSM_Enemy_Data.json",
+		"extra_paths": ["res://data/enemies/TSM_Enemy_Additions.json"],
 		"id_field": "enemy_id",
 		"required": ["enemy_id", "enemy_name", "enemy_level", "max_health"],
 	},
@@ -25,6 +27,7 @@ const DATASETS := {
 	},
 	"item_extra": {
 		"path": "res://data/TSM_Item_Extra.json",
+		"extra_paths": ["res://data/items/TSM_Item_Extra_Additions.json"],
 		"id_field": "item_id",
 		"required": ["item_id"],
 	},
@@ -70,6 +73,58 @@ const CONFIGS := {
 	"skill_rules": {
 		"path": "res://data/TSM_Skill_Rules.json",
 		"required": ["points_per_level", "equip_slots", "ability_rank_cost"],
+	},
+	"boss_spawns": {
+		"path": "res://data/bosses/TSM_Boss_Spawns.json",
+		"required": ["rules", "bosses"],
+	},
+	"party_rules": {
+		"path": "res://data/party/TSM_Party_Rules.json",
+		"required": ["max_members", "allowed_loot_modes", "allowed_exp_modes"],
+	},
+	"enemy_balance": {
+		"path": "res://data/enemies/TSM_Enemy_Balance.json",
+		"required": ["max_block_by_level"],
+	},
+	"difficulty_classes": {
+		"path": "res://data/enemies/TSM_Difficulty_Classes.json",
+		"required": ["classes"],
+	},
+	"shadow_vision": {
+		"path": "res://data/skills/TSM_Shadow_Vision.json",
+		"required": ["unlock_level", "cost", "duration_seconds", "cooldown_seconds", "detection_range", "tiers"],
+	},
+	"rebirth_rules": {
+		"path": "res://data/rebirth/TSM_Rebirth_Rules.json",
+		"required": ["max_rank", "points_per_rebirth", "requirements", "ranks"],
+	},
+	"item_categories": {
+		"path": "res://data/items/TSM_Item_Categories.json",
+		"required": ["categories"],
+	},
+	"unlockables": {
+		"path": "res://data/items/TSM_Unlockables.json",
+		"required": ["titles", "cosmetics", "auras", "access"],
+	},
+	"enhancement_rules": {
+		"path": "res://data/enhancement/TSM_Enhancement_Rules.json",
+		"required": ["max_level", "levels"],
+	},
+	"crafting_recipes": {
+		"path": "res://data/crafting/TSM_Crafting_Recipes.json",
+		"required": ["recipes"],
+	},
+	"gathering_nodes": {
+		"path": "res://data/gathering/TSM_Gathering_Nodes.json",
+		"required": ["nodes"],
+	},
+	"rarity_rules": {
+		"path": "res://data/items/TSM_Rarity.json",
+		"required": ["order", "colors"],
+	},
+	"element_additions": {
+		"path": "res://data/elements/TSM_Element_Additions.json",
+		"required": ["elements"],
 	},
 	"summons": {
 		"path": "res://data/TSM_Summons.json",
@@ -149,7 +204,9 @@ func load_all() -> void:
 		_load_config(config_name, CONFIGS[config_name])
 
 	loaded = true
+	EnemyBalance.apply()        # enemy defense fitted to the damage formula (in memory only)
 	Shop.clear_cache()          # shop lists are built from the item data
+	ElementalSystem.clear_cache()   # the merged element chart is built from the data
 	var report := get_report()
 	print("[DataRegistry] loaded: ", report["counts"],
 			" | errors: ", _errors.size(), " | warnings: ", _warnings.size())
@@ -161,6 +218,11 @@ func load_all() -> void:
 
 
 # ---------- Public lookups ----------
+
+## A whole loaded table (id -> row). The rows are the live data: treat them as read-only.
+func get_table(table_name: String) -> Dictionary:
+	return _tables.get(table_name, {})
+
 
 func get_item(id: Variant) -> Dictionary:
 	return _get_row("items", id)
@@ -215,9 +277,19 @@ func _get_row(table_name: String, id: Variant) -> Dictionary:
 	return table.get(str(id), {})
 
 
+## Loads a dataset: its main file, then any "extra_paths" files. Extra files only
+## ADD rows (an id that already exists is reported as a duplicate and the original
+## row is kept), so original sheets are never overwritten by new content.
 func _load_dataset(table_name: String, cfg: Dictionary) -> void:
 	_tables[table_name] = {}
-	var path: String = cfg["path"]
+	_ingest_file(table_name, cfg, str(cfg["path"]))
+	for extra_path in cfg.get("extra_paths", []):
+		_ingest_file(table_name, cfg, str(extra_path))
+	if table_name == "enemies":
+		_check_enemy_levels(_tables[table_name])
+
+
+func _ingest_file(table_name: String, cfg: Dictionary, path: String) -> void:
 	var id_field: String = cfg["id_field"]
 
 	if not FileAccess.file_exists(path):
@@ -236,7 +308,7 @@ func _load_dataset(table_name: String, cfg: Dictionary) -> void:
 		_errors.append("[%s] no rows found in %s" % [table_name, path])
 		return
 
-	var table := {}
+	var table: Dictionary = _tables[table_name]
 	var index := 0
 	for row in rows:
 		index += 1
@@ -282,13 +354,9 @@ func _load_dataset(table_name: String, cfg: Dictionary) -> void:
 
 		var id := str(row[id_field])
 		if table.has(id):
-			_errors.append("[%s] row %d has duplicate id: %s" % [table_name, index, id])
+			_errors.append("[%s] row %d has duplicate id: %s (in %s)" % [table_name, index, id, path])
 			continue
 		table[id] = row
-
-	_tables[table_name] = table
-	if table_name == "enemies":
-		_check_enemy_levels(table)
 
 
 func _load_config(config_name: String, cfg: Dictionary) -> void:

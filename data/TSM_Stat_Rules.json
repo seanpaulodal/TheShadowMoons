@@ -1,26 +1,24 @@
 {
-  "_note": "PLACEHOLDER balance. Percent-type stats (accuracy, crit_chance, evasion, block_rate, parry_rate, block_mitigation) are percentage points. crit_damage is the damage multiplier in percent (150 = 150%). atk_speed is a multiplier (1.0 = normal). Tune freely: no code changes needed.",
+  "_note": "Player resource formulas (approved): HP = VIT x 20, MP = INT x 15 + WIS x 5, SP = 125 + DEX x 5 + WIS x 2. VIT, INT, WIS and DEX are the total effective attributes (class start + level points + Rebirth points). The class bar minimum of 100 (max_mana min) is a separate game value, not part of the formula.",
   "attributes": {
     "str": {
       "label": "Strength",
       "per_point": {
-        "atk_power": 2.0,
-        "max_stamina": 1.0
+        "atk_power": 2.0
       }
     },
     "int": {
       "label": "Intelligence",
       "per_point": {
         "magic_power": 2.0,
-        "max_mana": 5.0
+        "max_mana": 15
       }
     },
     "vit": {
       "label": "Vitality",
       "per_point": {
-        "max_health": 8.0,
         "def_power": 0.8,
-        "max_stamina": 2.0
+        "max_health": 20
       }
     },
     "dex": {
@@ -28,14 +26,16 @@
       "per_point": {
         "accuracy": 0.5,
         "crit_chance": 0.1,
-        "atk_speed": 0.004
+        "atk_speed": 0.004,
+        "max_stamina": 5
       }
     },
     "wis": {
       "label": "Wisdom",
       "per_point": {
         "magic_resist": 0.8,
-        "max_mana": 3.0
+        "max_mana": 5,
+        "max_stamina": 2
       }
     },
     "lck": {
@@ -59,9 +59,9 @@
     }
   },
   "base_defaults": {
-    "max_health": 50,
-    "max_mana": 20,
-    "max_stamina": 80,
+    "max_health": 0,
+    "max_mana": 0,
+    "max_stamina": 125,
     "atk_power": 5,
     "magic_power": 5,
     "def_power": 3,
@@ -78,9 +78,9 @@
     "attack_range": 3.0
   },
   "growth_defaults": {
-    "max_health": 8,
-    "max_mana": 3,
-    "max_stamina": 2,
+    "max_health": 0,
+    "max_mana": 0,
+    "max_stamina": 0,
     "atk_power": 1.0,
     "magic_power": 1.0,
     "def_power": 0.6,

@@ -375,7 +375,7 @@ func _test_rewards_and_loot() -> void:
 	# Rewards do not touch the enemy sheet.
 	_eq("the goblin's sheet row is unchanged", [int(DataRegistry.get_enemy("green_goblin")["max_health"]),
 			int(DataRegistry.get_enemy("green_goblin")["xp_reward"])], [145, 65])
-	_eq("all 104 enemies are still there", DataRegistry.get_ids("enemies").size(), 104)
+	_eq("all 104 original enemies and the 33 new ones are there", DataRegistry.get_ids("enemies").size(), 137)
 	_clear_enemies_and_loot()
 	await _frames(3)
 
@@ -457,7 +457,7 @@ func _test_camps() -> void:
 	add_child(_world)
 	await _frames(3)
 	_player = _world.player
-	_eq("the world has 7 camps", _world.camps.size(), 7)
+	_eq("the world has 19 camps (7 original + 12 connecting every level 1-50 enemy)", _world.camps.size(), 19)
 
 	var awake: Array = []
 	var asleep: Array = []
@@ -471,7 +471,7 @@ func _test_camps() -> void:
 	var living := 0
 	for camp in _world.camps:
 		living += camp.alive_count()
-	_eq("14 enemies are alive near the start (4 + 3 + 4 + 2 + 1)", living, 14)
+	_eq("20 enemies are alive near the start (the 14 of the first camps + 1 + 2 + 3 from the new camps within 70 m)", living, 20)
 	_eq("the sleeping camps have none at all", _camp(asleep[0]).alive_count() + _camp(asleep[1]).alive_count(), 0)
 	_report("never more than the cap alive", Enemy.active_count <= 25)
 

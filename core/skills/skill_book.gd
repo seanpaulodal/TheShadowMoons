@@ -44,8 +44,11 @@ static func normalize(raw: Variant, class_id: String) -> Dictionary:
 
 # ---------- points ----------
 
-static func earned_points(level: int) -> int:
-	return maxi(0, level) * int(_rules().get("points_per_level", 3))
+## Points earned: 3 per level. Every completed Rebirth counts its 299 levels again (the same
+## accounting the database rules use for attribute points), so skills learned in an earlier
+## life stay paid for and the new life only adds more.
+static func earned_points(level: int, rebirth: int = 0) -> int:
+	return (maxi(0, level) + 299 * maxi(0, rebirth)) * int(_rules().get("points_per_level", 3))
 
 
 static func spent_points(record: Dictionary, class_id: String) -> int:
@@ -63,7 +66,7 @@ static func spent_points(record: Dictionary, class_id: String) -> int:
 static func available_points(character: Dictionary) -> int:
 	var class_id := str(character.get("class_id", ""))
 	var record := normalize(character.get("skills"), class_id)
-	return earned_points(int(character.get("level", 1))) - spent_points(record, class_id)
+	return earned_points(int(character.get("level", 1)), int(character.get("rebirth", 0))) - spent_points(record, class_id)
 
 
 static func rank_of(record: Dictionary, skill_id: String) -> int:
@@ -195,8 +198,8 @@ static func ability_unlocked(character: Dictionary, ability_id: String) -> bool:
 	var data := SkillDB.ability(ability_id)
 	if data.is_empty() or str(data.get("ability_class", "")).to_lower() != str(character.get("class_id", "")):
 		return false
-	if int(character.get("level", 1)) < int(data.get("unlock_level", 1)):
-		return false
+	if int(character.get("level", 1)) < int(data.get("unlock_level", 1)) and int(character.get("rebirth", 0)) < 1:
+		return false                  # a reborn character has already reached the maximum level once
 	if bool(_rules().get("require_trials", false)):
 		var record := normalize(character.get("skills"), str(character.get("class_id", "")))
 		var kind := "ultimate" if str(data.get("ability_type", "")) == "ultimate" else "special"

@@ -57,6 +57,30 @@
         12,
         14
       ]
+    },
+    {
+      "id": "rebirth_keeper",
+      "name": "Rebirth Keeper",
+      "categories": [
+        "material"
+      ],
+      "position": [
+        -18,
+        22
+      ],
+      "service": "rebirth"
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "categories": [
+        "enhancement"
+      ],
+      "position": [
+        18,
+        22
+      ],
+      "service": "enhance"
     }
   ]
 }

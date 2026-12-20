@@ -37,10 +37,7 @@ static func apply_modifiers(stats: Dictionary, modifiers: Array) -> Dictionary:
 			value = maxf(value, float(stat_def["min"]))
 		if stat_def.has("max"):
 			value = minf(value, float(stat_def["max"]))
-		if stat_def.get("integer", false) or stats[stat] is int:
-			result[stat] = int(floor(value))
-		else:
-			result[stat] = snappedf(value, 0.01)
+		result[stat] = int(floor(value)) if (stat_def.get("integer", false) or stats[stat] is int) else snappedf(value, 0.01)
 	return result
 
 

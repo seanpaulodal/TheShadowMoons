@@ -7,7 +7,7 @@ extends RefCounted
 
 ## How many players are in the killer's party (the killer included).
 static func current_party_size() -> int:
-	return 1
+	return maxi(1, Session.party_size())
 
 
 ## 1.0 alone, 1.02 with one other member, 1.04 with two, ...

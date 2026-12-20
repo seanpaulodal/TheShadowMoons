@@ -16,7 +16,7 @@ const OK := Color("8fe3a1")
 const RARITY_COLORS := {
 	"common": Color("c8c8c8"), "uncommon": Color("6fd36f"), "rare": Color("5aa9ff"),
 	"epic": Color("b36bff"), "elite": Color("ffb347"), "legendary": Color("ff8a2a"),
-	"mythic": Color("ff4d4d"),
+	"mythic": Color("ff4d4d"), "ascended": Color("4de1ff"),
 }
 
 static var _cached: Theme = null
@@ -24,7 +24,10 @@ static var _cached: Theme = null
 
 ## Colour for an item or enemy rarity name (Common ... Mythic).
 static func rarity_color(rarity: String) -> Color:
-	return RARITY_COLORS.get(rarity.strip_edges().to_lower(), Color("c8c8c8"))
+	var key := rarity.strip_edges().to_lower()
+	if DataRegistry.get_config("rarity_rules").get("colors", {}).has(key):
+		return Rarity.color(key)               # the data decides when it knows the rarity
+	return RARITY_COLORS.get(key, Color("c8c8c8"))
 
 
 static func get_theme() -> Theme:

@@ -1,0 +1,14 @@
+{
+  "_note": "Party rules. The party leader (the player who invited the others) chooses how EXP, gold and items are shared, from the lists below. Sharing never makes rewards out of nothing: shared EXP and gold always add up to exactly the pool, and each item goes to exactly one member (except types in shared_copy_types, which every eligible member receives, because quest progress is personal). A party makes fights easier because every member adds their own damage, while enemies spawned for a party get tougher with each extra member, so a bigger party helps but never makes everything trivial. The EXP pool uses the existing party bonus in TSM_Combat_Rules.json (party_exp_bonus_per_member). Live multiplayer needs the online backend: until then these rules run locally and in tests.",
+  "max_members": 6,
+  "allowed_loot_modes": ["free_for_all", "round_robin", "random", "leader"],
+  "allowed_exp_modes": ["split_equal", "by_damage"],
+  "allowed_gold_modes": ["split_equal", "by_damage"],
+  "default_loot_mode": "free_for_all",
+  "default_exp_mode": "split_equal",
+  "default_gold_mode": "split_equal",
+  "shared_copy_types": ["QuestItem"],
+  "nearby_meters": 60,
+  "enemy_hp_per_extra_member": 0.35,
+  "enemy_atk_per_extra_member": 0.10
+}

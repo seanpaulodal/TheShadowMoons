@@ -56,7 +56,7 @@ func _test_stats() -> void:
 	print("[stats] --- stats ---")
 	var warrior := _stats("warrior", 1)
 	_eq("warrior L1 ok", warrior["ok"], true)
-	_eq("warrior L1 max_health", warrior["stats"]["max_health"], 134)
+	_eq("warrior L1 max_health = VIT 8 x 20 (the approved formula)", warrior["stats"]["max_health"], 160)
 	_eq("warrior L1 max_mana (the class bar is at least 100)", warrior["stats"]["max_mana"], 100)
 	_eq("warrior L1 atk_power", warrior["stats"]["atk_power"], 21)
 	_eq("warrior L1 def_power", warrior["stats"]["def_power"], 12)
@@ -66,17 +66,17 @@ func _test_stats() -> void:
 	_report("resource stats are whole numbers", warrior["stats"]["max_health"] is int, "not an int")
 
 	var mage := _stats("mage", 1)
-	_eq("mage L1 max_mana", mage["stats"]["max_mana"], 116)
+	_eq("mage L1 max_mana = INT 10 x 15 + WIS 4 x 5 (the approved formula)", mage["stats"]["max_mana"], 170)
 	_eq("mage L1 magic_power", mage["stats"]["magic_power"], 26)
-	_eq("mage L1 max_health", mage["stats"]["max_health"], 82)
+	_eq("mage L1 max_health = VIT 4 x 20", mage["stats"]["max_health"], 80)
 
 	var archer := _stats("archer", 50)
-	_eq("archer L50 max_health (level growth)", archer["stats"]["max_health"], 474)
+	_eq("archer L50 max_health does not depend on the level, only on VIT (HP = VIT x 20)", archer["stats"]["max_health"], 80)
 	_eq("archer L50 atk_power", archer["stats"]["atk_power"], 72)
 	_near("archer L50 accuracy", archer["stats"]["accuracy"], 99.5)
 
 	var spent := _stats("mage", 1, {"int": 10})
-	_eq("10 points in INT: max_mana", spent["stats"]["max_mana"], 166)
+	_eq("10 points in INT: max_mana (+15 each)", spent["stats"]["max_mana"], 320)
 	_eq("10 points in INT: magic_power", spent["stats"]["magic_power"], 46)
 	_eq("10 points in INT: total int", spent["attributes"]["int"], 19)
 
@@ -99,7 +99,7 @@ func _test_stats() -> void:
 	_eq("level 0 is treated as level 1", _stats("warrior", 0)["stats"], warrior["stats"])
 	var capped := _stats("warrior", 999)
 	_eq("level 999 is capped to 300", capped["level"], 300)
-	_eq("warrior L300 max_health", capped["stats"]["max_health"], 3423)
+	_eq("warrior L300 max_health is still VIT x 20", capped["stats"]["max_health"], 160)
 
 	var unknown := _stats("wizard", 1)
 	_eq("unknown class fails", unknown["ok"], false)

@@ -3,12 +3,16 @@ extends RefCounted
 ## Sorting and filtering for the bag screen. Pure logic on top of the inventory
 ## list, so the screen only has to draw the result.
 
-const CATEGORY_IDS: Array[String] = ["all", "weapons", "armor", "accessories", "consumables", "other"]
+## The first six tabs are the original ones. The rest are the new item categories.
+const CATEGORY_IDS: Array[String] = ["all", "weapons", "armor", "accessories", "consumables", "other",
+		"materials", "enhancement", "tokens", "revival", "quest", "titles", "cosmetics"]
 const CATEGORY_NAMES := {
 	"all": "All", "weapons": "Weapons", "armor": "Armor", "accessories": "Accessories",
 	"consumables": "Potions", "other": "Other",
+	"materials": "Materials", "enhancement": "Enhance", "tokens": "Tokens", "revival": "Revival",
+	"quest": "Quest", "titles": "Titles", "cosmetics": "Cosmetics",
 }
-const RARITY_ORDER: Array[String] = ["common", "uncommon", "rare", "epic", "elite", "legendary", "mythic"]
+const RARITY_ORDER: Array[String] = ["common", "uncommon", "rare", "epic", "elite", "legendary", "mythic", "ascended"]
 const SORT_MODES: Array[String] = ["type", "rarity", "name"]
 const SORT_NAMES := {"type": "Sort: Type", "rarity": "Sort: Rarity", "name": "Sort: Name"}
 
@@ -24,6 +28,20 @@ static func category_of(item_id: String) -> String:
 			return "accessories"
 		"consumable":
 			return "consumables"
+		"material":
+			return "materials"
+		"enhancement":
+			return "enhancement"
+		"token":
+			return "tokens"
+		"revival":
+			return "revival"
+		"questitem":
+			return "quest"
+		"title":
+			return "titles"
+		"cosmetic":
+			return "cosmetics"
 	return "other"
 
 

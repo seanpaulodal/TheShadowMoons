@@ -1,0 +1,97 @@
+{
+  "titles": {
+    "title_awakened": {
+      "name": "Awakened",
+      "rarity": "rare",
+      "source": "Rebirth 1"
+    },
+    "title_celestial": {
+      "name": "Celestial",
+      "rarity": "ascended",
+      "source": "Rebirth 9"
+    },
+    "title_eternal": {
+      "name": "Eternal",
+      "rarity": "ascended",
+      "source": "Rebirth 10"
+    },
+    "title_shadow_hunter": {
+      "name": "Shadow Hunter",
+      "rarity": "epic",
+      "item_id": "title_item_shadow_hunter"
+    },
+    "title_moonbound": {
+      "name": "Moonbound",
+      "rarity": "epic",
+      "item_id": "title_item_moonbound"
+    },
+    "title_eclipse_guard": {
+      "name": "Eclipse Guard",
+      "rarity": "epic",
+      "item_id": "title_item_eclipse_guard"
+    }
+  },
+  "cosmetics": {
+    "cosmetic_rebirth_cloak": {
+      "name": "Rebirth Cloak",
+      "rarity": "epic",
+      "source": "Rebirth 4"
+    },
+    "cosmetic_celestial_wings": {
+      "name": "Celestial Wings",
+      "rarity": "ascended",
+      "source": "Rebirth 9"
+    },
+    "cosmetic_eternal_crown": {
+      "name": "Eternal Crown",
+      "rarity": "ascended",
+      "source": "Rebirth 10"
+    },
+    "cosmetic_moon_cloak": {
+      "name": "Moon Cloak",
+      "rarity": "legendary",
+      "item_id": "cosmetic_item_moon_cloak"
+    },
+    "cosmetic_shadow_trail": {
+      "name": "Shadow Trail",
+      "rarity": "legendary",
+      "item_id": "cosmetic_item_shadow_trail"
+    },
+    "cosmetic_rebirth_halo": {
+      "name": "Rebirth Halo",
+      "rarity": "legendary",
+      "item_id": "cosmetic_item_rebirth_halo"
+    }
+  },
+  "auras": {
+    "aura_rebirth": {
+      "name": "Rebirth Aura",
+      "rarity": "epic",
+      "source": "Rebirth 2"
+    },
+    "aura_eternal": {
+      "name": "Eternal Aura",
+      "rarity": "ascended",
+      "source": "Rebirth 10"
+    }
+  },
+  "access": {
+    "access_advanced_dungeons": {
+      "name": "Advanced dungeon access",
+      "source": "Rebirth 3"
+    },
+    "access_elite_bosses": {
+      "name": "Elite boss access",
+      "source": "Rebirth 5"
+    },
+    "access_legendary_dungeons": {
+      "name": "Legendary dungeon access",
+      "source": "Rebirth 7"
+    },
+    "access_mythic_bosses": {
+      "name": "Mythic boss access",
+      "source": "Rebirth 8"
+    }
+  },
+  "_note": "Unlockables are not bag items: they are recorded on the character (unlocks). Titles can be equipped (shown in the Character window). Cosmetics and auras are recorded only: they have no visual effect and no combat effect. Access flags are recorded now and will gate dungeons and bosses once those exist."
+}

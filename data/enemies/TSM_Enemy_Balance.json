@@ -1,0 +1,51 @@
+{
+  "_note": "Balance of enemy DEFENSE against the game's damage formula (which is not changed): damage is cut by defense / (defense + 100) and never more than 90%, so a defense far above about 900 makes an enemy take the same capped 10% whatever the player does. For each enemy the share of damage its defense blocks may not go above the value for its level below (bosses a little more); a defense that blocks more is brought down to it. The original sheet is not edited: this is applied in memory when the data loads, and the original value is kept as _original_def_power. Health, attack, rewards and loot are NOT touched. 'overrides' sets a defense for one enemy by id. A defense is only lowered when it blocks more than 5 points (tolerance) above the allowed share, so enemies that are already close to the curve keep their original value.",
+  "max_block_by_level": [
+    [
+      1,
+      0.03
+    ],
+    [
+      50,
+      0.22
+    ],
+    [
+      100,
+      0.38
+    ],
+    [
+      200,
+      0.52
+    ],
+    [
+      300,
+      0.62
+    ],
+    [
+      500,
+      0.72
+    ],
+    [
+      800,
+      0.79
+    ],
+    [
+      1000,
+      0.83
+    ],
+    [
+      1500,
+      0.87
+    ],
+    [
+      2000,
+      0.9
+    ]
+  ],
+  "boss_bonus": 0.03,
+  "skip": [
+    "training_dummy"
+  ],
+  "overrides": {},
+  "tolerance": 0.05
+}

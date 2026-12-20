@@ -1,0 +1,7 @@
+{
+  "_note": "Shadow Vision tuning. Unlocks at level 50. While active (duration), it reveals element/weakness/resist/immunity of enemies within reveal_radius. Costs mana_cost mana, then enters a cooldown.",
+  "mana_cost": 25,
+  "duration": 15,
+  "cooldown": 60,
+  "reveal_radius": 25
+}
