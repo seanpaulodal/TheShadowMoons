@@ -510,6 +510,7 @@ func _test_minimap() -> void:
 	_eq("it marks the 3 enemies", counts.get("enemy", 0), 3)
 	_eq("...the dropped item", counts.get("loot", 0), 1)
 	_eq("...the 7 shopkeepers (the Rebirth Keeper and the Blacksmith too)", counts.get("npc", 0), 7)
+	_eq("...the 6 shopkeepers (the Rebirth Keeper too)", counts.get("npc", 0), 6)
 	_eq("...the 3 active waypoints in blue", counts.get("waypoint_on", 0), 3)
 	_eq("...the 3 inactive ones in red", counts.get("waypoint_off", 0), 3)
 	_eq("...the 2 fountains", counts.get("fountain", 0), 2)

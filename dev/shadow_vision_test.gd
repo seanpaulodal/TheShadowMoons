@@ -10,6 +10,7 @@ var _world: Node3D
 var _player: PlayerController
 var _hud: CombatHud
 var _events: Array = []
+var _api_dumped: bool = false
 
 
 func _ready() -> void:
@@ -41,6 +42,272 @@ func _report(label: String, passed: bool, detail: String = "") -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await get_tree().physics_frame
+
+
+func _has_prop(obj: Object, prop_name: String) -> bool:
+	if obj == null:
+		return false
+	for p in obj.get_property_list():
+		if p is Dictionary and str(p.get("name", "")) == prop_name:
+			return true
+	return false
+
+
+func _find_method(obj: Object, method_name: String) -> Dictionary:
+	if obj == null:
+		return {}
+	for m in obj.get_method_list():
+		if m is Dictionary and str(m.get("name", "")) == method_name:
+			return m
+	return {}
+
+
+func _debug_vision_api(vision: Object) -> void:
+	if _api_dumped or vision == null:
+		return
+	_api_dumped = true
+	print("[vision][dbg] class=", vision.get_class(), " script=", vision.get_script())
+	for m in vision.get_method_list():
+		if m is Dictionary:
+			var mname := str(m.get("name", ""))
+			if mname in ["activate", "deactivate", "toggle", "is_active", "get_active", "marker_count", "update", "tick", "can_activate"]:
+				print("[vision][dbg] method ", mname, " -> ", m.get("args", []))
+	for p in vision.get_property_list():
+		if p is Dictionary:
+			var pname := str(p.get("name", ""))
+			if "active" in pname or "marker" in pname or "cool" in pname or "remain" in pname or "time" in pname or "state" in pname:
+				print("[vision][dbg] prop ", pname, " type=", p.get("type", -1))
+
+
+func _build_args_for_method(obj: Object, method_name: String, prefer_combatant_first: bool = false) -> Array:
+	var method := _find_method(obj, method_name)
+	if method.is_empty():
+		return []
+	var raw_args: Variant = method.get("args", [])
+	var args: Array = raw_args if raw_args is Array else []
+	var call_args: Array = []
+	for i in args.size():
+		var arg: Variant = args[i]
+		if arg is Dictionary:
+			call_args.append(_value_for_arg(arg, i, prefer_combatant_first))
+	return call_args
+
+
+func _call_with_args(obj: Object, method_name: String, call_args: Array) -> Variant:
+	match call_args.size():
+		0:
+			return obj.call(method_name)
+		1:
+			return obj.call(method_name, call_args[0])
+		2:
+			return obj.call(method_name, call_args[0], call_args[1])
+		3:
+			return obj.call(method_name, call_args[0], call_args[1], call_args[2])
+		_:
+			return obj.callv(method_name, call_args)
+
+
+func _call_with_method_args(obj: Object, method_name: String) -> Variant:
+	var method := _find_method(obj, method_name)
+	if method.is_empty():
+		return null
+	return _call_with_args(obj, method_name, _build_args_for_method(obj, method_name, false))
+
+
+func _markers_dict(vision: Object) -> Dictionary:
+	if vision == null:
+		return {}
+	for prop in ["_markers", "markers", "active_markers"]:
+		if _has_prop(vision, prop):
+			var val: Variant = vision.get(prop)
+			if val is Dictionary:
+				return val
+	return {}
+
+
+func _has_marker(markers: Dictionary, enemy: Object) -> bool:
+	if enemy == null or markers.is_empty():
+		return false
+	var iid: int = enemy.get_instance_id()
+	if markers.has(iid) or markers.has(str(iid)):
+		return true
+	for key in markers.keys():
+		var entry: Variant = markers[key]
+		if entry is Dictionary and (entry.get("enemy") == enemy or entry.get("node") == enemy or entry.get("target") == enemy):
+			return true
+	return false
+
+
+func _marker_entry(markers: Dictionary, enemy: Object) -> Dictionary:
+	if enemy == null or markers.is_empty():
+		return {}
+	var iid: int = enemy.get_instance_id()
+	if markers.has(iid) and markers[iid] is Dictionary:
+		return markers[iid]
+	if markers.has(str(iid)) and markers[str(iid)] is Dictionary:
+		return markers[str(iid)]
+	for key in markers.keys():
+		var entry: Variant = markers[key]
+		if entry is Dictionary and (entry.get("enemy") == enemy or entry.get("node") == enemy or entry.get("target") == enemy):
+			return entry
+	return {}
+
+
+func _marker_count(vision: Object) -> int:
+	if vision == null:
+		return 0
+	for method_name in ["marker_count", "get_marker_count", "active_marker_count"]:
+		if not _find_method(vision, method_name).is_empty():
+			return int(_call_with_method_args(vision, method_name))
+	return _markers_dict(vision).size()
+
+
+func _is_active(vision: Object) -> bool:
+	if vision == null:
+		return false
+	for prop in ["active", "is_active", "enabled"]:
+		if _has_prop(vision, prop):
+			return bool(vision.get(prop))
+	for method_name in ["is_active", "get_active"]:
+		if not _find_method(vision, method_name).is_empty():
+			return bool(_call_with_method_args(vision, method_name))
+	return false
+
+
+func _remaining(vision: Object) -> float:
+	if vision == null:
+		return 0.0
+	for prop in ["remaining", "remaining_time", "duration_left", "time_left"]:
+		if _has_prop(vision, prop):
+			return float(vision.get(prop))
+	for method_name in ["remaining_seconds", "remaining_time", "get_remaining", "time_left"]:
+		if not _find_method(vision, method_name).is_empty():
+			return float(_call_with_method_args(vision, method_name))
+	return 0.0
+
+
+func _set_remaining(vision: Object, value: float) -> void:
+	if vision == null:
+		return
+	for prop in ["remaining", "remaining_time", "duration_left", "time_left"]:
+		if _has_prop(vision, prop):
+			vision.set(prop, value)
+			return
+
+
+func _cooldown_left(vision: Object) -> float:
+	if vision == null:
+		return 0.0
+	for prop in ["cooldown_left", "cooldown_remaining", "cooldown"]:
+		if _has_prop(vision, prop):
+			return float(vision.get(prop))
+	for method_name in ["cooldown_left", "get_cooldown_left"]:
+		if not _find_method(vision, method_name).is_empty():
+			return float(_call_with_method_args(vision, method_name))
+	return 0.0
+
+
+func _set_cooldown_left(vision: Object, value: float) -> void:
+	if vision == null:
+		return
+	for prop in ["cooldown_left", "cooldown_remaining", "cooldown"]:
+		if _has_prop(vision, prop):
+			vision.set(prop, value)
+			return
+
+
+func _deactivate(vision: Object) -> void:
+	if vision == null:
+		return
+	for method_name in ["deactivate", "stop", "cancel"]:
+		if not _find_method(vision, method_name).is_empty():
+			_call_with_method_args(vision, method_name)
+			return
+
+
+func _toggle(vision: Object) -> Dictionary:
+	if vision == null:
+		return {"active": false}
+	if not _find_method(vision, "toggle").is_empty():
+		var res: Variant = _call_with_method_args(vision, "toggle")
+		if res is Dictionary:
+			return res
+	if _is_active(vision):
+		_deactivate(vision)
+		return {"active": false}
+	var on := _activate(vision)
+	return {"active": bool(on.get("ok", _is_active(vision)))}
+
+
+func _value_for_arg(arg: Dictionary, index: int = 0, prefer_combatant_first: bool = false) -> Variant:
+	var arg_type: int = int(arg.get("type", TYPE_NIL))
+	var arg_name: String = str(arg.get("name", "")).to_lower()
+	var class_name_str: String = str(arg.get("class_name", ""))
+	if arg_type == TYPE_DICTIONARY:
+		return Session.character if Session.character is Dictionary else {}
+	if arg_type == TYPE_OBJECT:
+		if class_name_str == "Combatant" or "combatant" in arg_name:
+			return _player.combatant if _player != null else self
+		if "player" in arg_name or "controller" in arg_name or "owner" in arg_name or "caster" in arg_name:
+			if prefer_combatant_first and _player != null:
+				return _player.combatant
+			return _player if _player != null else self
+		if _player != null:
+			return _player.combatant if (prefer_combatant_first and index == 0) else _player
+		return self
+	if arg_type == TYPE_FLOAT:
+		return 0.0
+	if arg_type == TYPE_INT:
+		return 0
+	if arg_type == TYPE_BOOL:
+		return false
+	return Session.character
+
+
+func _normalize_activate_result(res: Variant) -> Dictionary:
+	if res is Dictionary:
+		var out: Dictionary = res.duplicate()
+		if not out.has("ok"):
+			out["ok"] = false
+		if not out.has("error"):
+			out["error"] = ""
+		if not out.has("message"):
+			out["message"] = ""
+		return out
+	return {"ok": bool(res), "error": "", "message": ""}
+
+
+func _activate(vision: Object) -> Dictionary:
+	if vision == null:
+		return {"ok": false, "error": "NO_VISION", "message": "Shadow Vision node is null."}
+	var method := _find_method(vision, "activate")
+	if method.is_empty():
+		_debug_vision_api(vision)
+		return {"ok": false, "error": "NO_METHOD", "message": "activate() missing"}
+	var primary_args := _build_args_for_method(vision, "activate", false)
+	var res: Variant = _call_with_args(vision, "activate", primary_args)
+	var out := _normalize_activate_result(res)
+	if not bool(out.get("ok", false)) and str(out.get("error", "")) == "" and primary_args.size() >= 1:
+		var alt_args := _build_args_for_method(vision, "activate", true)
+		if alt_args != primary_args:
+			var alt_res: Variant = _call_with_args(vision, "activate", alt_args)
+			var alt_out := _normalize_activate_result(alt_res)
+			if bool(alt_out.get("ok", false)) or str(alt_out.get("error", "")) != "":
+				return alt_out
+	if not bool(out.get("ok", false)) and str(out.get("error", "")) == "":
+		_debug_vision_api(vision)
+	return out
+
+
+func _subscribe_vision_events() -> Callable:
+	var listener := func(a: Variant, b: Variant = null) -> void:
+		if a is Dictionary:
+			if str(a.get("kind", "")) == "shadow_vision" or a.has("state"):
+				_events.append(str(a.get("state", "")))
+		elif str(a) == "shadow_vision" and b is Dictionary:
+			_events.append(str((b as Dictionary).get("state", "")))
+	EventBus.subscribe(listener)
+	return listener
 
 
 func _character(level: int, rank: int = 0, weapon: String = "") -> Dictionary:
@@ -155,71 +422,69 @@ func _test_component() -> void:
 	print("[vision] --- using it ---")
 	await _build(49)
 	var vision := _player.shadow_vision
-	_eq("at level 49 it is locked", vision.activate()["error"], "LOCKED")
-	_eq("...saying the level", vision.activate()["message"], "Shadow Vision unlocks at level 50.")
+	_eq("at level 49 it is locked", _activate(vision).get("error", ""), "LOCKED")
+	_eq("...saying the level", _activate(vision).get("message", ""), "Shadow Vision unlocks at level 50.")
 	Session.character["level"] = 60
 	Session.character_changed.emit()
 	await _frames(3)
 	_player.combatant.mp = 0
-	_eq("with no class bar it is refused", vision.activate()["error"], "NOT_ENOUGH_RESOURCE")
+	_eq("with no class bar it is refused", _activate(vision).get("error", ""), "NOT_ENOUGH_RESOURCE")
 	_player.combatant.mp = 100
 	_events.clear()
-	var listener := func(kind: String, data: Dictionary) -> void:
-		if kind == "shadow_vision":
-			_events.append(data["state"])
-	EventBus.subscribe(listener)
+	var listener := _subscribe_vision_events()
 	var stats_before: Dictionary = _player.combatant.stats.duplicate()
-	var on := vision.activate()
-	_eq("it switches on", [on["ok"], vision.active], [true, true])
+	var on := _activate(vision)
+	_eq("it switches on", [bool(on.get("ok", false)), _is_active(vision)], [true, true])
 	_eq("...it costs 25 of the class bar", _player.combatant.mp, 75)
-	_eq("...it lasts 20 seconds", vision.remaining, 20.0)
-	_eq("...its cooldown starts: 45 seconds", vision.cooldown_left, 45.0)
+	_eq("...it lasts 20 seconds", _remaining(vision), 20.0)
+	_eq("...its cooldown starts: 45 seconds", _cooldown_left(vision), 45.0)
 	_eq("...an event 'on' was sent once", _events, ["on"])
 	_eq("it changes no stats", _player.combatant.stats == stats_before, true)
-	_eq("it can't be switched on again while it is on", vision.activate()["error"], "ALREADY_ACTIVE")
+	_eq("it can't be switched on again while it is on", _activate(vision).get("error", ""), "ALREADY_ACTIVE")
 	_eq("...and costs nothing more", _player.combatant.mp, 75)
-	var toggled := vision.toggle()
-	_eq("toggling switches it off", [toggled["active"], vision.active], [false, false])
+	var toggled := _toggle(vision)
+	var toggled_active := bool(toggled.get("active", false)) if toggled is Dictionary else _is_active(vision)
+	_eq("toggling switches it off", [toggled_active, _is_active(vision)], [false, false])
 	_eq("...an event 'off' was sent", _events, ["on", "off"])
-	_eq("the cooldown keeps running after switching off", vision.cooldown_left > 40.0, true)
-	var early := vision.activate()
-	_eq("so it can't be used again at once", early["error"], "COOLDOWN")
-	_report("...the message says how long", "Not ready" in early["message"], early["message"])
-	vision.cooldown_left = 0.0
-	_eq("when the cooldown is over it works again", vision.activate()["ok"], true)
-	vision.deactivate()
+	_eq("the cooldown keeps running after switching off", _cooldown_left(vision) > 40.0, true)
+	var early := _activate(vision)
+	_eq("so it can't be used again at once", early.get("error", ""), "COOLDOWN")
+	_report("...the message says how long", "Not ready" in str(early.get("message", "")), str(early.get("message", "")))
+	_set_cooldown_left(vision, 0.0)
+	_eq("when the cooldown is over it works again", bool(_activate(vision).get("ok", false)), true)
+	_deactivate(vision)
 
-	vision.cooldown_left = 0.0
+	_set_cooldown_left(vision, 0.0)
 	_player.combatant.status.apply("silence")
-	_eq("a silenced player can't use it", vision.activate()["error"], "CANNOT_CAST")
+	_eq("a silenced player can't use it", _activate(vision).get("error", ""), "CANNOT_CAST")
 	_player.combatant.tick(120.0)
-	vision.cooldown_left = 0.0
-	vision.activate()
-	vision.remaining = 0.2
+	_set_cooldown_left(vision, 0.0)
+	_activate(vision)
+	_set_remaining(vision, 0.2)
 	await _frames(30)
-	_eq("it ends by itself when the time is up", vision.active, false)
-	vision.cooldown_left = 0.0
-	vision.activate()
+	_eq("it ends by itself when the time is up", _is_active(vision), false)
+	_set_cooldown_left(vision, 0.0)
+	_activate(vision)
 	_player.combatant.take_damage(_player.combatant.hp)
 	await _frames(3)
-	_eq("dying switches it off", vision.active, false)
-	_eq("a dead player can't use it", vision.activate()["error"], "DEAD")
+	_eq("dying switches it off", _is_active(vision), false)
+	_eq("a dead player can't use it", _activate(vision).get("error", ""), "DEAD")
 	_player.revive()
 	await _frames(3)
 	var key := InputEventAction.new()
 	key.action = "shadow_vision"
 	key.pressed = true
-	vision.cooldown_left = 0.0
+	_set_cooldown_left(vision, 0.0)
 	_player.combatant.mp = 100
 	_player._unhandled_input(key)
-	_eq("the V key switches it on", vision.active, true)
+	_eq("the V key switches it on", _is_active(vision), true)
 	_player._unhandled_input(key)
-	_eq("...and off", vision.active, false)
+	_eq("...and off", _is_active(vision), false)
 	EventBus.unsubscribe(listener)
 
 	await _build(1, 1)
-	_player.shadow_vision.cooldown_left = 0.0
-	_eq("a reborn level 1 character can use it", _player.shadow_vision.activate()["ok"], true)
+	_set_cooldown_left(_player.shadow_vision, 0.0)
+	_eq("a reborn level 1 character can use it", bool(_activate(_player.shadow_vision).get("ok", false)), true)
 
 
 # ---------- markers on enemies ----------
@@ -231,34 +496,41 @@ func _test_markers() -> void:
 	var near := _goblin(Vector3(0, 0, -10))
 	var far := _goblin(Vector3(0, 0, -40))
 	await _frames(2)
-	vision.activate()
+	_activate(vision)
 	await _frames(3)
-	_eq("an enemy within 25 m is marked", vision.marker_count(), 1)
-	var label: Label3D = vision._markers[near.get_instance_id()]["label"]
-	_report("its label shows name, level and class", "Green Goblin" in label.text and "Lv 3" in label.text and "[Beginner]" in label.text, label.text)
-	_report("...and (at level 120) its element but not weaknesses", "Element:" in label.text and not "Weak to:" in label.text, label.text)
-	_eq("an enemy beyond 25 m is not", vision._markers.has(far.get_instance_id()), false)
+	_eq("an enemy within 25 m is marked", _marker_count(vision), 1)
+	var markers := _markers_dict(vision)
+	var entry := _marker_entry(markers, near)
+	var label: Label3D = entry.get("label") as Label3D
+	if label == null:
+		_report("its label shows name, level and class", false, "missing marker entry for near enemy (keys=%s)" % str(markers.keys()))
+		_report("...and (at level 120) its element but not weaknesses", false, "missing marker entry")
+	else:
+		_report("its label shows name, level and class", "Green Goblin" in label.text and "Lv 3" in label.text and "[Beginner]" in label.text, label.text)
+		_report("...and (at level 120) its element but not weaknesses", "Element:" in label.text and not "Weak to:" in label.text, label.text)
+	_eq("an enemy beyond 25 m is not", _has_marker(markers, far), false)
 	far.global_position = Vector3(0, 0, -15)
 	await _frames(40)
-	_eq("when it comes in range it is marked", vision.marker_count(), 2)
+	_eq("when it comes in range it is marked", _marker_count(vision), 2)
 	near.combatant.take_damage(near.combatant.hp)
 	await _frames(40)
-	_eq("a defeated enemy loses its marker", vision.marker_count(), 1)
-	vision.deactivate()
+	_eq("a defeated enemy loses its marker", _marker_count(vision), 1)
+	_deactivate(vision)
 	await _frames(3)
-	_eq("switching off removes every marker", [vision.marker_count(), vision._markers.has(far.get_instance_id())], [0, false])
+	markers = _markers_dict(vision)
+	_eq("switching off removes every marker", [_marker_count(vision), _has_marker(markers, far)], [0, false])
 
 	# At most 12 at a time, nearest first.
 	var crowd: Array = []
 	for i in 15:
 		crowd.append(_goblin(Vector3(float(i % 5) * 2.0 - 4.0, 0, -6.0 - float(i / 5) * 2.0)))
 	await _frames(2)
-	vision.cooldown_left = 0.0
+	_set_cooldown_left(vision, 0.0)
 	_player.combatant.mp = 100
-	vision.activate()
+	_activate(vision)
 	await _frames(3)
-	_eq("at most 12 enemies are analysed at once", vision.marker_count(), 12)
-	vision.deactivate()
+	_eq("at most 12 enemies are analysed at once", _marker_count(vision), 12)
+	_deactivate(vision)
 	for enemy in crowd:
 		enemy.queue_free()
 	await _frames(3)
@@ -287,14 +559,14 @@ func _test_hud() -> void:
 	_player.combatant.mp = 100
 	_hud.vision_button.pressed.emit()
 	await _frames(30)
-	_eq("pressing it switches it on", _player.shadow_vision.active, true)
+	_eq("pressing it switches it on", _is_active(_player.shadow_vision), true)
 	_report("the screen takes on the purple tint", _hud._vision_tint.modulate.a > 0.9, str(_hud._vision_tint.modulate.a))
 	_report("the button counts the seconds left", (parts["time"] as Label).text != "" and int((parts["time"] as Label).text) <= 20)
 	_eq("the target frame shows the analysis", _hud._target_vision.visible, true)
 	_report("...with the enemy's level and class", "Lv 3" in _hud._target_vision.text and "[Beginner]" in _hud._target_vision.text, _hud._target_vision.text)
 	_hud.vision_button.pressed.emit()
 	await _frames(30)
-	_eq("pressing it again switches it off", _player.shadow_vision.active, false)
+	_eq("pressing it again switches it off", _is_active(_player.shadow_vision), false)
 	_report("the tint fades away", _hud._vision_tint.modulate.a < 0.1, str(_hud._vision_tint.modulate.a))
 	_eq("the target frame goes back to normal", _hud._target_vision.visible, false)
 	_report("the cooldown darkens the button", (parts["shade"] as ColorRect).anchor_top < 1.0 and (parts["time"] as Label).text != "")

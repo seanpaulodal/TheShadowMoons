@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cifmi786yjleu"]
 
-[ext_resource type="Script" path="res://dev/shadow_vision_test.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bwe5p1apen2ol" path="res://dev/shadow_vision_test.gd" id="1_script"]
 
-[node name="ShadowVisionTest" type="Node"]
+[node name="ShadowVisionTest" type="Node" unique_id=258253768]
 script = ExtResource("1_script")

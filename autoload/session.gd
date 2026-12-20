@@ -313,7 +313,6 @@ func _on_autosave() -> void:
 	if not _dirty.is_empty() and has_character() and not _saving:
 		flush()
 
-
 # ---------- enhancement ----------
 
 var _enhance_busy: bool = false
@@ -338,7 +337,6 @@ func enhance_item(uid: String, use_protection: bool = false, use_blessing: bool 
 				"from": result["level_before"], "to": result["level_after"]})
 	_enhance_busy = false
 	return result
-
 
 # ---------- party (this session only, never saved) ----------
 
@@ -822,6 +820,7 @@ func _fill_missing_fields() -> void:
 	character["settings"] = settings
 	if not (character.get("elixir") is Dictionary):
 		character["elixir"] = {}
+
 	# Enhancement: a saved level is a whole number from 0 to 30, and only worn-able gear has one.
 	var cleaned_bag: Array = []
 	for entry in character.get("inventory", []):
@@ -831,6 +830,7 @@ func _fill_missing_fields() -> void:
 	for slot in worn.keys():
 		if worn[slot] is Dictionary:
 			worn[slot] = Enhancement.normalize_entry(worn[slot])
+
 	# Rebirth: rank, points spent per attribute, the trial record, claimed rewards and history.
 	character["rebirth"] = clampi(int(character.get("rebirth", 0)), 0, RebirthBook.max_rank())
 	character["rebirth_attributes"] = RebirthBook.normalize_attributes(character.get("rebirth_attributes"))
