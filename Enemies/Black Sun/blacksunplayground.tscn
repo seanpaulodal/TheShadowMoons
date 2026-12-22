@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dgwdfqwau7eyl"]
+
+[ext_resource type="Texture2D" uid="uid://bbinuc5hu376" path="res://Objects/roots_4k/textures/roots_diff_4k.png" id="1_s2ow4"]
+[ext_resource type="Texture2D" uid="uid://c6oxern1d2g7m" path="res://Objects/roots_4k/textures/roots_nor_gl_4k.png" id="2_3w5o4"]
+[ext_resource type="Texture2D" uid="uid://c2ov5jncmxgwf" path="res://Objects/roots_4k/textures/roots_rough_4k.png" id="3_5syce"]
+[ext_resource type="PackedScene" uid="uid://djp55hadmsj3q" path="res://Scenes/enemy_spawner.tscn" id="4_2450g"]
+[ext_resource type="Script" uid="uid://0fmafx157xkk" path="res://Scripts/enemy_spawner.gd" id="5_tw4fb"]
+[ext_resource type="PackedScene" uid="uid://i4gm6pm5ab8t" path="res://Enemies/Black Sun/blacksun.tscn" id="6_s2ow4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lo0ny"]
+albedo_texture = ExtResource("1_s2ow4")
+albedo_texture_force_srgb = true
+roughness_texture = ExtResource("3_5syce")
+normal_enabled = true
+normal_texture = ExtResource("2_3w5o4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8qby0"]
+material = SubResource("StandardMaterial3D_lo0ny")
+size = Vector2(35, 35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nmx32"]
+size = Vector3(24.186646, 1, 24.241943)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_4gyqm"]
+vertices = PackedVector3Array(-55.75, 2.75, -55.75, -55.75, 2.75, 55.75, 55.75, 2.75, 55.75, 55.75, 2.75, -55.75, -52, 0.5, -52, -52, 0.5, 52, 52, 0.5, 52, 52, 0.5, -52)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5)]
+
+[node name="BlackSun" type="MeshInstance3D" unique_id=1610979146]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3.7785518, 0, 0, 0)
+layers = 3
+mesh = SubResource("PlaneMesh_8qby0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=336399818]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2056109518]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.61001587, -0.75, -0.5685421)
+shape = SubResource("BoxShape3D_nmx32")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1652063127]
+transform = Transform3D(0.94095874, 0, 0, 0, 1, 0, 0, 0, 1.1794494, -0.22627258, -1.0245061, 0)
+top_level = true
+navigation_mesh = SubResource("NavigationMesh_4gyqm")
+
+[node name="BlackSun" parent="NavigationRegion3D" unique_id=536399379 instance=ExtResource("4_2450g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3502197, 0, -0.81887627)
+script = ExtResource("5_tw4fb")
+enemy_scene = ExtResource("6_s2ow4")
+spawn_count = 1
+spawn_radius = 30.0
+respawn_time = 4.0
+
+[node name="SpiderObjects" type="CanvasLayer" parent="." unique_id=2092120172]

@@ -5,6 +5,7 @@ extends GameWindow
 ## Sign Out lives here too.
 
 signal sign_out_requested
+signal enhance_requested(uid: String)
 
 var _stats_page: Control
 var _equipment_page: Control
@@ -20,6 +21,8 @@ var _stats_grid: VBoxContainer
 var _slot_box: VBoxContainer
 var _slot_details: VBoxContainer
 var _potions_page: Control
+var _collection_page: Control
+var _collection_box: VBoxContainer
 var _quick_rows: Dictionary = {}        # resource -> {"label", "clear"}
 var _auto_controls: Array = []          # [{"check", "slider", "value", "auto_key", "percent_key"}]
 var _elixir_label: Label
@@ -39,7 +42,7 @@ func _build_layout() -> void:
 	tabs.add_theme_constant_override("separation", 8)
 	body.add_child(tabs)
 	var group := ButtonGroup.new()
-	for page in ["Stats", "Equipment", "Potions"]:
+	for page in ["Stats", "Equipment", "Potions", "Collection"]:
 		var tab := Button.new()
 		tab.text = page
 		tab.toggle_mode = true
@@ -54,11 +57,14 @@ func _build_layout() -> void:
 	_stats_page = _build_stats_page()
 	_equipment_page = _build_equipment_page()
 	_potions_page = _build_potions_page()
+	_collection_page = _build_collection_page()
 	body.add_child(_stats_page)
 	body.add_child(_equipment_page)
 	body.add_child(_potions_page)
+	body.add_child(_collection_page)
 	_equipment_page.visible = false
 	_potions_page.visible = false
+	_collection_page.visible = false
 
 	var footer := HBoxContainer.new()
 	body.add_child(footer)
@@ -150,6 +156,64 @@ func _build_equipment_page() -> Control:
 	_slot_details.add_theme_constant_override("separation", 6)
 	details_scroll.add_child(_slot_details)
 	return page
+
+
+## Titles (pick one to show beside your name), cosmetics, auras and access flags you own.
+func _build_collection_page() -> Control:
+	var page := PanelContainer.new()
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	_collection_box = VBoxContainer.new()
+	_collection_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_collection_box.add_theme_constant_override("separation", 10)
+	scroll.add_child(_collection_box)
+	return page
+
+
+func _refresh_collection() -> void:
+	clear_children(_collection_box)
+	var record: Dictionary = Unlocks.normalize(Session.character.get("unlocks"))
+	_collection_box.add_child(_heading("Titles"))
+	if (record["titles"] as Array).is_empty():
+		_collection_box.add_child(_muted("No titles yet."))
+	else:
+		_collection_box.add_child(_title_row("", "No title", record["active_title"] == ""))
+		for title_id in record["titles"]:
+			_collection_box.add_child(_title_row(str(title_id), Unlocks.display_name("titles", str(title_id)), record["active_title"] == title_id))
+	for entry in [["cosmetics", "Cosmetics"], ["auras", "Auras"], ["access", "Access"]]:
+		_collection_box.add_child(_heading(str(entry[1])))
+		var names: Array = []
+		for unlock_id in record[entry[0]]:
+			names.append(Unlocks.display_name(str(entry[0]), str(unlock_id)))
+		_collection_box.add_child(_muted(", ".join(names) if not names.is_empty() else "None yet."))
+
+
+func _title_row(title_id: String, title_name: String, equipped: bool) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var label := Label.new()
+	label.text = title_name
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_size_override("font_size", 22)
+	row.add_child(label)
+	var button := Button.new()
+	button.text = "Equipped" if equipped else "Equip"
+	button.disabled = equipped
+	button.custom_minimum_size = Vector2(150, 56)
+	button.pressed.connect(func() -> void: Session.set_active_title(title_id))
+	row.add_child(button)
+	return row
+
+
+func _muted(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", 19)
+	label.add_theme_color_override("font_color", TSMTheme.MUTED)
+	return label
 
 
 func _build_potions_page() -> Control:
@@ -285,6 +349,7 @@ func _show_page(page: String) -> void:
 	_stats_page.visible = page == "Stats"
 	_equipment_page.visible = page == "Equipment"
 	_potions_page.visible = page == "Potions"
+	_collection_page.visible = page == "Collection"
 	refresh()
 
 
@@ -297,6 +362,8 @@ func refresh() -> void:
 		_refresh_stats()
 	elif _equipment_page.visible:
 		_refresh_equipment()
+	elif _collection_page.visible:
+		_refresh_collection()
 	else:
 		_refresh_potions()
 
@@ -305,6 +372,9 @@ func _refresh_stats() -> void:
 	var c := Session.character
 	var level := int(c.get("level", 1))
 	_header.text = "%s  -  %s" % [str(c.get("name", "?")), str(c.get("class_id", "?")).capitalize()]
+	var active_title := str(c.get("unlocks", {}).get("active_title", ""))
+	if active_title != "":
+		_header.text += "   [%s]" % Unlocks.display_name("titles", active_title)
 	_exp_bar.value = StatDisplay.exp_fraction(level, int(c.get("exp", 0)), int(c.get("rebirth", 0)))
 	_exp_label.text = StatDisplay.exp_text(level, int(c.get("exp", 0)), int(c.get("rebirth", 0)))
 	var points := int(c.get("stat_points", 0))
@@ -312,7 +382,7 @@ func _refresh_stats() -> void:
 	_points_label.add_theme_color_override("font_color", TSMTheme.ACCENT if points > 0 else TSMTheme.MUTED)
 
 	clear_children(_attribute_box)
-	var totals := StatCalculator.attribute_totals(str(c.get("class_id", "")), c.get("attributes", {}))
+	var totals := StatCalculator.attribute_totals(str(c.get("class_id", "")), RebirthBook.effective_attributes(c))
 	for attribute in StatCalculator.ATTRIBUTES:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
@@ -387,8 +457,14 @@ func _refresh_equipment() -> void:
 		row.add_child(item_label)
 		if worn.has(slot):
 			var item_id := str(worn[slot].get("item_id", ""))
-			item_label.text = ItemDB.display_name(item_id)
+			item_label.text = Enhancement.name_with_level(item_id, Enhancement.level_of(worn[slot]))
 			item_label.add_theme_color_override("font_color", TSMTheme.rarity_color(ItemDB.rarity(item_id)))
+			if Enhancement.is_enhanceable(item_id):
+				var enhance := Button.new()
+				enhance.text = "Enhance"
+				enhance.custom_minimum_size = Vector2(150, 56)
+				enhance.pressed.connect(func() -> void: enhance_requested.emit(str(worn[slot].get("uid", ""))))
+				row.add_child(enhance)
 			var details := Button.new()
 			details.text = "Details"
 			details.custom_minimum_size = Vector2(130, 56)

@@ -8,7 +8,13 @@ static func for_character(character: Dictionary) -> Dictionary:
 	var equipment: Dictionary = character.get("equipment", {})
 	if not equipment.has("weapon"):
 		return {}
-	return for_weapon(str(equipment["weapon"].get("item_id", "")))
+	var profile := for_weapon(str(equipment["weapon"].get("item_id", "")))
+	var level := Enhancement.level_of(equipment["weapon"])
+	if level > 0 and profile.has("min"):
+		var factor := Enhancement.multiplier(level)         # enhancement raises the weapon's damage range
+		profile["min"] = roundi(float(profile["min"]) * factor)
+		profile["max"] = roundi(float(profile["max"]) * factor)
+	return profile
 
 
 static func for_weapon(item_id: String) -> Dictionary:

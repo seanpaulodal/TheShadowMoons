@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://cbnasqoyjmcp5"]
+
+[ext_resource type="Script" uid="uid://cm74de6tjj6hu" path="res://Scripts/enemy.gd" id="1_yjjsh"]
+[ext_resource type="Texture2D" uid="uid://d0r014dphls6m" path="res://EnemyPortrait/Skeleton Lord.png" id="3_dg50b"]
+[ext_resource type="PackedScene" uid="uid://c4r7gulvirgav" path="res://Enemies/Skeleton/Skeleton - low tier enemy.glb" id="3_uwmqe"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3dxm6"]
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gyc6d"]
+height = 1.8
+
+[sub_resource type="Gradient" id="Gradient_uwmqe"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2gl7k"]
+gradient = SubResource("Gradient_uwmqe")
+
+[sub_resource type="Gradient" id="Gradient_dg50b"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eveg2"]
+gradient = SubResource("Gradient_dg50b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_4gyqm"]
+material = SubResource("StandardMaterial3D_4gyqm")
+inner_radius = 0.9
+rings = 32
+ring_segments = 16
+
+[node name="Skeleton" type="CharacterBody3D" unique_id=1425995599 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
+input_capture_on_drag = true
+script = ExtResource("1_yjjsh")
+enemy_id = "skeleton_lord"
+enemy_portrait = ExtResource("3_dg50b")
+anim_player = NodePath("Skeleton/AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1748074038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98173785, 0)
+shape = SubResource("CapsuleShape3D_3dxm6")
+
+[node name="Skeleton" parent="." unique_id=1775824764 instance=ExtResource("3_uwmqe")]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 0.12642509, 0)
+
+[node name="Skeleton3D" parent="Skeleton/Sketchfab_model/root/GLTF_SceneRootNode/Lesha - Skelet - armature_64/GLTF_created_0" parent_id_path=PackedInt32Array(1775824764, 770425641) index="4" unique_id=1719897399]
+bones/1/position = Vector3(-6.040976e-08, 10.746904, -1.673712)
+bones/1/rotation = Quaternion(-0.008537163, 4.1337285e-06, -9.460524e-06, 0.9999636)
+bones/2/rotation = Quaternion(-0.13002197, 4.3971855e-08, 1.4152751e-07, 0.99151117)
+bones/3/rotation = Quaternion(0.06968087, -1.7820068e-07, -4.6119117e-09, 0.9975694)
+bones/4/rotation = Quaternion(0.2730098, 2.86354e-07, 5.4086366e-09, 0.9620112)
+bones/4/scale = Vector3(1, 1, 0.9999998)
+bones/5/rotation = Quaternion(0.3814845, -1.0409245e-08, 9.533331e-09, 0.92437524)
+bones/5/scale = Vector3(1, 0.9999999, 0.9999999)
+bones/6/rotation = Quaternion(0.18412398, -4.781868e-08, -3.2506108e-08, 0.98290306)
+bones/7/rotation = Quaternion(-0.62265337, -3.7552656e-08, -2.1139945e-07, 0.7824978)
+bones/8/rotation = Quaternion(0.946971, 1.5175813e-07, 6.844484e-07, 0.321319)
+bones/9/position = Vector3(0.75064576, 1.4419779, 1.1544398)
+bones/9/rotation = Quaternion(-0.04370366, -0.021671183, -0.5629376, 0.8250585)
+bones/10/rotation = Quaternion(0.2651797, 0.028948728, -0.71481436, 0.64643806)
+bones/10/scale = Vector3(0.99999964, 1.0000002, 1.0000001)
+bones/11/rotation = Quaternion(0.057989202, 0.21227363, -0.07675232, 0.9724641)
+bones/12/position = Vector3(-0.08789492, 4.292607, 0.07604174)
+bones/12/rotation = Quaternion(-0.081992626, -0.03125379, -0.18760258, 0.9783178)
+bones/13/rotation = Quaternion(-0.10635531, -0.027337292, -0.2544676, 0.9608265)
+bones/14/rotation = Quaternion(-0.07309695, -0.024025617, -0.18395796, 0.9799179)
+bones/15/position = Vector3(0.008245375, 4.305191, 0.41887975)
+bones/15/rotation = Quaternion(-0.019652683, -0.011542258, -0.09375445, 0.9953345)
+bones/16/rotation = Quaternion(-0.06429311, -0.018254612, -0.1635876, 0.98426235)
+bones/17/rotation = Quaternion(-0.049383122, -0.008079196, -0.079723954, 0.99556017)
+bones/18/position = Vector3(-0.15965159, 4.257865, -0.17483865)
+bones/18/rotation = Quaternion(-0.1326329, -0.017294735, -0.19876328, 0.97087723)
+bones/19/rotation = Quaternion(-0.098830454, -0.010287066, -0.28540447, 0.95324236)
+bones/20/rotation = Quaternion(-0.06634777, -0.030500205, -0.2081563, 0.9753659)
+bones/21/position = Vector3(-0.067456305, 4.195756, -0.4111197)
+bones/21/rotation = Quaternion(-0.23356642, -0.011744788, -0.2576428, 0.9375122)
+bones/22/rotation = Quaternion(-0.06540351, 0.03083038, -0.36835742, 0.9268682)
+bones/23/rotation = Quaternion(-0.04835028, -0.0246202, -0.3502683, 0.93507653)
+bones/24/position = Vector3(0.28417268, 4.2079964, 0.463494)
+bones/24/rotation = Quaternion(-0.06533044, -0.040119182, -0.10155081, 0.99187195)
+bones/25/rotation = Quaternion(-0.33588144, -0.13102931, -0.026272088, 0.9323759)
+bones/26/rotation = Quaternion(-0.31041563, -0.12020011, 0.034763057, 0.9423299)
+bones/27/position = Vector3(-0.75064814, 1.4419757, 1.1544392)
+bones/27/rotation = Quaternion(-0.3280405, -0.38601828, 0.5976505, 0.62144446)
+bones/28/rotation = Quaternion(-0.11006287, 0.31045237, 0.70733815, 0.62544245)
+bones/29/position = Vector3(-5.9777506e-07, 5.150805, -1.7237667e-06)
+bones/29/rotation = Quaternion(-0.13494748, 0.7426023, -0.03755997, 0.65492016)
+bones/29/scale = Vector3(1.0000002, 1.0000001, 1.0000006)
+bones/30/position = Vector3(0.09851742, 4.1234326, -0.0436095)
+bones/30/rotation = Quaternion(-0.5322276, -0.01332704, -0.11923898, 0.83805627)
+bones/31/rotation = Quaternion(-0.19182694, -0.067977354, 0.8518981, 0.48254666)
+bones/32/rotation = Quaternion(-0.0037358168, 0.0035149262, 0.6739417, 0.73876673)
+bones/33/position = Vector3(0.040464204, 4.448673, 0.08976072)
+bones/33/rotation = Quaternion(-0.50833976, -0.014064863, -0.114665225, 0.8533726)
+bones/34/rotation = Quaternion(-0.1881912, 0.12870349, 0.6382167, 0.73532236)
+bones/35/rotation = Quaternion(-0.22544403, 0.13960925, 0.7877843, 0.5559498)
+bones/36/position = Vector3(0.13670802, 3.874035, -0.11872187)
+bones/36/rotation = Quaternion(-0.564757, -0.014609813, -0.12930037, 0.81493413)
+bones/37/rotation = Quaternion(-0.18156478, -0.09334993, 0.8521678, 0.4817988)
+bones/38/rotation = Quaternion(0.013328463, -0.012571579, 0.68889046, 0.7246339)
+bones/39/position = Vector3(0.011095118, 3.6559663, -0.18839377)
+bones/39/rotation = Quaternion(-0.62850267, -0.028297162, -0.16341424, 0.7599208)
+bones/40/rotation = Quaternion(-0.14887662, -0.1577768, 0.8304154, 0.5131789)
+bones/41/rotation = Quaternion(0.044804756, -0.035655476, 0.7232159, 0.68824416)
+bones/42/position = Vector3(-0.24463773, 4.496745, 0.15283665)
+bones/42/rotation = Quaternion(-0.28295892, 0.001710392, 0.11021215, 0.9527773)
+bones/43/rotation = Quaternion(-0.24085924, 0.109275505, 0.104444504, 0.95871633)
+bones/45/position = Vector3(-0.016759053, 3.41789, -0.5480366)
+bones/45/rotation = Quaternion(-0.53222746, -0.013326939, -0.119238995, 0.83805627)
+bones/46/position = Vector3(1.9190251, -0.031620204, -0.43374413)
+bones/46/rotation = Quaternion(0.83475953, -0.13200033, -0.47095814, 0.2528851)
+bones/47/rotation = Quaternion(0.4413427, -0.00025120098, -0.548243, 0.71038455)
+bones/48/position = Vector3(4.5601996e-07, 6.784751, 1.9953845e-07)
+bones/48/rotation = Quaternion(-0.47165003, -0.072666146, 0.55588526, 0.68063015)
+bones/49/rotation = Quaternion(-0.08279422, -0.05101668, 0.24052331, 0.96575934)
+bones/50/rotation = Quaternion(0.79582787, 0.22207218, 0.45943177, 0.32598206)
+bones/51/rotation = Quaternion(0.3053554, 0.0104881795, 0.50972325, 0.80425775)
+bones/52/rotation = Quaternion(-0.500937, 0.08339248, -0.60960656, 0.6086771)
+bones/53/position = Vector3(5.3240278e-08, 1.8120552, 1.0524076e-07)
+bones/53/rotation = Quaternion(0.051443297, 0.017603759, -0.034376454, 0.9979289)
+bones/54/position = Vector3(1.151415, 1.9221942, -4.280296)
+bones/54/rotation = Quaternion(-0.70029926, -0.28515336, 0.3699021, 0.5398528)
+bones/55/position = Vector3(-1.1514151, 0.5645587, -0.6515652)
+bones/55/rotation = Quaternion(-0.70029926, 0.28515333, -0.3699022, 0.5398528)
+
+[node name="Bone_006_2" parent="Skeleton/Sketchfab_model/root/GLTF_SceneRootNode/Lesha - Skelet - armature_64/GLTF_created_0/Skeleton3D" index="0" unique_id=2090495465]
+transform = Transform3D(1, 2.0475214e-05, 4.353332e-06, -1.9000487e-05, 0.975113, -0.22170717, -8.784498e-06, 0.22170733, 0.97511286, 0.00018207956, 19.679228, 0.012099624)
+
+[node name="Bone_015_R_001_42" parent="Skeleton/Sketchfab_model/root/GLTF_SceneRootNode/Lesha - Skelet - armature_64/GLTF_created_0/Skeleton3D" index="1" unique_id=435512888]
+transform = Transform3D(0.9850231, 0.04243575, 0.16712075, 0.16310507, -0.5436537, -0.8233087, 0.055917963, 0.83823633, -0.54243314, -3.0587578, 11.045283, -3.9404435)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1353481687]
+target_desired_distance = 2.0
+avoidance_enabled = true
+radius = 1.0
+neighbor_distance = 5.0
+max_neighbors = 5
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=469712547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.166701, 0)
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1560977073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95029664, 0)
+top_level = true
+shape = SubResource("CapsuleShape3D_gyc6d")
+
+[node name="HealthBarSprite" type="Sprite3D" parent="." unique_id=1653639089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005187988, 3.4559174, 0)
+billboard = 2
+
+[node name="SubViewport" type="SubViewport" parent="HealthBarSprite" unique_id=417960100]
+transparent_bg = true
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HealthBarSprite/SubViewport" unique_id=1615014872]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="EnemyLevelLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1771297601]
+visible = false
+layout_mode = 2
+text = "Level : 1"
+
+[node name="EnemyNameLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1383728486]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nemesis"
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=104155679]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_2gl7k")
+texture_progress = SubResource("GradientTexture2D_eveg2")
+
+[node name="EnemyHealthLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1891508111]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=937621799]
+mesh = SubResource("TorusMesh_4gyqm")
+
+[node name="HideHealthBarTimer" type="Timer" parent="." unique_id=1700964519]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="HideHealthBarTimer" to="." method="_on_hide_health_bar_timer_timeout"]
+
+[editable path="Skeleton"]

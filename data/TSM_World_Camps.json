@@ -1,5 +1,5 @@
 {
-  "_note": "PLACEHOLDER layout for the test world. Each camp keeps `count` enemies of one type around `position` [x, z]. Camps farther than wake_distance from the player have no enemies at all (saves phone performance). max_active_enemies limits enemies alive at once.",
+  "_note": "PLACEHOLDER layout for the test world. Each camp keeps `count` enemies of one type around `position` [x, z]. Camps farther than wake_distance from the player have no enemies at all (saves phone performance). max_active_enemies limits enemies alive at once. A camp may set its own respawn_seconds. The 12 camps added in M14 connect every enemy of levels 1-50 (the level range of Map 1) to a spawn; their positions are placeholders for you to move.",
   "map_1": {
     "wake_distance": 70.0,
     "respawn_seconds": 30.0,
@@ -65,6 +65,114 @@
         "position": [
           -80,
           -70
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "lord_nemesis",
+        "count": 1,
+        "position": [
+          3,
+          -49
+        ],
+        "radius": 3
+      },
+      {
+        "enemy_id": "flesh_abomination",
+        "count": 2,
+        "position": [
+          -55,
+          0
+        ],
+        "radius": 6
+      },
+      {
+        "enemy_id": "grave_zombie",
+        "count": 3,
+        "position": [
+          60,
+          -9
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "ember_wolf",
+        "count": 3,
+        "position": [
+          15,
+          70
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "fire_beetle",
+        "count": 3,
+        "position": [
+          -28,
+          73
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "forest_bandit",
+        "count": 3,
+        "position": [
+          -26,
+          -79
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "savage_orc",
+        "count": 2,
+        "position": [
+          31,
+          -81
+        ],
+        "radius": 7
+      },
+      {
+        "enemy_id": "thorn_beast",
+        "count": 2,
+        "position": [
+          -86,
+          28
+        ],
+        "radius": 7
+      },
+      {
+        "enemy_id": "frost_sprite",
+        "count": 3,
+        "position": [
+          88,
+          34
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "ice_wolf",
+        "count": 3,
+        "position": [
+          -69,
+          69
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "frozen_slime",
+        "count": 3,
+        "position": [
+          59,
+          81
+        ],
+        "radius": 8
+      },
+      {
+        "enemy_id": "venomous_crawler",
+        "count": 3,
+        "position": [
+          -85,
+          -23
         ],
         "radius": 8
       }

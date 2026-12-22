@@ -131,6 +131,24 @@ func _ready() -> void:
 	_check("skills that are not a map",
 			await FirestoreService.update_fields(path, {"skills": "all of them", "updated_at": _now}), "PERMISSION_DENIED")
 
+	var all_zero := {"str": 0, "vit": 0, "int": 0, "dex": 0, "wis": 0, "lck": 0, "agi": 0, "cha": 0}
+	var some_points := all_zero.duplicate()
+	some_points["str"] = 3
+	_check("Rebirth Points when the character has no rebirth",
+			await FirestoreService.update_fields(path, {"rebirth_attributes": some_points, "updated_at": _now}), "PERMISSION_DENIED")
+	_check("a negative Rebirth attribute",
+			await FirestoreService.update_fields(path, {"rebirth_attributes": {"str": -1, "vit": 0, "int": 0, "dex": 0, "wis": 0, "lck": 0, "agi": 0, "cha": 0}, "updated_at": _now}), "PERMISSION_DENIED")
+	_check("a Rebirth attribute that does not exist",
+			await FirestoreService.update_fields(path, {"rebirth_attributes": {"str": 0, "vit": 0, "int": 0, "dex": 0, "wis": 0, "lck": 0, "agi": 0, "cha": 0, "luck": 1}, "updated_at": _now}), "PERMISSION_DENIED")
+	_check("jumping to Rebirth 1 without being level 300",
+			await FirestoreService.update_fields(path, {"rebirth": 1, "updated_at": _now}), "PERMISSION_DENIED")
+	_check("jumping to Rebirth 5",
+			await FirestoreService.update_fields(path, {"rebirth": 5, "level": 1, "updated_at": _now}), "PERMISSION_DENIED")
+	_check("a rebirth trial that is not a record",
+			await FirestoreService.update_fields(path, {"rebirth_trial": "done", "updated_at": _now}), "PERMISSION_DENIED")
+	_check("a title list that is far too long",
+			await FirestoreService.update_fields(path, {"unlocks": {"titles": range(100).map(func(i: int) -> String: return "t%d" % i)}, "updated_at": _now}), "PERMISSION_DENIED")
+
 	print("[rules] --- name must be unique ---")
 	_check("second character with an already-used name",
 			await FirestoreService.create_documents([
@@ -149,22 +167,18 @@ func _ready() -> void:
 			await FirestoreService.update_fields(path, {"settings": good_settings, "updated_at": _now}), "OK")
 	_check("saving health, mana and stamina",
 			await FirestoreService.update_fields(path, {"vitals": {"hp": 50, "mp": 10, "sp": 10}, "updated_at": _now}), "OK")
-	var elixir_start := int(Time.get_unix_time_from_system())
 	_check("a 7-day elixir",
-			await FirestoreService.update_fields(path, {"elixir": {"id": "elixir_7_day", "activated_at": elixir_start,
-					"expires_at": elixir_start + 7 * 86400}, "updated_at": _now}), "OK")
+			await FirestoreService.update_fields(path, {"elixir": {"id": "elixir_7_day", "activated_at": now_unix,
+					"expires_at": now_unix + 7 * 86400}, "updated_at": _now}), "OK")
 	_check("no elixir (cleared again)",
 			await FirestoreService.update_fields(path, {"elixir": {}, "updated_at": _now}), "OK")
 	_check("saving activated waypoints",
 			await FirestoreService.update_fields(path, {"waypoints": ["oakhaven_village", "goblin_hollow"], "updated_at": _now}), "OK")
-	var valid_skills := {
-		"learned": {"slash": 1},
-		"slots": {"skill_1": "slash"},
-		"abilities": {},
-		"trials": {},
-	}
 	_check("saving learned skills and slots",
-			await FirestoreService.update_fields(path, {"skills": valid_skills, "updated_at": _now}), "OK")
+			await FirestoreService.update_fields(path, {"skills": SkillBook.default_record("warrior"), "updated_at": _now}), "OK")
+	_check("saving good rebirth records (no points, trial for Rebirth 1, nothing claimed)",
+			await FirestoreService.update_fields(path, {"rebirth_attributes": all_zero, "rebirth_trial": {"rank": 1, "completed": false},
+					"rebirth_claimed": [], "rebirth_history": [], "unlocks": Unlocks.default_record(), "updated_at": _now}), "OK")
 	_check("saving an empty bag and nothing worn",
 			await FirestoreService.update_fields(path, {"inventory": [], "equipment": {}, "updated_at": _now}),
 			"OK")

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://danufx6tt6xua"]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" uid="uid://ccrv0epior6wm" path="res://dev/skill_cast_test.gd" id="1_script"]
+[ext_resource type="Script" path="res://dev/skill_cast_test.gd" id="1_script"]
 
-[node name="SkillCastTest" type="Node" unique_id=2043289156]
+[node name="SkillCastTest" type="Node"]
 script = ExtResource("1_script")

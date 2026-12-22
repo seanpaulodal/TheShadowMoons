@@ -1,0 +1,19 @@
+If you changed autoload/event_bus.gd yourself and do not want to replace it, add this to it
+(keep your own signals) instead of using the file from the update:
+
+signal game_event(kind: String, data: Dictionary)
+
+func emit_game_event(kind: String, data: Dictionary = {}) -> void:
+	game_event.emit(kind, data)
+
+func subscribe(listener: Callable) -> bool:
+	if game_event.is_connected(listener):
+		return false
+	game_event.connect(listener)
+	return true
+
+func unsubscribe(listener: Callable) -> bool:
+	if not game_event.is_connected(listener):
+		return false
+	game_event.disconnect(listener)
+	return true

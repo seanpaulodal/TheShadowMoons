@@ -98,6 +98,8 @@ static func modifiers(equipped: Dictionary, mounted: bool = false) -> Array:
 			continue
 		for modifier in ItemDB.stat_modifiers(str(equipped[slot].get("item_id", ""))):
 			result.append(modifier)
+		for modifier in Enhancement.modifiers(str(equipped[slot].get("item_id", "")), Enhancement.level_of(equipped[slot])):
+			result.append(modifier)        # the enhancement bonus on top of the piece
 	return result
 
 

@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://c0musoja1cf8c"]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" uid="uid://nhs455f3u6ow" path="res://dev/build_screen.gd" id="1_script"]
+[ext_resource type="Script" path="res://dev/build_screen.gd" id="1_script"]
 
-[node name="BuildScreen" type="Control" unique_id=390053291]
+[node name="BuildScreen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

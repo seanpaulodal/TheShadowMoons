@@ -302,7 +302,7 @@ func _test_hud() -> void:
 	_eq("gold has commas", _hud._gold_label.text, "Gold  1,234")
 	_eq("the EXP text follows", _hud._exp_text.text, "Level 1 (EXP 50.0000%)")
 	_near_bar("the EXP bar is half full", _hud._exp_bar.value, 0.5)
-	_report("the HP text is filled in", "134 / 134" in _hud._hp_text.text, _hud._hp_text.text)
+	_report("the HP text is filled in", "160 / 160" in _hud._hp_text.text, _hud._hp_text.text)
 
 	_player.combatant.status.apply("Slow")
 	await _frames(15)
@@ -505,7 +505,7 @@ func _test_character_window() -> void:
 	_eq("the Equipment tab lists all 11 slots", window._slot_box.get_child_count(), 11)
 	var weapon_row := window._slot_box.get_child(0) as HBoxContainer
 	_eq("the weapon slot shows the sword", (weapon_row.get_child(1) as Label).text, "Wooden Sword")
-	_eq("...with Details and Take off", weapon_row.get_child_count(), 4)
+	_eq("...with Enhance, Details and Take off (Enhance is new)", weapon_row.get_child_count(), 5)
 	var helmet_row := window._slot_box.get_child(2) as HBoxContainer
 	_eq("an empty slot says (empty)", (helmet_row.get_child(1) as Label).text, "(empty)")
 	window._on_details("wooden_sword")

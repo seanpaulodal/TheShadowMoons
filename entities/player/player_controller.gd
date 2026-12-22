@@ -35,7 +35,7 @@ const ACTION_KEYS := {
 	"move_right": [KEY_D, KEY_RIGHT],
 	"attack": [KEY_SPACE, KEY_F],
 	"interact": [KEY_E],
-	"special": [KEY_Q], "ultimate": [KEY_R],
+	"special": [KEY_Q], "ultimate": [KEY_R], "shadow_vision": [KEY_V],
 	"skill_1": [KEY_1], "skill_2": [KEY_2], "skill_3": [KEY_3], "skill_4": [KEY_4],
 	"skill_5": [KEY_5], "skill_6": [KEY_6], "skill_7": [KEY_7], "skill_8": [KEY_8],
 }
@@ -54,6 +54,8 @@ var spawn_position: Vector3 = Vector3(0, 1, 0)
 
 ## Casts the skills on the eight slots (see SkillCaster).
 var skills: SkillCaster
+## Shadow Vision: shows enemy weaknesses and information (level 50).
+var shadow_vision: ShadowVision
 
 ## One cooldown per potion (see PotionCooldowns).
 var potion_cooldowns := PotionCooldowns.new()
@@ -95,6 +97,12 @@ func _ready() -> void:
 	skills = SkillCaster.new()
 	skills.setup(self)
 	add_child(skills)
+	shadow_vision = ShadowVision.new()
+	var vision_node: Variant = shadow_vision
+	if vision_node is Object and vision_node.has_method("setup"):
+		vision_node.call("setup", self)
+	if vision_node is Node:
+		add_child(vision_node)
 	refresh_stats()
 	combatant.damaged.connect(_on_combatant_damaged)
 	combatant.died.connect(_on_died)
@@ -317,6 +325,9 @@ func revive() -> void:
 
 func _on_died() -> void:
 	_dead = true
+	var vision_node: Variant = shadow_vision
+	if vision_node is Object and vision_node.has_method("deactivate"):
+		vision_node.call("deactivate")
 	if skills != null:
 		skills.clear_summons()
 	target = null
@@ -587,6 +598,13 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("shadow_vision") and shadow_vision != null:
+		var vision_node: Variant = shadow_vision
+		if vision_node is Object and vision_node.has_method("toggle"):
+			var vision: Dictionary = vision_node.call("toggle")
+			if not vision.get("ok", false):
+				attack_failed.emit(str(vision.get("message", "")))
+		return
 	for kind in ["special", "ultimate"]:
 		if event.is_action_pressed(kind) and skills != null:
 			var ability: Dictionary = SkillDB.special_for_class(str(Session.character.get("class_id", ""))) if kind == "special" \

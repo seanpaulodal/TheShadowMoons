@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[node name="MinimapMarker" type="Node3D"]
+
+[node name="MarkerMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("md")
+cast_shadow = Geometry3D.SHADOW_CASTING_SETTING_OFF
+layers = 2
+
+[sub_resource type="SphereMesh" id="md"]
+radius = 0.1
+height = 0.15

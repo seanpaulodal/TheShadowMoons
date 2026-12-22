@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://i4gm6pm5ab8t"]
+
+[ext_resource type="Script" uid="uid://cm74de6tjj6hu" path="res://Scripts/enemy.gd" id="1_w5ixo"]
+[ext_resource type="Texture2D" uid="uid://bqdv7ktfl80wk" path="res://EnemyPortrait/Flesh Abomination.png" id="2_h2bp6"]
+[ext_resource type="PackedScene" uid="uid://dwsgny2gtsfp7" path="res://Enemies/Black Sun/blacksun.fbx" id="3_w5ixo"]
+[ext_resource type="Texture2D" uid="uid://6dxveraigsjt" path="res://Enemies/Black Sun/boss_1009_0.png" id="4_ywshh"]
+[ext_resource type="AnimationLibrary" uid="uid://bvo1ucm2c3atp" path="res://Animations/Dying.fbx" id="5_3ow6h"]
+[ext_resource type="AnimationLibrary" uid="uid://dn7o6wsq7pvh0" path="res://Animations/Breathing Idle.fbx" id="5_x6ogs"]
+[ext_resource type="AnimationLibrary" uid="uid://qg4m22eoi7i8" path="res://Animations/Mutant Swiping.fbx" id="6_x6ogs"]
+[ext_resource type="AnimationLibrary" uid="uid://caflubaueasv3" path="res://Animations/Walking-normal.fbx" id="7_a7dxn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3dxm6"]
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ow6h"]
+albedo_texture = ExtResource("4_ywshh")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gyc6d"]
+height = 4.0547853
+
+[sub_resource type="Gradient" id="Gradient_uwmqe"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2gl7k"]
+gradient = SubResource("Gradient_uwmqe")
+
+[sub_resource type="Gradient" id="Gradient_dg50b"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eveg2"]
+gradient = SubResource("Gradient_dg50b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_4gyqm"]
+material = SubResource("StandardMaterial3D_4gyqm")
+inner_radius = 0.9
+rings = 32
+ring_segments = 16
+
+[node name="BlackSun" type="CharacterBody3D" unique_id=1425995599 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
+input_capture_on_drag = true
+script = ExtResource("1_w5ixo")
+enemy_id = "the_black_sun_abyssal_king"
+enemy_portrait = ExtResource("2_h2bp6")
+anim_player = NodePath("blacksun/AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1748074038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98173785, 0)
+shape = SubResource("CapsuleShape3D_3dxm6")
+
+[node name="blacksun" parent="." unique_id=571713588 instance=ExtResource("3_w5ixo")]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 1.8737075, 0)
+
+[node name="Skeleton3D" parent="blacksun" index="1" unique_id=1382000408]
+bones/0/position = Vector3(0.0015765429, 0.9949951, 0.006778717)
+bones/0/rotation = Quaternion(-0.013264584, -0.001019448, -0.010319143, 0.99985826)
+bones/1/rotation = Quaternion(-0.05023006, -0.0012312514, 0.0010734072, 0.9987364)
+bones/2/rotation = Quaternion(0.008879409, -0.021613646, -0.0014589054, 0.999726)
+bones/3/rotation = Quaternion(0.008826742, -0.021629896, -0.0010801887, 0.9997266)
+bones/4/rotation = Quaternion(0.034594066, 0.008109277, -0.01218259, 0.99929434)
+bones/5/rotation = Quaternion(0.048196927, -0.014846538, 0.031546514, 0.99822915)
+bones/7/rotation = Quaternion(0.5084651, 0.4662572, -0.60363716, 0.39961198)
+bones/8/rotation = Quaternion(0.47488678, 0.1635525, 0.08795422, 0.860231)
+bones/9/rotation = Quaternion(0.029860236, -0.002357334, 0.2511027, 0.96749693)
+bones/10/rotation = Quaternion(0.10417468, 0.11015916, -0.18261114, 0.97142464)
+bones/11/rotation = Quaternion(0.1709277, 0.0052192113, 0.036640905, 0.9845882)
+bones/12/rotation = Quaternion(0.30320865, -0.00039630363, -0.04760519, 0.95173424)
+bones/13/rotation = Quaternion(0.15016548, 0.00047887673, -0.022383805, 0.98840743)
+bones/15/rotation = Quaternion(0.55624574, -0.4475182, 0.53682494, 0.4495968)
+bones/16/rotation = Quaternion(0.5013895, -0.14189072, -0.113447696, 0.8459346)
+bones/17/rotation = Quaternion(0.026762797, 0.0025259948, -0.23272637, 0.97217077)
+bones/18/rotation = Quaternion(0.00856347, -0.028101478, 0.17925039, 0.9833648)
+bones/19/rotation = Quaternion(0.0855894, -0.007109052, -0.0052501615, 0.99629134)
+bones/20/rotation = Quaternion(0.32867485, -0.0004978285, 0.052662976, 0.9429736)
+bones/21/rotation = Quaternion(0.06979487, -0.00024812392, 0.0041410653, 0.99755275)
+bones/23/rotation = Quaternion(0.034793437, 0.07942466, 0.99592346, -0.024851412)
+bones/24/rotation = Quaternion(-0.21869446, -0.080194436, 0.0139120575, 0.9723929)
+bones/25/rotation = Quaternion(0.58270115, -0.049247332, 0.033340428, 0.81050754)
+bones/26/rotation = Quaternion(0.3161689, -0.041603, 0.013640555, 0.9476922)
+bones/28/rotation = Quaternion(-0.11844544, 0.07502126, 0.9890462, 0.046154197)
+bones/29/rotation = Quaternion(-0.17462996, 0.036152292, -0.011640477, 0.9839014)
+bones/30/rotation = Quaternion(0.5235512, 0.07594496, -0.01671479, 0.8484381)
+bones/31/rotation = Quaternion(0.32987934, 0.03459135, -0.012096638, 0.9433116)
+
+[node name="Object_2" parent="blacksun/Skeleton3D" index="0" unique_id=836476904]
+surface_material_override/0 = SubResource("StandardMaterial3D_3ow6h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="blacksun" unique_id=1242357228]
+"libraries/Breathing Idle" = ExtResource("5_x6ogs")
+libraries/Dying = ExtResource("5_3ow6h")
+"libraries/Mutant Swiping" = ExtResource("6_x6ogs")
+libraries/Walking-normal = ExtResource("7_a7dxn")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1353481687]
+target_desired_distance = 2.0
+avoidance_enabled = true
+radius = 1.0
+neighbor_distance = 5.0
+max_neighbors = 5
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=469712547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.166701, 0)
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1560977073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0776892, 0)
+top_level = true
+shape = SubResource("CapsuleShape3D_gyc6d")
+
+[node name="HealthBarSprite" type="Sprite3D" parent="." unique_id=1653639089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005187988, 4.245844, 0)
+billboard = 2
+
+[node name="SubViewport" type="SubViewport" parent="HealthBarSprite" unique_id=417960100]
+transparent_bg = true
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HealthBarSprite/SubViewport" unique_id=1615014872]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="EnemyLevelLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1771297601]
+visible = false
+layout_mode = 2
+text = "Level : 1"
+
+[node name="EnemyNameLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1383728486]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nemesis"
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=104155679]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_2gl7k")
+texture_progress = SubResource("GradientTexture2D_eveg2")
+
+[node name="EnemyHealthLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1891508111]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=937621799]
+transform = Transform3D(0.80999994, 0, 0, 0, 1, 0, 0, 0, 0.80999994, 0, 0, 0)
+mesh = SubResource("TorusMesh_4gyqm")
+
+[node name="HideHealthBarTimer" type="Timer" parent="." unique_id=1700964519]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="HideHealthBarTimer" to="." method="_on_hide_health_bar_timer_timeout"]
+
+[editable path="blacksun"]

@@ -175,7 +175,7 @@ func _fail(code: String, message: String) -> Dictionary:
 
 
 func _attributes() -> Dictionary:
-	return StatCalculator.attribute_totals(str(Session.character.get("class_id", "")), Session.character.get("attributes", {}))
+	return StatCalculator.attribute_totals(str(Session.character.get("class_id", "")), RebirthBook.effective_attributes(Session.character))
 
 
 # ---------- doing what the skill does ----------

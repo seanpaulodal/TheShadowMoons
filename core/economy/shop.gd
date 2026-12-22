@@ -36,9 +36,10 @@ static func stock(shop_id: String) -> Array:
 	if _stock_cache.has(shop_id):
 		return _stock_cache[shop_id]
 	var categories: Array = shop_def(shop_id).get("categories", [])
+	var listed: Array = shop_def(shop_id).get("items", [])       # a shop may also name its items one by one
 	var keyed: Array = []                         # [price, name, id], sorted without re-reading the data
 	for item_id in DataRegistry.get_ids("items"):
-		if categories.has(ItemDB.category(item_id)) and buy_price(item_id) > 0:
+		if (categories.has(ItemDB.category(item_id)) or listed.has(str(item_id))) and buy_price(item_id) > 0:
 			keyed.append([buy_price(item_id), ItemDB.display_name(item_id), str(item_id)])
 	keyed.sort_custom(func(a: Array, b: Array) -> bool:
 		if a[0] != b[0]:

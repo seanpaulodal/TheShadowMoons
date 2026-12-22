@@ -55,7 +55,7 @@ func _bag_with(items: Array) -> Dictionary:
 
 func _test_item_db() -> void:
 	print("[items] --- ItemDB ---")
-	_eq("601 items loaded (72 original, 79 gear, 450 weapons)", DataRegistry.get_ids("items").size(), 601)
+	_eq("655 items loaded (72 original, 79 gear, 450 weapons, 52 new, 2 recipe items)", DataRegistry.get_ids("items").size(), 655)
 	_eq("item_rules loaded", DataRegistry.get_config("item_rules").is_empty(), false)
 	_eq("name", ItemDB.display_name("flame_blade"), "Flame Blade")
 	_eq("category is lower case", ItemDB.category("flame_blade"), "weapon")
@@ -195,7 +195,7 @@ func _test_equipment() -> void:
 	equipped = step["equipped"]
 	_eq("first ring takes ring_1", equipped["ring_1"]["item_id"], "iron_ring")
 	_eq("second ring takes ring_2", equipped["ring_2"]["item_id"], "ring_of_vigor")
-	_eq("both ring bonuses count: max_health 134 + 50", _warrior_stats(equipped)["max_health"], 184)
+	_eq("both ring bonuses count: max_health 160 + 50", _warrior_stats(equipped)["max_health"], 210)
 	_eq("both ring bonuses count: defense 99 + 25", _warrior_stats(equipped)["def_power"], 124)
 
 	step = Equipment.equip(inventory, equipped, uids["iron_necklace"], _warrior)

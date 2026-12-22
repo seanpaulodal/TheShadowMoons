@@ -60,6 +60,5 @@ static func teleport_error(character: Dictionary, waypoint_id: String, player_de
 ## "35 m" / "1.2 km".
 static func distance_text(meters: float) -> String:
 	if meters >= 1000.0:
-		var km = floor(meters / 100.0) / 10.0
-		return "%.1f km" % km
+		return "%.1f km" % (meters / 1000.0)
 	return "%d m" % roundi(meters)

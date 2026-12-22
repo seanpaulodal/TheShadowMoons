@@ -276,6 +276,9 @@ static func validate() -> Dictionary:
 	for item_id in DataRegistry.get_ids("items"):
 		var item := row(item_id)
 		var type_name := str(item.get("item_type", ""))
+		var rarity_name := str(item.get("item_rarity", ""))
+		if rarity_name != "" and not Rarity.is_known(rarity_name):
+			errors.append("%s: rarity '%s' is not an item rarity" % [item_id, rarity_name])
 		var slot := equip_slot(item_id)
 
 		if type_to_slots.has(type_name):

@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bmajqqarm83ui"]
 
-[ext_resource type="Script" path="res://ui/loading/loading_screen.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dgq02m5void56" path="res://ui/loading/loading_screen.gd" id="1_script"]
 
-[node name="LoadingScreen" type="Control"]
+[node name="LoadingScreen" type="Control" unique_id=1722899330]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

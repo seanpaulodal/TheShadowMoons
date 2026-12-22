@@ -31,6 +31,8 @@ var combatant: Combatant
 var state: State = State.IDLE
 var target_radius: float = 0.6
 ## Tests only: fixed random numbers for this enemy's attacks and its loot.
+## False for enemies that exist only for a challenge (a Rebirth Trial): they give no EXP, gold or loot.
+var give_rewards: bool = true
 var test_rolls: Dictionary = {}
 var test_loot_rolls: Dictionary = {}
 
@@ -68,6 +70,8 @@ func _ready() -> void:
 	_ai = DataRegistry.get_config("combat_rules").get("ai", {})
 	_rng.randomize()
 	add_to_group("targetable")
+	if BossRules.is_boss_row(_row):
+		add_to_group("boss")
 	active_count += 1
 
 	_build_body()
@@ -76,6 +80,13 @@ func _ready() -> void:
 	combatant.setup(str(_row.get("enemy_name", enemy_id)), int(float(_row.get("enemy_level", 1))),
 			EnemyStats.from_row(_row), "enemy")
 	combatant.owner_node = self
+	var party_scale := PartyBook.enemy_scale(Session.party_size())        # 1.0 when playing alone
+	if float(party_scale["hp"]) > 1.0:
+		var scaled_health := roundi(float(combatant.max_health()) * float(party_scale["hp"]))
+		combatant.base_stats["max_health"] = scaled_health
+		combatant.stats["max_health"] = scaled_health
+		combatant.hp = scaled_health
+		combatant.stats["atk_power"] = float(combatant.stats.get("atk_power", 0.0)) * float(party_scale["atk"])
 	combatant.element_profile = ElementalSystem.profile_for_enemy(enemy_id)
 	combatant.attack_profile = _build_attack_profile()
 	combatant.damaged.connect(_on_damaged)
@@ -98,6 +109,11 @@ func is_engaged() -> bool:
 
 func is_dead() -> bool:
 	return state == State.DEAD
+
+
+## True for Mini-Bosses and World Bosses (they are in the "boss" group and get the boss bar).
+func is_boss() -> bool:
+	return BossRules.is_boss_row(_row)
 
 
 func _physics_process(delta: float) -> void:
@@ -281,11 +297,18 @@ func _on_died() -> void:
 	var rewards := LootTable.roll(enemy_id, test_loot_rolls)
 	rewards["by_player"] = by_player
 
-	if by_player:
-		var exp_amount := ExpRules.exp_for_kill(int(rewards["exp"]), ExpRules.current_party_size())
-		rewards["exp"] = exp_amount
-		Session.grant_rewards(exp_amount, int(rewards["gold"]))
+	if by_player and give_rewards:
 		var items: Array = rewards["items"]
+		if Session.party_size() > 1:
+			var shared := Session.grant_party_kill(rewards)            # the leader's rules decide who gets what
+			rewards["exp"] = shared["exp"]
+			rewards["gold"] = shared["gold"]
+			items = (shared["mine"] as Array) + (shared["ground"] as Array)     # others' items are owed to them, not dropped here
+			rewards["items"] = items
+		else:
+			var exp_amount := ExpRules.exp_for_kill(int(rewards["exp"]), ExpRules.current_party_size())
+			rewards["exp"] = exp_amount
+			Session.grant_rewards(exp_amount, int(rewards["gold"]))
 		var drop_parent: Node = world_root if world_root != null else get_parent()
 		for i in items.size():
 			LootDrop.spawn(drop_parent, global_position, str(items[i]["item_id"]), int(items[i]["qty"]), i, items.size())
@@ -295,6 +318,8 @@ func _on_died() -> void:
 		rewards["items"] = []
 
 	killed.emit(self, rewards)
+	EventBus.emit_game_event("enemy_killed", {"enemy_id": enemy_id, "level": combatant.level, "by_player": by_player,
+			"enemy_type": str(_row.get("enemy_type", ""))})
 
 	if _body != null:
 		var fall := create_tween()

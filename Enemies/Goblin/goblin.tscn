@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://dyaw6xtamu6hl"]
+
+[ext_resource type="Script" uid="uid://cm74de6tjj6hu" path="res://Scripts/enemy.gd" id="1_u6mjv"]
+[ext_resource type="Texture2D" uid="uid://kwv7j6y1ku8b" path="res://EnemyPortrait/Green Goblin.png" id="3_65ewu"]
+[ext_resource type="PackedScene" uid="uid://cwuhy3s3d161m" path="res://Enemies/Goblin-Monster/Goblin.fbx" id="5_3adyl"]
+[ext_resource type="AnimationLibrary" uid="uid://cha3e7vm2c5x4" path="res://Animations/Goblin_Attack.fbx" id="6_r71cp"]
+[ext_resource type="AnimationLibrary" uid="uid://ce1sjjjmaiojq" path="res://Animations/goblin_Falling Back Death.fbx" id="7_e6p0k"]
+[ext_resource type="AnimationLibrary" uid="uid://jwdum86wjeor" path="res://Animations/goblin_Walking.fbx" id="8_xeo0c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3dxm6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gyc6d"]
+
+[sub_resource type="Gradient" id="Gradient_qtsh3"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sef48"]
+gradient = SubResource("Gradient_qtsh3")
+
+[sub_resource type="Gradient" id="Gradient_dg50b"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_65ewu"]
+gradient = SubResource("Gradient_dg50b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_4gyqm"]
+material = SubResource("StandardMaterial3D_4gyqm")
+inner_radius = 0.9
+rings = 32
+ring_segments = 16
+
+[node name="Goblin" type="CharacterBody3D" unique_id=1425995599 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+input_capture_on_drag = true
+script = ExtResource("1_u6mjv")
+enemy_id = "green_goblin"
+enemy_portrait = ExtResource("3_65ewu")
+anim_player = NodePath("Goblin/AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1748074038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98173785, 0)
+shape = SubResource("CapsuleShape3D_3dxm6")
+
+[node name="Goblin" parent="." unique_id=2102537409 instance=ExtResource("5_3adyl")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Goblin" index="0" unique_id=1709064995]
+bones/0/position = Vector3(0.008211133, 0.45755664, -0.010898232)
+bones/0/rotation = Quaternion(-0.16263203, -0.6504756, -0.6918121, 0.26800808)
+bones/1/rotation = Quaternion(-0.4777144, -0.52133375, -0.47771373, 0.52133447)
+bones/2/position = Vector3(0.104735106, -0.0020201493, 0.00013958216)
+bones/2/rotation = Quaternion(0.08608917, 0.022297498, 0.10540469, 0.990445)
+bones/3/position = Vector3(-0.10454061, 0.0063155266, 0.1013013)
+bones/3/rotation = Quaternion(0.53249377, 0.7403777, 0.34313998, -0.22482462)
+bones/4/rotation = Quaternion(0.13174003, -0.00052897236, -0.53778183, 0.83272743)
+bones/5/rotation = Quaternion(0.0077984305, -0.11771978, 0.048314124, 0.9918402)
+bones/6/rotation = Quaternion(0.040715102, -0.005405652, 0.7360177, 0.6757152)
+bones/7/rotation = Quaternion(-1.1250774e-09, -6.888882e-26, 1, -6.123032e-17)
+bones/8/position = Vector3(-0.10454061, 0.006316087, -0.10130124)
+bones/8/rotation = Quaternion(0.28787267, 0.8825279, -0.22186719, 0.29841074)
+bones/9/rotation = Quaternion(-0.013737781, -0.04007552, -0.5070467, 0.8608768)
+bones/10/rotation = Quaternion(-0.020375725, 0.30851826, 0.20966442, 0.9276002)
+bones/11/rotation = Quaternion(-0.009888106, -0.0023823313, 0.71550494, 0.6985337)
+bones/13/position = Vector3(0.18059038, -0.00013704388, -2.9025887e-10)
+bones/13/rotation = Quaternion(0.018348716, -0.0017028464, 0.059791345, 0.9980408)
+bones/14/position = Vector3(0.17254238, -9.928985e-05, -2.7421948e-10)
+bones/14/rotation = Quaternion(0.035396155, -0.006983645, 0.23352921, 0.9716802)
+bones/15/rotation = Quaternion(0.76111865, -0.10843529, 0.61125416, 0.18790585)
+bones/16/rotation = Quaternion(-0.043027043, 0.48583987, -0.16563697, 0.8571306)
+bones/17/rotation = Quaternion(-0.20416725, 0.17388052, -0.7012132, 0.66059166)
+bones/18/rotation = Quaternion(-0.70818186, 0.046375286, 0.028657332, 0.7039223)
+bones/19/rotation = Quaternion(0.45113233, 0.35738245, 0.19220266, 0.7948682)
+bones/20/rotation = Quaternion(0.108041644, -0.10945367, 0.12267843, 0.98045754)
+bones/21/rotation = Quaternion(0.43621302, 0.12390545, 0.26714492, 0.8502937)
+bones/23/rotation = Quaternion(0.015702315, 0.06723829, 0.6287059, 0.77457166)
+bones/24/rotation = Quaternion(0.02132971, 0.033243753, 0.55478376, 0.8310565)
+bones/25/rotation = Quaternion(0.012111356, -0.011131028, 0.5705144, 0.82112294)
+bones/27/rotation = Quaternion(-0.055753432, 0.014657844, 0.667286, 0.74256736)
+bones/28/rotation = Quaternion(0.027083086, 0.036182653, 0.61909926, 0.7840112)
+bones/29/rotation = Quaternion(0.008384065, -0.008386023, 0.55365026, 0.83266497)
+bones/31/rotation = Quaternion(-0.05794436, 0.00200478, 0.6915651, 0.71998346)
+bones/32/rotation = Quaternion(-0.0062427167, 0.011708597, 0.51724255, 0.855736)
+bones/33/rotation = Quaternion(-0.008360073, -0.0076455604, 0.5913292, 0.80635065)
+bones/35/rotation = Quaternion(-0.6962638, 0.2937167, 0.65442103, 0.0260855)
+bones/36/rotation = Quaternion(0.00860371, -0.539741, -0.042318378, 0.84072274)
+bones/37/rotation = Quaternion(0.025047231, -0.024621518, -0.60534376, 0.79518896)
+bones/38/rotation = Quaternion(0.67991185, -0.25077236, -0.10189366, 0.6815063)
+bones/39/rotation = Quaternion(-0.4654242, -0.17746264, 0.40277746, 0.7678917)
+bones/40/rotation = Quaternion(-0.15572612, 0.06502137, -0.07310708, 0.9829431)
+bones/41/rotation = Quaternion(0.13564445, 0.18490925, 0.018524928, 0.97317314)
+bones/42/rotation = Quaternion(0, 4.1359026e-25, 1, -6.123032e-17)
+bones/43/rotation = Quaternion(0.020089794, 0.027911255, 0.48912898, 0.8715333)
+bones/44/rotation = Quaternion(-0.021102093, -0.033405855, 0.548605, 0.83514744)
+bones/45/rotation = Quaternion(-0.015076657, 0.008936343, 0.49581486, 0.8682514)
+bones/46/rotation = Quaternion(3.7252907e-09, -1.3009413e-08, 1, 0)
+bones/47/rotation = Quaternion(0.015331574, -3.9290928e-05, 0.5404283, 0.8412504)
+bones/48/rotation = Quaternion(-0.029250514, -0.034620617, 0.6716176, 0.7395104)
+bones/49/rotation = Quaternion(-0.0044159093, 0.0120019745, 0.281537, 0.95946527)
+bones/51/rotation = Quaternion(0.026260743, 0.039316203, 0.61737275, 0.7852487)
+bones/52/rotation = Quaternion(9.765325e-05, -0.013748635, 0.5964807, 0.8025096)
+bones/53/rotation = Quaternion(0.005951694, 0.009602795, 0.33498323, 0.9421564)
+bones/55/rotation = Quaternion(0.07426349, -0.044160806, -0.13113599, 0.98759216)
+bones/57/position = Vector3(0.0976723, 0.05281427, -0.002433623)
+bones/57/rotation = Quaternion(0.4068562, 0.9134922, 3.792333e-07, -8.5147195e-07)
+bones/58/rotation = Quaternion(-1.7381915e-09, 5.35559e-08, 0.032438517, 0.99947375)
+bones/60/rotation = Quaternion(0.090646125, 0.701273, 0.70096624, 0.09298226)
+bones/61/rotation = Quaternion(0.08657805, 0.043308076, -0.0028334344, 0.9952993)
+bones/62/rotation = Quaternion(0.00012754973, 0.043619197, -0.0029213554, 0.999044)
+bones/64/rotation = Quaternion(0.03345783, 0.70666254, -0.7063172, -0.02499613)
+bones/65/rotation = Quaternion(0.00095868326, 0.08715047, -0.010971269, 0.99613434)
+bones/66/rotation = Quaternion(0.00023238803, 0.08715543, -0.0026562074, 0.9961912)
+bones/67/rotation = Quaternion(3.330669e-15, -2.9116758e-22, -2.8434334e-25, 1)
+
+[node name="Dummy001" parent="Goblin/Skeleton3D" index="0" unique_id=1079270843]
+transform = Transform3D(-0.5091286, 0.84479076, 0.16467091, -0.28641143, -0.34671313, 0.89317334, 0.8116381, 0.40757644, 0.41847923, -0.4081037, 0.5787952, -0.10492902)
+bone_idx = 38
+
+[node name="AnimationPlayer" parent="Goblin" index="1" unique_id=1557110518]
+libraries/Goblin_Attack = ExtResource("6_r71cp")
+"libraries/goblin_Falling Back Death" = ExtResource("7_e6p0k")
+libraries/goblin_Walking = ExtResource("8_xeo0c")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1353481687]
+avoidance_enabled = true
+radius = 0.8
+max_neighbors = 4
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=469712547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.166701, 0)
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1560977073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95029664, 0)
+top_level = true
+shape = SubResource("CapsuleShape3D_gyc6d")
+
+[node name="HealthBarSprite" type="Sprite3D" parent="." unique_id=1653639089]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -1.6018747e-06, 2.066353, 0)
+billboard = 2
+
+[node name="SubViewport" type="SubViewport" parent="HealthBarSprite" unique_id=417960100]
+transparent_bg = true
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HealthBarSprite/SubViewport" unique_id=1291620561]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="EnemyLevelLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1954450715]
+visible = false
+layout_mode = 2
+text = "Level : 1"
+
+[node name="EnemyNameLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1894198895]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Gonlin"
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=104155679]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_sef48")
+texture_progress = SubResource("GradientTexture2D_65ewu")
+
+[node name="EnemyHealthLabel" type="Label" parent="HealthBarSprite/SubViewport/VBoxContainer" unique_id=1891508111]
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SelectionRing" type="MeshInstance3D" parent="." unique_id=937621799]
+transform = Transform3D(0.5999999, 0, 0, 0, 0.5999999, 0, 0, 0, 0.5999999, 0.06559481, 0, 0.09282731)
+mesh = SubResource("TorusMesh_4gyqm")
+
+[node name="HideHealthBarTimer" type="Timer" parent="." unique_id=2123454175]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
+
+[editable path="Goblin"]

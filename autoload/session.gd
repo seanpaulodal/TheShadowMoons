@@ -314,6 +314,256 @@ func _on_autosave() -> void:
 		flush()
 
 
+# ---------- crafting ----------
+
+var _craft_busy: bool = false
+
+
+## Crafts a recipe (1 to 10 at a time): materials and gold are used up, the item is added and
+## crafting XP is gained, all saved as one change. A second request during one is refused,
+## and a craft that cannot be completed (missing materials, no room) changes nothing.
+func craft(recipe_id: String, quantity: int = 1) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	if _craft_busy:
+		return _fail("DUPLICATE", "Something is already being crafted.")
+	_craft_busy = true
+	var result := CraftingBook.craft(character, recipe_id, quantity)
+	if result["ok"]:
+		_commit(result["fields"])
+		EventBus.emit_game_event("item_crafted", {"recipe_id": recipe_id, "item_id": result["output_id"], "quantity": result["output_qty"]})
+		if result["leveled_up"]:
+			EventBus.emit_game_event("crafting_level_up", {"level": result["level_after"]})
+	_craft_busy = false
+	return result
+
+
+## Uses a recipe item ("Recipe: ...") from the bag to learn its recipe.
+func use_recipe_item(item_id: String) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	var result := CraftingBook.learn(character, item_id)
+	if result["ok"]:
+		_commit(result["fields"])
+		EventBus.emit_game_event("recipe_learned", {"recipe_id": result["recipe_id"]})
+	return result
+
+
+# ---------- enhancement ----------
+
+var _enhance_busy: bool = false
+## Tests set this (0 to 100) to decide the roll; otherwise it is random.
+var enhance_roll_override: float = -1.0
+
+
+## One enhancement attempt on a worn or carried piece (by its uid). The stones, gold, any
+## charm or scroll and the new level are changed together and saved as one change, and a second
+## request while one is running is refused.
+func enhance_item(uid: String, use_protection: bool = false, use_blessing: bool = false) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	if _enhance_busy:
+		return _fail("DUPLICATE", "An enhancement is already in progress.")
+	_enhance_busy = true
+	var roll := enhance_roll_override if enhance_roll_override >= 0.0 else randf() * 100.0
+	var result := Enhancement.attempt(character, uid, use_protection, use_blessing, roll)
+	if result["ok"]:
+		_commit(result["fields"])
+		EventBus.emit_game_event("item_enhanced", {"item_id": result["item_id"], "success": result["success"],
+				"from": result["level_before"], "to": result["level_after"]})
+	_enhance_busy = false
+	return result
+
+
+# ---------- party (this session only, never saved) ----------
+
+## The party the local player is in: see PartyBook. Empty when playing alone.
+var party: Dictionary = {}
+
+
+func local_member_id() -> String:
+	return "local"
+
+
+func party_size() -> int:
+	return maxi(1, PartyBook.size(party))
+
+
+func _local_member() -> Dictionary:
+	return {"id": local_member_id(), "name": str(character.get("name", "")), "class_id": str(character.get("class_id", "")), "level": int(character.get("level", 1))}
+
+
+## Starts a party with the local player as the leader.
+func create_party() -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	if not party.is_empty():
+		return _fail("ALREADY_IN", "You are already in a party.")
+	party = PartyBook.create(_local_member(), "party_%d" % int(Time.get_unix_time_from_system()))
+	return {"ok": true}
+
+
+## Someone accepted the leader's invitation (the online backend will call this).
+func party_add_member(member: Dictionary) -> Dictionary:
+	if party.is_empty():
+		return _fail("NO_PARTY", "You are not in a party.")
+	var result := PartyBook.add_member(party, member)
+	if result["ok"]:
+		party = result["party"]
+	return result
+
+
+func party_remove_member(member_id: String) -> Dictionary:
+	if party.is_empty():
+		return _fail("NO_PARTY", "You are not in a party.")
+	var result := PartyBook.remove_member(party, member_id, local_member_id())
+	if result["ok"]:
+		party = result["party"]
+	return result
+
+
+func leave_party() -> Dictionary:
+	return party_remove_member(local_member_id())
+
+
+## The local player, as the leader, chooses how rewards are shared.
+func party_set_rule(key: String, value: String) -> Dictionary:
+	if party.is_empty():
+		return _fail("NO_PARTY", "You are not in a party.")
+	var result := PartyBook.set_rule(party, local_member_id(), key, value)
+	if result["ok"]:
+		party = result["party"]
+	return result
+
+
+## Shares a kill's rewards with the party by its rules and gives the local player THEIR share
+## (EXP and gold now). Returns what to do with the items: "mine" and "ground" are for this
+## player's world; "owed" is what other members were assigned (the online backend sends it to them).
+func grant_party_kill(rewards: Dictionary, participants: Dictionary = {}) -> Dictionary:
+	var people := participants
+	if people.is_empty():
+		for member_id in PartyBook.member_ids(party):
+			people[member_id] = {"damage": 1.0, "nearby": true, "alive": true}
+	var shared := PartyBook.distribute(party, rewards, people)
+	party = shared["party"]
+	var mine_id := local_member_id()
+	var my_exp := int(shared["exp"].get(mine_id, 0))
+	var my_gold := int(shared["gold"].get(mine_id, 0))
+	if my_exp > 0 or my_gold > 0:
+		grant_rewards(my_exp, my_gold)
+	var owed := {}
+	for member_id in shared["items"]:
+		if member_id != mine_id and not (shared["items"][member_id] as Array).is_empty():
+			owed[member_id] = shared["items"][member_id]
+	return {"exp": my_exp, "gold": my_gold, "mine": shared["items"].get(mine_id, []), "ground": shared["ground"], "owed": owed,
+			"eligible": shared["eligible"], "shared": shared}
+
+
+# ---------- Rebirth ----------
+
+var _rebirth_busy: bool = false
+
+
+## Performs the Rebirth: level back to 1, rank + 1, exactly 5 Rebirth Points, materials
+## used up, rewards given. Everything is applied and saved as ONE change, and a second
+## request while one is running (or right after it) is refused.
+func perform_rebirth() -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	if _rebirth_busy:
+		return _fail("DUPLICATE", "A Rebirth is already in progress.")
+	_rebirth_busy = true
+	var result := RebirthBook.perform(character, int(Time.get_unix_time_from_system()))
+	if result["ok"]:
+		_commit(result["fields"])
+		EventBus.emit_game_event("rebirth_completed", {"rank": result["rank"], "title": result["title"],
+				"points": result["points"], "class_id": str(character.get("class_id", ""))})
+		if save_enabled:
+			flush()                        # save at once (not awaited): the next autosave also retries it
+	_rebirth_busy = false
+	return result
+
+
+## Spends Rebirth Points on an attribute.
+func allocate_rebirth_points(attribute: String, amount: int = 1) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	var result := RebirthBook.allocate(character, attribute, amount)
+	if not result["ok"]:
+		return result
+	_commit(result["fields"])
+	return {"ok": true}
+
+
+## Gives all spent Rebirth Points back (the rank and total points do not change).
+func reset_rebirth_allocation() -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	var result := RebirthBook.reset_allocation(character)
+	if not result["ok"]:
+		return result
+	_commit(result["fields"])
+	return {"ok": true, "price": result["price"]}
+
+
+## Records a finished Rebirth Trial and gives its Relic.
+func complete_rebirth_trial(rank: int) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	var result := RebirthBook.complete_trial(character, rank)
+	if not result["ok"]:
+		return result
+	_commit(result["fields"])
+	EventBus.emit_game_event("rebirth_trial_completed", {"rank": rank, "relic": result["relic"]})
+	return {"ok": true, "relic": result["relic"]}
+
+
+func buy_rebirth_sigils(quantity: int = 1) -> Dictionary:
+	return buy_item("rebirth_sigil", quantity)
+
+
+# ---------- unlocks (titles, cosmetics, auras, access) ----------
+
+## Records an unlockable on the character (a title, cosmetic, aura or access flag).
+func unlock(kind: String, unlock_id: String) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	var result := Unlocks.unlock(character, kind, unlock_id)
+	if not result["ok"]:
+		return result
+	if result["new"]:
+		_commit({"unlocks": result["unlocks"]})
+	return {"ok": true, "new": result["new"]}
+
+
+## Uses a Title or Cosmetic item from the bag: the item is used up and its unlockable recorded.
+func use_unlock_item(item_id: String) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	var target := Unlocks.for_item(item_id)
+	if target.is_empty():
+		return _fail("NOT_USABLE", "That does not unlock anything.")
+	if Unlocks.is_unlocked(character, str(target["kind"]), str(target["id"])):
+		return _fail("ALREADY_UNLOCKED", "You already have that.")
+	var removed := Inventory.remove(character["inventory"], item_id, 1)
+	if not removed["ok"]:
+		return removed
+	var result := Unlocks.unlock(character, str(target["kind"]), str(target["id"]))
+	_commit({"inventory": removed["inventory"], "unlocks": result["unlocks"]})
+	return {"ok": true, "kind": target["kind"], "id": target["id"], "name": Unlocks.display_name(str(target["kind"]), str(target["id"]))}
+
+
+## Chooses the title shown beside the character's name ("" for none).
+func set_active_title(title_id: String) -> Dictionary:
+	if not has_character():
+		return _fail("NO_CHARACTER", "No character is loaded.")
+	if title_id != "" and not Unlocks.is_unlocked(character, "titles", title_id):
+		return _fail("LOCKED", "You have not unlocked that title.")
+	var record: Dictionary = Unlocks.normalize(character.get("unlocks"))
+	record["active_title"] = title_id
+	return _commit({"unlocks": record})
+
+
 # ---------- skills ----------
 
 func skill_points() -> int:
@@ -607,6 +857,29 @@ func _fill_missing_fields() -> void:
 	character["settings"] = settings
 	if not (character.get("elixir") is Dictionary):
 		character["elixir"] = {}
+	# Crafting: XP, learned recipes and how many of each were made (the level is worked out from the XP).
+	character["crafting"] = CraftingBook.normalize_record(character.get("crafting"))
+	# Enhancement: a saved level is a whole number from 0 to 30, and only worn-able gear has one.
+	var cleaned_bag: Array = []
+	for entry in character.get("inventory", []):
+		cleaned_bag.append(Enhancement.normalize_entry(entry) if entry is Dictionary else entry)
+	character["inventory"] = cleaned_bag
+	var worn: Dictionary = character.get("equipment", {})
+	for slot in worn.keys():
+		if worn[slot] is Dictionary:
+			worn[slot] = Enhancement.normalize_entry(worn[slot])
+	# Rebirth: rank, points spent per attribute, the trial record, claimed rewards and history.
+	character["rebirth"] = clampi(int(character.get("rebirth", 0)), 0, RebirthBook.max_rank())
+	character["rebirth_attributes"] = RebirthBook.normalize_attributes(character.get("rebirth_attributes"))
+	var claimed_ranks: Array = []
+	for entry in (character.get("rebirth_claimed", []) if character.get("rebirth_claimed") is Array else []):
+		if not claimed_ranks.has(int(entry)):
+			claimed_ranks.append(int(entry))                 # whole numbers, whatever the save format gave
+	character["rebirth_claimed"] = claimed_ranks
+	character["rebirth_history"] = (character["rebirth_history"] as Array) if character.get("rebirth_history") is Array else []
+	character["rebirth_trial"] = RebirthBook.trial_record(character)
+	# Unlocked titles, cosmetics, auras and access flags.
+	character["unlocks"] = Unlocks.normalize(character.get("unlocks"))
 	# Skills: points are worked out from the level, so only ranks and slots are kept.
 	character["skills"] = SkillBook.normalize(character.get("skills"), str(character.get("class_id", "")))
 	# Waypoints: the starting town is always open.

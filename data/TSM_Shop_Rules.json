@@ -57,6 +57,51 @@
         12,
         14
       ]
+    },
+    {
+      "id": "rebirth_keeper",
+      "name": "Rebirth Keeper",
+      "categories": [],
+      "position": [
+        -18,
+        22
+      ],
+      "service": "rebirth",
+      "items": [
+        "rebirth_sigil"
+      ]
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "categories": [
+        "enhancement"
+      ],
+      "position": [
+        18,
+        22
+      ],
+      "service": "enhance"
+    },
+    {
+      "id": "artisan",
+      "name": "Artisan",
+      "categories": [],
+      "items": [
+        "gather_moonpetal",
+        "gather_ashroot",
+        "gather_ironvein_ore",
+        "gather_wisp_dust",
+        "gather_shadowglass",
+        "gather_drowned_pearl",
+        "recipe_scroll_eclipse_stone",
+        "recipe_scroll_protection_charm"
+      ],
+      "position": [
+        0,
+        34
+      ],
+      "service": "craft"
     }
   ]
 }
