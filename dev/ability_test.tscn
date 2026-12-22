@@ -2,5 +2,9 @@
 
 [ext_resource type="Script" path="res://dev/ability_test.gd" id="1_script"]
 
+<<<<<<< HEAD
 [node name="AbilityTest" type="Node"]
+=======
+[node name="AbilityTest" type="Node" unique_id=1336477501]
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 script = ExtResource("1_script")

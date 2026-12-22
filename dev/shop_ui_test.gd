@@ -103,12 +103,23 @@ func _rows(window: ShopWindow) -> Array:
 
 func _test_shopkeepers_and_talk_button() -> void:
 	print("[shop] --- shopkeepers and the Talk button ---")
+<<<<<<< HEAD
 	_eq("eight shopkeepers stand in the world (five stores, the Rebirth Keeper, the Blacksmith and the Artisan)", _world.shop_npcs.size(), 8)
+=======
+	_eq("seven shopkeepers stand in the world (five stores, the Rebirth Keeper and the Blacksmith)", _world.shop_npcs.size(), 7)
+	_eq("six shopkeepers stand in the world (five stores and the Rebirth Keeper)", _world.shop_npcs.size(), 6)
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 	var names: Array = []
 	for npc in _world.shop_npcs:
 		names.append(npc.display_name)
 	names.sort()
+<<<<<<< HEAD
 	_eq("they are the five shops, the Rebirth Keeper, the Blacksmith and the Artisan", names, ["Armorer", "Artisan", "Blacksmith", "General Store", "Jeweler", "Mount Vendor", "Rebirth Keeper", "Weaponsmith"])
+=======
+	_eq("they are the five shops, the Rebirth Keeper and the Blacksmith", names, ["Armorer", "Blacksmith", "General Store", "Jeweler", "Mount Vendor", "Rebirth Keeper", "Weaponsmith"])
+	_eq("they are the five shops and the Rebirth Keeper", names, ["Armorer", "General Store", "Jeweler", "Mount Vendor", "Rebirth Keeper", "Weaponsmith"])
+
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 
 	var clear_of_obstacles := true
 	for child in _world.get_children():

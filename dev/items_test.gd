@@ -55,7 +55,11 @@ func _bag_with(items: Array) -> Dictionary:
 
 func _test_item_db() -> void:
 	print("[items] --- ItemDB ---")
+<<<<<<< HEAD
 	_eq("655 items loaded (72 original, 79 gear, 450 weapons, 52 new, 2 recipe items)", DataRegistry.get_ids("items").size(), 655)
+=======
+	_eq("653 items loaded (72 original, 79 gear, 450 weapons, 52 new)", DataRegistry.get_ids("items").size(), 653)
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 	_eq("item_rules loaded", DataRegistry.get_config("item_rules").is_empty(), false)
 	_eq("name", ItemDB.display_name("flame_blade"), "Flame Blade")
 	_eq("category is lower case", ItemDB.category("flame_blade"), "weapon")

@@ -75,7 +75,11 @@ func _modifier(item_id: String, stat: String) -> float:
 func _test_data_and_formats() -> void:
 	print("[gear] --- the data ---")
 	var ids := DataRegistry.get_ids("items")
+<<<<<<< HEAD
 	_eq("655 items (601 original, gear and weapons + 54 new)", ids.size(), 655)
+=======
+	_eq("653 items (601 original, gear and weapons + 52 new)", ids.size(), 653)
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 	var counts := {}
 	for item_id in ids:
 		counts[ItemDB.category(item_id)] = int(counts.get(ItemDB.category(item_id), 0)) + 1

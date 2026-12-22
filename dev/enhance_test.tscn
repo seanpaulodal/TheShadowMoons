@@ -1,6 +1,14 @@
+<<<<<<< HEAD
 [gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://dev/enhance_test.gd" id="1_script"]
 
 [node name="EnhanceTest" type="Node"]
+=======
+[gd_scene format=3 uid="uid://dh40fyy0wxofg"]
+
+[ext_resource type="Script" uid="uid://c3t0hb2imtwg1" path="res://dev/enhance_test.gd" id="1_script"]
+
+[node name="EnhanceTest" type="Node" unique_id=100582896]
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 script = ExtResource("1_script")

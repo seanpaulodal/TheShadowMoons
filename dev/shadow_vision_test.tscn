@@ -2,5 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bwe5p1apen2ol" path="res://dev/shadow_vision_test.gd" id="1_script"]
 
+<<<<<<< HEAD
 [node name="ShadowVisionTest" type="Node" unique_id=1515695070]
+=======
+[node name="ShadowVisionTest" type="Node" unique_id=258253768]
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 script = ExtResource("1_script")

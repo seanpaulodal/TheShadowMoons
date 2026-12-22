@@ -1,316 +1,318 @@
 {
-  "_note": "EQUIPMENT ENHANCEMENT +30. All numbers are PROPOSED defaults for you to tune (you had not defined any). Each level lists the stone it needs (basic +1-10, greater +11-20, eclipse +21-30), how many, the gold, the success chance and what a failure does (on_fail 'none' = the level stays; 'downgrade' = it drops one level). A failure always uses up the stones and gold. A Protection Charm stops a downgrade (and is used up only when it saves the item). A Blessing Scroll adds success points (not used when success is already 100%). Each level adds a percentage to everything the piece gives (stat_bonus_percent_total is the running total at each level). The item keeps its id, rarity and properties; only its enhancement level is saved on the item.",
+  "_note": "EQUIPMENT ENHANCEMENT +30. Each level lists the stone it needs (basic +1-10, greater +11-20, eclipse +21-30), how many, the gold, the success chance and what a failure does (on_fail 'none' = the level stays; 'downgrade' = it drops one level). A failure always uses up the stones and gold. A Protection Charm stops a downgrade (and is used up only when it saves the item). A Blessing Scroll adds success points (not used when success is already 100%). Each level adds a percentage to everything the piece gives (stat_bonus_percent_total is the running total at each level). The item keeps its id, rarity and properties; only its enhancement level is saved on the item.",
   "implemented": true,
   "max_level": 30,
   "levels": [
-    {
-      "level": 1,
-      "stone": "enh_stone_basic",
-      "stones_needed": 1,
-      "gold": 1100,
-      "success_percent": 100,
-      "on_fail": "none"
-    },
-    {
-      "level": 2,
-      "stone": "enh_stone_basic",
-      "stones_needed": 1,
-      "gold": 2400,
-      "success_percent": 100,
-      "on_fail": "none"
-    },
-    {
-      "level": 3,
-      "stone": "enh_stone_basic",
-      "stones_needed": 1,
-      "gold": 3900,
-      "success_percent": 100,
-      "on_fail": "none"
-    },
-    {
-      "level": 4,
-      "stone": "enh_stone_basic",
-      "stones_needed": 1,
-      "gold": 5600,
-      "success_percent": 91,
-      "on_fail": "none"
-    },
-    {
-      "level": 5,
-      "stone": "enh_stone_basic",
-      "stones_needed": 1,
-      "gold": 7500,
-      "success_percent": 88,
-      "on_fail": "none"
-    },
-    {
-      "level": 6,
-      "stone": "enh_stone_basic",
-      "stones_needed": 2,
-      "gold": 9600,
-      "success_percent": 85,
-      "on_fail": "none"
-    },
-    {
-      "level": 7,
-      "stone": "enh_stone_basic",
-      "stones_needed": 2,
-      "gold": 11900,
-      "success_percent": 82,
-      "on_fail": "none"
-    },
-    {
-      "level": 8,
-      "stone": "enh_stone_basic",
-      "stones_needed": 2,
-      "gold": 14400,
-      "success_percent": 79,
-      "on_fail": "none"
-    },
-    {
-      "level": 9,
-      "stone": "enh_stone_basic",
-      "stones_needed": 2,
-      "gold": 17100,
-      "success_percent": 76,
-      "on_fail": "none"
-    },
-    {
-      "level": 10,
-      "stone": "enh_stone_basic",
-      "stones_needed": 2,
-      "gold": 20000,
-      "success_percent": 73,
-      "on_fail": "none"
-    },
-    {
-      "level": 11,
-      "stone": "enh_stone_greater",
-      "stones_needed": 3,
-      "gold": 23100,
-      "success_percent": 70,
-      "on_fail": "none"
-    },
-    {
-      "level": 12,
-      "stone": "enh_stone_greater",
-      "stones_needed": 3,
-      "gold": 26400,
-      "success_percent": 67,
-      "on_fail": "none"
-    },
-    {
-      "level": 13,
-      "stone": "enh_stone_greater",
-      "stones_needed": 3,
-      "gold": 29899,
-      "success_percent": 64,
-      "on_fail": "none"
-    },
-    {
-      "level": 14,
-      "stone": "enh_stone_greater",
-      "stones_needed": 3,
-      "gold": 33600,
-      "success_percent": 61,
-      "on_fail": "none"
-    },
-    {
-      "level": 15,
-      "stone": "enh_stone_greater",
-      "stones_needed": 3,
-      "gold": 37500,
-      "success_percent": 58,
-      "on_fail": "none"
-    },
-    {
-      "level": 16,
-      "stone": "enh_stone_greater",
-      "stones_needed": 4,
-      "gold": 41600,
-      "success_percent": 55,
-      "on_fail": "none"
-    },
-    {
-      "level": 17,
-      "stone": "enh_stone_greater",
-      "stones_needed": 4,
-      "gold": 45900,
-      "success_percent": 52,
-      "on_fail": "none"
-    },
-    {
-      "level": 18,
-      "stone": "enh_stone_greater",
-      "stones_needed": 4,
-      "gold": 50400,
-      "success_percent": 49,
-      "on_fail": "none"
-    },
-    {
-      "level": 19,
-      "stone": "enh_stone_greater",
-      "stones_needed": 4,
-      "gold": 55100,
-      "success_percent": 46,
-      "on_fail": "none"
-    },
-    {
-      "level": 20,
-      "stone": "enh_stone_greater",
-      "stones_needed": 4,
-      "gold": 60000,
-      "success_percent": 43,
-      "on_fail": "none"
-    },
-    {
-      "level": 21,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 5,
-      "gold": 65100,
-      "success_percent": 40,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 22,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 5,
-      "gold": 70400,
-      "success_percent": 37,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 23,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 5,
-      "gold": 75900,
-      "success_percent": 34,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 24,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 5,
-      "gold": 81600,
-      "success_percent": 31,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 25,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 5,
-      "gold": 87500,
-      "success_percent": 28,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 26,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 6,
-      "gold": 93600,
-      "success_percent": 25,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 27,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 6,
-      "gold": 99900,
-      "success_percent": 22,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 28,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 6,
-      "gold": 106400,
-      "success_percent": 19,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 29,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 6,
-      "gold": 113100,
-      "success_percent": 16,
-      "on_fail": "downgrade"
-    },
-    {
-      "level": 30,
-      "stone": "enh_stone_eclipse",
-      "stones_needed": 6,
-      "gold": 120000,
-      "success_percent": 13,
-      "on_fail": "downgrade"
-    }
+	{
+	  "level": 1,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 1,
+	  "gold": 1100,
+	  "success_percent": 100,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 2,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 1,
+	  "gold": 2400,
+	  "success_percent": 100,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 3,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 1,
+	  "gold": 3900,
+	  "success_percent": 100,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 4,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 1,
+	  "gold": 5600,
+	  "success_percent": 91,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 5,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 1,
+	  "gold": 7500,
+	  "success_percent": 88,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 6,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 2,
+	  "gold": 9600,
+	  "success_percent": 85,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 7,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 2,
+	  "gold": 11900,
+	  "success_percent": 82,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 8,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 2,
+	  "gold": 14400,
+	  "success_percent": 79,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 9,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 2,
+	  "gold": 17100,
+	  "success_percent": 76,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 10,
+	  "stone": "enh_stone_basic",
+	  "stones_needed": 2,
+	  "gold": 20000,
+	  "success_percent": 73,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 11,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 3,
+	  "gold": 23100,
+	  "success_percent": 70,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 12,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 3,
+	  "gold": 26400,
+	  "success_percent": 67,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 13,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 3,
+	  "gold": 29899,
+	  "success_percent": 64,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 14,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 3,
+	  "gold": 33600,
+	  "success_percent": 61,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 15,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 3,
+	  "gold": 37500,
+	  "success_percent": 58,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 16,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 4,
+	  "gold": 41600,
+	  "success_percent": 55,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 17,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 4,
+	  "gold": 45900,
+	  "success_percent": 52,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 18,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 4,
+	  "gold": 50400,
+	  "success_percent": 49,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 19,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 4,
+	  "gold": 55100,
+	  "success_percent": 46,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 20,
+	  "stone": "enh_stone_greater",
+	  "stones_needed": 4,
+	  "gold": 60000,
+	  "success_percent": 43,
+	  "on_fail": "none"
+	},
+	{
+	  "level": 21,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 5,
+	  "gold": 65100,
+	  "success_percent": 40,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 22,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 5,
+	  "gold": 70400,
+	  "success_percent": 37,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 23,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 5,
+	  "gold": 75900,
+	  "success_percent": 34,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 24,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 5,
+	  "gold": 81600,
+	  "success_percent": 31,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 25,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 5,
+	  "gold": 87500,
+	  "success_percent": 28,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 26,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 6,
+	  "gold": 93600,
+	  "success_percent": 25,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 27,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 6,
+	  "gold": 99900,
+	  "success_percent": 22,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 28,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 6,
+	  "gold": 106400,
+	  "success_percent": 19,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 29,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 6,
+	  "gold": 113100,
+	  "success_percent": 16,
+	  "on_fail": "downgrade"
+	},
+	{
+	  "level": 30,
+	  "stone": "enh_stone_eclipse",
+	  "stones_needed": 6,
+	  "gold": 120000,
+	  "success_percent": 13,
+	  "on_fail": "downgrade"
+	}
   ],
   "enhanceable_categories": [
-    "weapon",
-    "armor",
+	"weapon",
+	"armor",
     "accessory"
   ],
   "stat_bonus_percent_total": [
-    0,
-    4,
-    8,
-    12,
-    16,
-    20,
-    24,
-    28,
-    32,
-    36,
-    40,
-    46,
-    52,
-    58,
-    64,
-    70,
-    76,
-    82,
-    88,
-    94,
-    100,
-    108,
-    116,
-    124,
-    132,
-    140,
-    148,
-    156,
-    164,
-    172,
-    180
+	0,
+	4,
+	8,
+	12,
+	16,
+	20,
+	24,
+	28,
+	32,
+	36,
+	40,
+	46,
+	52,
+	58,
+	64,
+	70,
+	76,
+	82,
+	88,
+	94,
+	100,
+	108,
+	116,
+	124,
+	132,
+	140,
+	148,
+	156,
+	164,
+	172,
+	180
   ],
   "tiers": [
-    {
-      "min": 1,
-      "name": "Tempered",
-      "color": "e8e8e8"
-    },
-    {
-      "min": 10,
-      "name": "Glowing",
-      "color": "5aa9ff"
-    },
-    {
-      "min": 20,
-      "name": "Radiant",
-      "color": "b36bff"
-    },
-    {
-      "min": 30,
-      "name": "Perfected",
-      "color": "ffd23f"
-    }
+	{
+	  "min": 1,
+	  "name": "Tempered",
+	  "color": "e8e8e8"
+	},
+	{
+	  "min": 10,
+	  "name": "Glowing",
+	  "color": "5aa9ff"
+	},
+	{
+	  "min": 20,
+	  "name": "Radiant",
+	  "color": "b36bff"
+	},
+	{
+	  "min": 30,
+	  "name": "Perfected",
+	  "color": "ffd23f"
+	}
   ],
   "blessing": {
-    "item": "enh_blessing_scroll",
-    "bonus_points": 10,
-    "max_success_percent": 95
+	"item": "enh_blessing_scroll",
+	"bonus_points": 10,
+	"max_success_percent": 95
   },
   "protection": {
-    "item": "enh_protection_charm",
-    "prevents": "downgrade"
-  }
+	"item": "enh_protection_charm",
+	"prevents": "downgrade"
+  },
+  "protection_item": "enh_protection_charm",
+  "blessing_item": "enh_blessing_scroll"
 }

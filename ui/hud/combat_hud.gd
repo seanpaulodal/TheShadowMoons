@@ -124,7 +124,8 @@ func show_message(text: String) -> void:
 
 func is_window_open() -> bool:
 	return inventory_window.visible or character_window.visible or shop_window.visible \
-			or map_window.visible or skill_window.visible or rebirth_window.visible or enhance_window.visible or crafting_window.visible or minimap.expanded
+			or map_window.visible or skill_window.visible or rebirth_window.visible \
+			or enhance_window.visible or crafting_window.visible or minimap.expanded
 
 
 func open_inventory() -> void:
@@ -812,7 +813,7 @@ func _on_trial_finished(success: bool) -> void:
 		show_message("The trial ended. You can try again.")
 
 
-## Banners for Rebirth events (the EventBus carries them; nothing else listens twice).
+## Banners for Rebirth and crafting/vision events (the EventBus carries them; nothing else listens twice).
 func _on_game_event(kind: String, data: Dictionary) -> void:
 	if kind == "rebirth_completed":
 		show_banner("REBIRTH %d: %s" % [int(data.get("rank", 0)), str(data.get("title", ""))])

@@ -132,6 +132,7 @@ service cloud.firestore {
             && t['completed'] is bool;
         }
 
+<<<<<<< HEAD
         // Crafting: XP, recipes learned from recipe items, and how many of each recipe were made.
         function validCrafting(c) {
           return c.keys().hasOnly(['xp', 'recipes', 'counts'])
@@ -140,6 +141,8 @@ service cloud.firestore {
             && (!('counts' in c) || (c['counts'] is map && c['counts'].size() <= 100));
         }
 
+=======
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
         // Titles, cosmetics, auras and access flags the character owns.
         function validUnlocks(u) {
           return u.keys().hasOnly(['titles', 'cosmetics', 'auras', 'access', 'active_title'])
@@ -181,7 +184,11 @@ service cloud.firestore {
               'level', 'exp', 'rebirth', 'stat_points', 'gold', 'current_map',
               'inventory', 'equipment', 'appearance', 'attributes', 'settings',
               'vitals', 'elixir', 'waypoints', 'skills', 'rebirth_attributes',
+<<<<<<< HEAD
               'rebirth_trial', 'rebirth_claimed', 'rebirth_history', 'unlocks', 'crafting', 'updated_at'])
+=======
+              'rebirth_trial', 'rebirth_claimed', 'rebirth_history', 'unlocks', 'updated_at'])
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
             && after.level is int && after.level >= 1 && after.level <= 300
             && after.rebirth is int && after.rebirth >= before.rebirth && after.rebirth <= 10
             // A Rebirth is the only way the rank goes up: one step at a time, and only
@@ -210,8 +217,12 @@ service cloud.firestore {
             && (!('rebirth_trial' in after) || validRebirthTrial(after['rebirth_trial']))
             && (!('rebirth_claimed' in after) || (after['rebirth_claimed'] is list && after['rebirth_claimed'].size() <= 10))
             && (!('rebirth_history' in after) || (after['rebirth_history'] is list && after['rebirth_history'].size() <= 10))
+<<<<<<< HEAD
             && (!('unlocks' in after) || validUnlocks(after['unlocks']))
             && (!('crafting' in after) || validCrafting(after['crafting']));
+=======
+            && (!('unlocks' in after) || validUnlocks(after['unlocks']));
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
         }
 
         allow read: if isOwner(uid);

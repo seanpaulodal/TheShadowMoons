@@ -3,105 +3,105 @@
   "max_sell_ratio": 0.5,
   "interaction_radius": 3.5,
   "shops": [
-    {
-      "id": "general_store",
-      "name": "General Store",
-      "categories": [
+	{
+	  "id": "general_store",
+	  "name": "General Store",
+	  "categories": [
         "consumable"
-      ],
-      "position": [
-        -12,
-        14
-      ]
-    },
-    {
-      "id": "weaponsmith",
-      "name": "Weaponsmith",
-      "categories": [
+	  ],
+	  "position": [
+		-12,
+		14
+	  ]
+	},
+	{
+	  "id": "weaponsmith",
+	  "name": "Weaponsmith",
+	  "categories": [
         "weapon"
-      ],
-      "position": [
-        -6,
-        14
-      ]
-    },
-    {
-      "id": "armorer",
-      "name": "Armorer",
-      "categories": [
+	  ],
+	  "position": [
+		-6,
+		14
+	  ]
+	},
+	{
+	  "id": "armorer",
+	  "name": "Armorer",
+	  "categories": [
         "armor"
-      ],
-      "position": [
-        0,
-        14
-      ]
-    },
-    {
-      "id": "jeweler",
-      "name": "Jeweler",
-      "categories": [
+	  ],
+	  "position": [
+		0,
+		14
+	  ]
+	},
+	{
+	  "id": "jeweler",
+	  "name": "Jeweler",
+	  "categories": [
         "accessory"
-      ],
-      "position": [
-        6,
-        14
-      ]
-    },
-    {
-      "id": "mount_vendor",
-      "name": "Mount Vendor",
-      "categories": [
+	  ],
+	  "position": [
+		6,
+		14
+	  ]
+	},
+	{
+	  "id": "mount_vendor",
+	  "name": "Mount Vendor",
+	  "categories": [
         "mount"
-      ],
-      "position": [
-        12,
-        14
-      ]
-    },
-    {
-      "id": "rebirth_keeper",
-      "name": "Rebirth Keeper",
-      "categories": [],
-      "position": [
-        -18,
-        22
-      ],
-      "service": "rebirth",
-      "items": [
+	  ],
+	  "position": [
+		12,
+		14
+	  ]
+	},
+	{
+	  "id": "rebirth_keeper",
+	  "name": "Rebirth Keeper",
+	  "categories": [],
+	  "position": [
+		-18,
+		22
+	  ],
+	  "service": "rebirth",
+	  "items": [
         "rebirth_sigil"
-      ]
-    },
-    {
-      "id": "blacksmith",
-      "name": "Blacksmith",
-      "categories": [
+	  ]
+	},
+	{
+	  "id": "blacksmith",
+	  "name": "Blacksmith",
+	  "categories": [
         "enhancement"
-      ],
-      "position": [
-        18,
-        22
-      ],
-      "service": "enhance"
-    },
-    {
-      "id": "artisan",
-      "name": "Artisan",
-      "categories": [],
-      "items": [
-        "gather_moonpetal",
-        "gather_ashroot",
-        "gather_ironvein_ore",
-        "gather_wisp_dust",
-        "gather_shadowglass",
-        "gather_drowned_pearl",
-        "recipe_scroll_eclipse_stone",
+	  ],
+	  "position": [
+		18,
+		22
+	  ],
+	  "service": "enhance"
+	},
+	{
+	  "id": "artisan",
+	  "name": "Artisan",
+	  "categories": [],
+	  "items": [
+		"gather_moonpetal",
+		"gather_ashroot",
+		"gather_ironvein_ore",
+		"gather_wisp_dust",
+		"gather_shadowglass",
+		"gather_drowned_pearl",
+		"recipe_scroll_eclipse_stone",
         "recipe_scroll_protection_charm"
-      ],
-      "position": [
-        0,
-        34
-      ],
-      "service": "craft"
-    }
+	  ],
+	  "position": [
+		0,
+		34
+	  ],
+	  "service": "craft"
+	}
   ]
 }

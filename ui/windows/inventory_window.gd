@@ -257,7 +257,9 @@ func _refresh_details() -> void:
 		enhanced.add_theme_color_override("font_color", Enhancement.tier_color(level))
 		enhanced.add_theme_font_size_override("font_size", 20)
 		holder.add_child(enhanced)
-	_use_button.visible = not ItemDB.consumable_effect(_selected_item).is_empty() or not Unlocks.for_item(_selected_item).is_empty() or CraftingBook.recipe_for_item(_selected_item) != ""
+	_use_button.visible = not ItemDB.consumable_effect(_selected_item).is_empty() \
+			or not Unlocks.for_item(_selected_item).is_empty() \
+			or CraftingBook.recipe_for_item(_selected_item) != ""
 	var resource := str(ItemDB.consumable_effect(_selected_item).get("resource", ""))
 	_quick_button.visible = ["health", "mana", "stamina"].has(resource)
 

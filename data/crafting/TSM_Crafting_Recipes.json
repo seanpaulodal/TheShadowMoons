@@ -4,581 +4,581 @@
   "max_level": 10,
   "batch_max": 10,
   "level_xp": [
-    0,
-    40,
-    120,
-    260,
-    480,
-    800,
-    1250,
-    1850,
-    2650,
-    3700
+	0,
+	40,
+	120,
+	260,
+	480,
+	800,
+	1250,
+	1850,
+	2650,
+	3700
   ],
   "categories": [
-    {
-      "id": "materials",
-      "name": "Materials"
-    },
-    {
-      "id": "consumables",
-      "name": "Potions"
-    },
-    {
-      "id": "enhancement",
-      "name": "Enhance"
-    },
-    {
-      "id": "armor",
-      "name": "Armor"
-    },
-    {
-      "id": "weapons",
-      "name": "Weapons"
-    },
-    {
-      "id": "accessories",
-      "name": "Accessories"
-    }
+	{
+	  "id": "materials",
+	  "name": "Materials"
+	},
+	{
+	  "id": "consumables",
+	  "name": "Potions"
+	},
+	{
+	  "id": "enhancement",
+	  "name": "Enhance"
+	},
+	{
+	  "id": "armor",
+	  "name": "Armor"
+	},
+	{
+	  "id": "weapons",
+	  "name": "Weapons"
+	},
+	{
+	  "id": "accessories",
+	  "name": "Accessories"
+	}
   ],
   "recipes": [
-    {
-      "id": "r_tempered_ingot",
-      "name": "Tempered Ingot",
-      "category": "materials",
-      "description": "Smelt raw ore into an ingot.",
-      "inputs": [
-        {
-          "item_id": "gather_ironvein_ore",
-          "qty": 3
-        }
-      ],
-      "output": {
-        "item_id": "craft_tempered_ingot",
-        "qty": 1
-      },
-      "gold": 150,
-      "crafting_level": 1,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 2,
-      "xp": 10
-    },
-    {
-      "id": "r_woven_shadecloth",
-      "name": "Woven Shadecloth",
-      "category": "materials",
-      "description": "Weave dusk-silk into cloth.",
-      "inputs": [
-        {
-          "item_id": "gather_ashroot",
-          "qty": 4
-        },
-        {
-          "item_id": "gather_moonpetal",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "craft_woven_shadecloth",
-        "qty": 1
-      },
-      "gold": 150,
-      "crafting_level": 1,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 2,
-      "xp": 10
-    },
-    {
-      "id": "r_runed_binding",
-      "name": "Runed Binding",
-      "category": "materials",
-      "description": "Etch old runes into a binding.",
-      "inputs": [
-        {
-          "item_id": "gather_wisp_dust",
-          "qty": 2
-        },
-        {
-          "item_id": "gather_moonpetal",
-          "qty": 3
-        }
-      ],
-      "output": {
-        "item_id": "craft_runed_binding",
-        "qty": 1
-      },
-      "gold": 400,
-      "crafting_level": 2,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 3,
-      "xp": 25
-    },
-    {
-      "id": "r_moonsilver_wire",
-      "name": "Moonsilver Wire",
-      "category": "materials",
-      "description": "Draw moonsilver into fine wire.",
-      "inputs": [
-        {
-          "item_id": "gather_shadowglass",
-          "qty": 3
-        },
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 1
-        }
-      ],
-      "output": {
-        "item_id": "craft_moonsilver_wire",
-        "qty": 2
-      },
-      "gold": 600,
-      "crafting_level": 3,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 3,
-      "xp": 35
-    },
-    {
-      "id": "r_infused_crystal",
-      "name": "Infused Crystal",
-      "category": "materials",
-      "description": "Fill a crystal with stored power.",
-      "inputs": [
-        {
-          "item_id": "gather_wisp_dust",
-          "qty": 5
-        },
-        {
-          "item_id": "gather_drowned_pearl",
-          "qty": 1
-        }
-      ],
-      "output": {
-        "item_id": "craft_infused_crystal",
-        "qty": 1
-      },
-      "gold": 1500,
-      "crafting_level": 4,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 4,
-      "xp": 60
-    },
-    {
-      "id": "r_ancient_alloy",
-      "name": "Ancient Alloy",
-      "category": "materials",
-      "description": "An alloy from a lost age.",
-      "inputs": [
-        {
-          "item_id": "craft_infused_crystal",
-          "qty": 2
-        },
-        {
-          "item_id": "craft_moonsilver_wire",
-          "qty": 4
-        },
-        {
-          "item_id": "craft_runed_binding",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "craft_ancient_alloy",
-        "qty": 1
-      },
-      "gold": 5000,
-      "crafting_level": 6,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 6,
-      "xp": 150
-    },
-    {
-      "id": "r_healing_potion",
-      "name": "Healing Potions",
-      "category": "consumables",
-      "description": "Brew five healing potions.",
-      "inputs": [
-        {
-          "item_id": "gather_moonpetal",
-          "qty": 3
-        },
-        {
-          "item_id": "gather_ashroot",
-          "qty": 1
-        }
-      ],
-      "output": {
-        "item_id": "healing_potion",
-        "qty": 5
-      },
-      "gold": 50,
-      "crafting_level": 1,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 2,
-      "xp": 5
-    },
-    {
-      "id": "r_mana_potion",
-      "name": "Mana Potions",
-      "category": "consumables",
-      "description": "Brew five mana potions.",
-      "inputs": [
-        {
-          "item_id": "gather_moonpetal",
-          "qty": 3
-        },
-        {
-          "item_id": "gather_wisp_dust",
-          "qty": 1
-        }
-      ],
-      "output": {
-        "item_id": "mana_potion",
-        "qty": 5
-      },
-      "gold": 100,
-      "crafting_level": 2,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 2,
-      "xp": 8
-    },
-    {
-      "id": "r_stone_basic",
-      "name": "Enhancement Stones",
-      "category": "enhancement",
-      "description": "Cut two basic enhancement stones.",
-      "inputs": [
-        {
-          "item_id": "gather_ironvein_ore",
-          "qty": 4
-        },
-        {
-          "item_id": "gather_ashroot",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "enh_stone_basic",
-        "qty": 2
-      },
-      "gold": 400,
-      "crafting_level": 1,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 3,
-      "xp": 15
-    },
-    {
-      "id": "r_stone_greater",
-      "name": "Greater Enhancement Stone",
-      "category": "enhancement",
-      "description": "Cut a greater enhancement stone.",
-      "inputs": [
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 3
-        },
-        {
-          "item_id": "craft_runed_binding",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "enh_stone_greater",
-        "qty": 1
-      },
-      "gold": 8000,
-      "crafting_level": 4,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 5,
-      "xp": 80
-    },
-    {
-      "id": "r_blessing_scroll",
-      "name": "Blessing Scroll",
-      "category": "enhancement",
-      "description": "Write a blessing scroll.",
-      "inputs": [
-        {
-          "item_id": "craft_woven_shadecloth",
-          "qty": 2
-        },
-        {
-          "item_id": "craft_runed_binding",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "enh_blessing_scroll",
-        "qty": 1
-      },
-      "gold": 15000,
-      "crafting_level": 5,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 5,
-      "xp": 100
-    },
-    {
-      "id": "r_stone_eclipse",
-      "name": "Eclipse Enhancement Stone",
-      "category": "enhancement",
-      "description": "Cut an eclipse enhancement stone.",
-      "inputs": [
-        {
-          "item_id": "craft_infused_crystal",
-          "qty": 3
-        },
-        {
-          "item_id": "craft_ancient_alloy",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "enh_stone_eclipse",
-        "qty": 1
-      },
-      "gold": 60000,
-      "crafting_level": 8,
-      "unlock": {
-        "type": "recipe_item",
-        "item": "recipe_scroll_eclipse_stone"
-      },
-      "time_seconds": 8,
-      "xp": 300
-    },
-    {
-      "id": "r_protection_charm",
-      "name": "Protection Charm",
-      "category": "enhancement",
-      "description": "Bind a protection charm.",
-      "inputs": [
-        {
-          "item_id": "craft_ancient_alloy",
-          "qty": 2
-        },
-        {
-          "item_id": "craft_runed_binding",
-          "qty": 5
-        },
-        {
-          "item_id": "craft_moonsilver_wire",
-          "qty": 4
-        }
-      ],
-      "output": {
-        "item_id": "enh_protection_charm",
-        "qty": 1
-      },
-      "gold": 80000,
-      "crafting_level": 9,
-      "unlock": {
-        "type": "recipe_item",
-        "item": "recipe_scroll_protection_charm"
-      },
-      "time_seconds": 8,
-      "xp": 350
-    },
-    {
-      "id": "r_iron_helm",
-      "name": "Iron Helm",
-      "category": "armor",
-      "description": "Forge an iron helm.",
-      "inputs": [
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "iron_helm",
-        "qty": 1
-      },
-      "gold": 100,
-      "crafting_level": 1,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 3,
-      "xp": 12
-    },
-    {
-      "id": "r_iron_boots",
-      "name": "Iron Boots",
-      "category": "armor",
-      "description": "Forge iron boots.",
-      "inputs": [
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 3
-        }
-      ],
-      "output": {
-        "item_id": "iron_boots",
-        "qty": 1
-      },
-      "gold": 150,
-      "crafting_level": 1,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 3,
-      "xp": 15
-    },
-    {
-      "id": "r_iron_armor",
-      "name": "Iron Armor",
-      "category": "armor",
-      "description": "Forge iron armor.",
-      "inputs": [
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 4
-        },
-        {
-          "item_id": "craft_woven_shadecloth",
-          "qty": 1
-        }
-      ],
-      "output": {
-        "item_id": "iron_armor",
-        "qty": 1
-      },
-      "gold": 200,
-      "crafting_level": 2,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 4,
-      "xp": 25
-    },
-    {
-      "id": "r_iron_sword",
-      "name": "Iron Sword",
-      "category": "weapons",
-      "description": "Forge an iron sword.",
-      "inputs": [
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 3
-        }
-      ],
-      "output": {
-        "item_id": "iron_sword",
-        "qty": 1
-      },
-      "gold": 150,
-      "crafting_level": 1,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 3,
-      "xp": 15
-    },
-    {
-      "id": "r_kingsguard_longsword",
-      "name": "Kingsguard Longsword",
-      "category": "weapons",
-      "description": "Forge a longsword fit for the Kingsguard (a Warrior weapon).",
-      "inputs": [
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 6
-        },
-        {
-          "item_id": "craft_moonsilver_wire",
-          "qty": 3
-        },
-        {
-          "item_id": "craft_runed_binding",
-          "qty": 2
-        }
-      ],
-      "output": {
-        "item_id": "warrior_022_kingsguard_longsword",
-        "qty": 1
-      },
-      "gold": 3000,
-      "crafting_level": 5,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 6,
-      "xp": 120
-    },
-    {
-      "id": "r_iron_necklace",
-      "name": "Iron Necklace",
-      "category": "accessories",
-      "description": "Forge an iron necklace.",
-      "inputs": [
-        {
-          "item_id": "craft_tempered_ingot",
-          "qty": 2
-        },
-        {
-          "item_id": "craft_woven_shadecloth",
-          "qty": 1
-        }
-      ],
-      "output": {
-        "item_id": "iron_necklace",
-        "qty": 1
-      },
-      "gold": 200,
-      "crafting_level": 2,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 3,
-      "xp": 20
-    },
-    {
-      "id": "r_ring_of_vigor",
-      "name": "Ring of Vigor",
-      "category": "accessories",
-      "description": "Set moonsilver around a crystal.",
-      "inputs": [
-        {
-          "item_id": "craft_moonsilver_wire",
-          "qty": 2
-        },
-        {
-          "item_id": "craft_infused_crystal",
-          "qty": 1
-        }
-      ],
-      "output": {
-        "item_id": "ring_of_vigor",
-        "qty": 1
-      },
-      "gold": 1000,
-      "crafting_level": 3,
-      "unlock": {
-        "type": "default"
-      },
-      "time_seconds": 4,
-      "xp": 40
-    }
+	{
+	  "id": "r_tempered_ingot",
+	  "name": "Tempered Ingot",
+	  "category": "materials",
+	  "description": "Smelt raw ore into an ingot.",
+	  "inputs": [
+		{
+		  "item_id": "gather_ironvein_ore",
+		  "qty": 3
+		}
+	  ],
+	  "output": {
+		"item_id": "craft_tempered_ingot",
+		"qty": 1
+	  },
+	  "gold": 150,
+	  "crafting_level": 1,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 2,
+	  "xp": 10
+	},
+	{
+	  "id": "r_woven_shadecloth",
+	  "name": "Woven Shadecloth",
+	  "category": "materials",
+	  "description": "Weave dusk-silk into cloth.",
+	  "inputs": [
+		{
+		  "item_id": "gather_ashroot",
+		  "qty": 4
+		},
+		{
+		  "item_id": "gather_moonpetal",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "craft_woven_shadecloth",
+		"qty": 1
+	  },
+	  "gold": 150,
+	  "crafting_level": 1,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 2,
+	  "xp": 10
+	},
+	{
+	  "id": "r_runed_binding",
+	  "name": "Runed Binding",
+	  "category": "materials",
+	  "description": "Etch old runes into a binding.",
+	  "inputs": [
+		{
+		  "item_id": "gather_wisp_dust",
+		  "qty": 2
+		},
+		{
+		  "item_id": "gather_moonpetal",
+		  "qty": 3
+		}
+	  ],
+	  "output": {
+		"item_id": "craft_runed_binding",
+		"qty": 1
+	  },
+	  "gold": 400,
+	  "crafting_level": 2,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 3,
+	  "xp": 25
+	},
+	{
+	  "id": "r_moonsilver_wire",
+	  "name": "Moonsilver Wire",
+	  "category": "materials",
+	  "description": "Draw moonsilver into fine wire.",
+	  "inputs": [
+		{
+		  "item_id": "gather_shadowglass",
+		  "qty": 3
+		},
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 1
+		}
+	  ],
+	  "output": {
+		"item_id": "craft_moonsilver_wire",
+		"qty": 2
+	  },
+	  "gold": 600,
+	  "crafting_level": 3,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 3,
+	  "xp": 35
+	},
+	{
+	  "id": "r_infused_crystal",
+	  "name": "Infused Crystal",
+	  "category": "materials",
+	  "description": "Fill a crystal with stored power.",
+	  "inputs": [
+		{
+		  "item_id": "gather_wisp_dust",
+		  "qty": 5
+		},
+		{
+		  "item_id": "gather_drowned_pearl",
+		  "qty": 1
+		}
+	  ],
+	  "output": {
+		"item_id": "craft_infused_crystal",
+		"qty": 1
+	  },
+	  "gold": 1500,
+	  "crafting_level": 4,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 4,
+	  "xp": 60
+	},
+	{
+	  "id": "r_ancient_alloy",
+	  "name": "Ancient Alloy",
+	  "category": "materials",
+	  "description": "An alloy from a lost age.",
+	  "inputs": [
+		{
+		  "item_id": "craft_infused_crystal",
+		  "qty": 2
+		},
+		{
+		  "item_id": "craft_moonsilver_wire",
+		  "qty": 4
+		},
+		{
+		  "item_id": "craft_runed_binding",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "craft_ancient_alloy",
+		"qty": 1
+	  },
+	  "gold": 5000,
+	  "crafting_level": 6,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 6,
+	  "xp": 150
+	},
+	{
+	  "id": "r_healing_potion",
+	  "name": "Healing Potions",
+	  "category": "consumables",
+	  "description": "Brew five healing potions.",
+	  "inputs": [
+		{
+		  "item_id": "gather_moonpetal",
+		  "qty": 3
+		},
+		{
+		  "item_id": "gather_ashroot",
+		  "qty": 1
+		}
+	  ],
+	  "output": {
+		"item_id": "healing_potion",
+		"qty": 5
+	  },
+	  "gold": 50,
+	  "crafting_level": 1,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 2,
+	  "xp": 5
+	},
+	{
+	  "id": "r_mana_potion",
+	  "name": "Mana Potions",
+	  "category": "consumables",
+	  "description": "Brew five mana potions.",
+	  "inputs": [
+		{
+		  "item_id": "gather_moonpetal",
+		  "qty": 3
+		},
+		{
+		  "item_id": "gather_wisp_dust",
+		  "qty": 1
+		}
+	  ],
+	  "output": {
+		"item_id": "mana_potion",
+		"qty": 5
+	  },
+	  "gold": 100,
+	  "crafting_level": 2,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 2,
+	  "xp": 8
+	},
+	{
+	  "id": "r_stone_basic",
+	  "name": "Enhancement Stones",
+	  "category": "enhancement",
+	  "description": "Cut two basic enhancement stones.",
+	  "inputs": [
+		{
+		  "item_id": "gather_ironvein_ore",
+		  "qty": 4
+		},
+		{
+		  "item_id": "gather_ashroot",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "enh_stone_basic",
+		"qty": 2
+	  },
+	  "gold": 400,
+	  "crafting_level": 1,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 3,
+	  "xp": 15
+	},
+	{
+	  "id": "r_stone_greater",
+	  "name": "Greater Enhancement Stone",
+	  "category": "enhancement",
+	  "description": "Cut a greater enhancement stone.",
+	  "inputs": [
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 3
+		},
+		{
+		  "item_id": "craft_runed_binding",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "enh_stone_greater",
+		"qty": 1
+	  },
+	  "gold": 8000,
+	  "crafting_level": 4,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 5,
+	  "xp": 80
+	},
+	{
+	  "id": "r_blessing_scroll",
+	  "name": "Blessing Scroll",
+	  "category": "enhancement",
+	  "description": "Write a blessing scroll.",
+	  "inputs": [
+		{
+		  "item_id": "craft_woven_shadecloth",
+		  "qty": 2
+		},
+		{
+		  "item_id": "craft_runed_binding",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "enh_blessing_scroll",
+		"qty": 1
+	  },
+	  "gold": 15000,
+	  "crafting_level": 5,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 5,
+	  "xp": 100
+	},
+	{
+	  "id": "r_stone_eclipse",
+	  "name": "Eclipse Enhancement Stone",
+	  "category": "enhancement",
+	  "description": "Cut an eclipse enhancement stone.",
+	  "inputs": [
+		{
+		  "item_id": "craft_infused_crystal",
+		  "qty": 3
+		},
+		{
+		  "item_id": "craft_ancient_alloy",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "enh_stone_eclipse",
+		"qty": 1
+	  },
+	  "gold": 60000,
+	  "crafting_level": 8,
+	  "unlock": {
+		"type": "recipe_item",
+		"item": "recipe_scroll_eclipse_stone"
+	  },
+	  "time_seconds": 8,
+	  "xp": 300
+	},
+	{
+	  "id": "r_protection_charm",
+	  "name": "Protection Charm",
+	  "category": "enhancement",
+	  "description": "Bind a protection charm.",
+	  "inputs": [
+		{
+		  "item_id": "craft_ancient_alloy",
+		  "qty": 2
+		},
+		{
+		  "item_id": "craft_runed_binding",
+		  "qty": 5
+		},
+		{
+		  "item_id": "craft_moonsilver_wire",
+		  "qty": 4
+		}
+	  ],
+	  "output": {
+		"item_id": "enh_protection_charm",
+		"qty": 1
+	  },
+	  "gold": 80000,
+	  "crafting_level": 9,
+	  "unlock": {
+		"type": "recipe_item",
+		"item": "recipe_scroll_protection_charm"
+	  },
+	  "time_seconds": 8,
+	  "xp": 350
+	},
+	{
+	  "id": "r_iron_helm",
+	  "name": "Iron Helm",
+	  "category": "armor",
+	  "description": "Forge an iron helm.",
+	  "inputs": [
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "iron_helm",
+		"qty": 1
+	  },
+	  "gold": 100,
+	  "crafting_level": 1,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 3,
+	  "xp": 12
+	},
+	{
+	  "id": "r_iron_boots",
+	  "name": "Iron Boots",
+	  "category": "armor",
+	  "description": "Forge iron boots.",
+	  "inputs": [
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 3
+		}
+	  ],
+	  "output": {
+		"item_id": "iron_boots",
+		"qty": 1
+	  },
+	  "gold": 150,
+	  "crafting_level": 1,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 3,
+	  "xp": 15
+	},
+	{
+	  "id": "r_iron_armor",
+	  "name": "Iron Armor",
+	  "category": "armor",
+	  "description": "Forge iron armor.",
+	  "inputs": [
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 4
+		},
+		{
+		  "item_id": "craft_woven_shadecloth",
+		  "qty": 1
+		}
+	  ],
+	  "output": {
+		"item_id": "iron_armor",
+		"qty": 1
+	  },
+	  "gold": 200,
+	  "crafting_level": 2,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 4,
+	  "xp": 25
+	},
+	{
+	  "id": "r_iron_sword",
+	  "name": "Iron Sword",
+	  "category": "weapons",
+	  "description": "Forge an iron sword.",
+	  "inputs": [
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 3
+		}
+	  ],
+	  "output": {
+		"item_id": "iron_sword",
+		"qty": 1
+	  },
+	  "gold": 150,
+	  "crafting_level": 1,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 3,
+	  "xp": 15
+	},
+	{
+	  "id": "r_kingsguard_longsword",
+	  "name": "Kingsguard Longsword",
+	  "category": "weapons",
+	  "description": "Forge a longsword fit for the Kingsguard (a Warrior weapon).",
+	  "inputs": [
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 6
+		},
+		{
+		  "item_id": "craft_moonsilver_wire",
+		  "qty": 3
+		},
+		{
+		  "item_id": "craft_runed_binding",
+		  "qty": 2
+		}
+	  ],
+	  "output": {
+		"item_id": "warrior_022_kingsguard_longsword",
+		"qty": 1
+	  },
+	  "gold": 3000,
+	  "crafting_level": 5,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 6,
+	  "xp": 120
+	},
+	{
+	  "id": "r_iron_necklace",
+	  "name": "Iron Necklace",
+	  "category": "accessories",
+	  "description": "Forge an iron necklace.",
+	  "inputs": [
+		{
+		  "item_id": "craft_tempered_ingot",
+		  "qty": 2
+		},
+		{
+		  "item_id": "craft_woven_shadecloth",
+		  "qty": 1
+		}
+	  ],
+	  "output": {
+		"item_id": "iron_necklace",
+		"qty": 1
+	  },
+	  "gold": 200,
+	  "crafting_level": 2,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 3,
+	  "xp": 20
+	},
+	{
+	  "id": "r_ring_of_vigor",
+	  "name": "Ring of Vigor",
+	  "category": "accessories",
+	  "description": "Set moonsilver around a crystal.",
+	  "inputs": [
+		{
+		  "item_id": "craft_moonsilver_wire",
+		  "qty": 2
+		},
+		{
+		  "item_id": "craft_infused_crystal",
+		  "qty": 1
+		}
+	  ],
+	  "output": {
+		"item_id": "ring_of_vigor",
+		"qty": 1
+	  },
+	  "gold": 1000,
+	  "crafting_level": 3,
+	  "unlock": {
+		"type": "default"
+	  },
+	  "time_seconds": 4,
+	  "xp": 40
+	}
   ]
 }

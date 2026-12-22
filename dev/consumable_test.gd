@@ -245,7 +245,13 @@ func _test_elixir_rules() -> void:
 
 func _test_shop_logic() -> void:
 	print("[pots] --- shop ---")
+<<<<<<< HEAD
 	_eq("eight shops (five stores, the Rebirth Keeper, the Blacksmith and the Artisan)", Shop.shop_ids().size(), 8)
+=======
+	_eq("seven shops (five stores, the Rebirth Keeper and the Blacksmith)", Shop.shop_ids().size(), 7)
+
+	_eq("six shops (five stores and the Rebirth Keeper)", Shop.shop_ids().size(), 6)
+>>>>>>> ab746e924e10ec53321581064fb982950d819202
 	var weapons := Shop.stock("weaponsmith")
 	_eq("the weaponsmith sells all 458 weapons", weapons.size(), 458)
 	var all_weapons := true
